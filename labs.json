@@ -2,7 +2,10 @@
  {
   "num": "00",
   "title": "Launch Your Company",
-  "questions": [],
+  "questions": [
+   "Why does every cable come off the server before it leaves its rails?",
+   "Which part of your team agreement will matter most the first time your network is down near the end of a lab, and why?"
+  ],
   "deliverables": [
    {
     "n": "1",
@@ -43,7 +46,10 @@
  {
   "num": "01",
   "title": "Switch Provisioning",
-  "questions": [],
+  "questions": [
+   "The rack loses power before you copy the running configuration to the startup configuration. What does the switch come back with, and why?",
+   "A VLAN mistake in Cyber Hub 04 cuts off every in-band path to the switch. Which two ways in still work, and why does the mistake not affect them?"
+  ],
   "deliverables": [
    {
     "n": "1",
@@ -59,6 +65,10 @@
      [
       "OOB address",
       "192.168.1.254 / 255.255.255.0"
+     ],
+     [
+      "VLAN 1",
+      "No address listed"
      ],
      [
       "Window",
@@ -92,7 +102,10 @@
  {
   "num": "02",
   "title": "Perimeter Firewall",
-  "questions": [],
+  "questions": [
+   "A packet from the internet arrives on wan1 for your Data VLAN. Which route gets it there, and why does the DMZ need no route of its own?",
+   "Your firewall's clock is an hour off. What goes wrong when you compare its logs with another device's during an investigation?"
+  ],
   "deliverables": [
    {
     "n": "1",
@@ -103,7 +116,7 @@
     "checks": [
      [
       "Addresses",
-      "wan1, internal and dmz match the table in Part 4"
+      "wan1, lan and dmz match the table in Part 4"
      ],
      [
       "Access",
@@ -209,7 +222,7 @@
      ],
      [
       "Blocked",
-      "10.R.100.1 does not respond"
+      "10.R.100.1 doesn't respond"
      ]
     ]
    }
@@ -617,7 +630,10 @@
  {
   "num": "11",
   "title": "Build the Vulnerable Pi",
-  "questions": [],
+  "questions": [
+   "Which of your planted weaknesses do you expect the other team to find first, and what will their scanner see that gives it away?",
+   "Real systems end up with weaknesses like these without anyone planting them. How could one of yours happen by accident?"
+  ],
   "deliverables": [
    {
     "n": "1",
@@ -812,7 +828,10 @@
  {
   "num": "14",
   "title": "Physical Security Briefing",
-  "questions": [],
+  "questions": [
+   "Which of your defenses stop the device before it's plugged in, and which only notice it afterward?",
+   "Why can't a firewall policy on its own stop this kind of attack?"
+  ],
   "deliverables": [
    {
     "n": "1",
@@ -840,7 +859,10 @@
  {
   "num": "15",
   "title": "Lab Restoration",
-  "questions": [],
+  "questions": [
+   "Which leftover item on a rack would be the biggest risk to the next team, and why?",
+   "How does your restoration record show the rack is clean to someone who wasn't there?"
+  ],
   "deliverables": [
    {
     "n": "1",
