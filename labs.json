@@ -133,7 +133,7 @@
     "title": "Static routes",
     "role": "Firewall",
     "kind": "Screenshot",
-    "instr": "Show the static route list, or the routing table from the CLI.",
+    "instr": "Show the static route list or the routing table.",
     "checks": [
      [
       "Default route",
@@ -150,7 +150,7 @@
     "title": "Provider services",
     "role": "Firewall",
     "kind": "Screenshot",
-    "instr": "Show the firewall CLI pinging your provider's gateway and the lab name server, then the NTP status.",
+    "instr": "Show the firewall pinging your provider's gateway and the lab name server, then its NTP status.",
     "checks": [
      [
       "Gateway",
@@ -242,7 +242,7 @@
     "title": "Management services",
     "role": "Core switch",
     "kind": "Screenshot",
-    "instr": "Show the TCP/UDP services page.",
+    "instr": "Show the switch's management services, with which are on and off.",
     "checks": [
      [
       "Enabled",
