@@ -48,7 +48,7 @@
   "title": "Switch Provisioning",
   "questions": [
    "The rack loses power before you save the running configuration. Which settings does the switch have when it starts again, and why?",
-   "In Cyber Hub 04, a VLAN mistake blocks every in-band connection to the switch. Which two connections can you still use to manage the switch, and why does the mistake not affect them?"
+   "In Cyber Hub 04, a VLAN mistake blocks every in-band connection to the switch. Which two connections can you still use to manage the switch, and why doesn't the mistake affect them?"
   ],
   "deliverables": [
    {
@@ -103,7 +103,7 @@
   "num": "02",
   "title": "Perimeter Firewall",
   "questions": [
-   "A packet arrives on wan1 for a device on your Data VLAN. Which route does the firewall use to forward the packet, and why does the DMZ not need a static route?",
+   "A packet arrives on wan1 for a device on your Data VLAN. Which route does the firewall use to forward the packet, and why doesn't the DMZ need a static route?",
    "You are investigating a breach. The core switch logs a suspicious login at 2:15. The firewall logs the same connection at 3:15, because its clock is one hour ahead. How could this difference mislead your investigation?"
   ],
   "deliverables": [
@@ -233,9 +233,9 @@
   "num": "04",
   "title": "Core Switching and VLANs",
   "questions": [
-   "This design does not use VLAN 1, and every spare port belongs to VLAN 999. What could happen if someone connected a device to a spare port that was still in VLAN 1?",
-   "Why does the switch not have an SVI in the DMZ or Parking VLAN?",
-   "The firewall also has an address on wan1. Why can the switch not use the wan1 address as its next hop?"
+   "This design doesn't use VLAN 1, and every spare port belongs to VLAN 999. What could happen if someone connected a device to a spare port that was still in VLAN 1?",
+   "Why doesn't the switch have an SVI in the DMZ or Parking VLAN?",
+   "The firewall also has an address on wan1. Why can't the switch use the wan1 address as its next hop?"
   ],
   "deliverables": [
    {
