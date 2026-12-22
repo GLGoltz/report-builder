@@ -41,7 +41,7 @@ function logCover() {
     h("h2", {}, "Cover and team agreement"),
     h("div", { class: "card" },
       h("div", { class: "grid2" },
-        field("Company name", doc.meta, "company", { req: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
+        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
@@ -122,8 +122,8 @@ function logHub(l) {
   out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add screenshots and notes beyond the required evidence."),
     imageWell(d.shots, { prompt: "Add a screenshot", label: "Additional evidence" }), field("", d, "notes", { area: true, placeholder: "Notes" }));
   if (l.questions.length) {
-    out.push(h("h3", {}, "Before you continue"), h("div", { class: "card" }, l.questions.map((q, i) => h("div", { class: "qa" },
-      h("p", { class: "q" }, q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
+    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, h("p", { class: "boxlabel" }, "Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
+      h("p", { class: "q" }, h("span", { class: "qn" }, `Q${i + 1}`), q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
   }
   out.push(h("h3", {}, "Evidence"));
   for (const x of l.deliverables) {

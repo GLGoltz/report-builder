@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber Hub: Report Builder</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f172a%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%20rx%3D%221.5%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f59e0b%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>/* Report Builder. Same shell and palette as the Network Diagram app: top bar, section rail, work area, editor panel. Light only. */
-:root{--navy:#161616;--navy2:#1f1f1f;--accent:#0f766e;--accent2:#115e59;--teal:#0f766e;--teal-light:#5eead4;--tint:#e6f4f1;--tintline:#99d5cb;--ink:#161616;--body:#3a3a38;--muted:#5c5c58;--border:#d4d4d0;--hair:#e6e6e3;--page:#f5f5f3;--card:#fff;--soft:#ececea;
- --sel:#0f766e;--ok:#15803d;--okbg:#f0fdf4;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2;
+<title>Cyber Hub: Report Builder</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231c1c1c%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffbe3d%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>/* Report Builder. Same shell and palette as the Network Diagram app: top bar, section rail, work area, editor panel. Light only. */
+:root{--navy:#161616;--navy2:#1f1f1f;--accent:#1c1c1c;--accent2:#3a3a38;--teal:#1c1c1c;--teal-light:#ffbe3d;--tint:#eeeeeb;--tintline:#8a8a86;--ink:#161616;--body:#3a3a38;--muted:#5c5c58;--border:#d4d4d0;--hair:#e6e6e3;--page:#f5f5f3;--card:#fff;--soft:#ececea;
+ --sel:#b67800;--ok:#15803d;--okbg:#f0fdf4;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2;
  --crit:#7f1d1d;--high:#b91c1c;--med:#b45309;--low:#5c5c58;--none:#5c5c58;
  --mono:Consolas,Menlo,Monaco,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
 [hidden]{display:none!important}
@@ -103,7 +103,7 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .deliv{border:1px solid var(--border);border-radius:0;margin:0 0 12px;overflow:hidden;background:#fff}
 .deliv header{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px}
 .deliv header b{font-size:13.5px}
-.evn{display:block;margin-bottom:2px;color:#5eead4;font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.evn{display:block;margin-bottom:2px;color:#ffbe3d;font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .deliv .in p.kind{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .deliv header > span{font-size:11px;border:1px solid #5c5c58;color:#d4d4d0;border-radius:0;padding:1px 7px;font-weight:600}
 .deliv .in{padding:14px 18px 16px}
@@ -340,24 +340,24 @@ table.edit.restore td.ctr{text-align:center;vertical-align:middle}
 /* Text boxes inside tables grow by themselves, so the resize grip is only clutter there */
 table.edit textarea{resize:none}
 
-/* Style guide v2.1: zebra rows, square bullets, teal links */
+/* Style guide v2.1: zebra rows, square bullets, navy links */
 table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .work ul:not(.checks){list-style-type:square}
-.work a,.modal a,.panel a{color:var(--accent)}
+.work a,.modal a,.panel a{color:#003366}
 /* Gabe artifact kit v2.0 (Graphite): shared tokens (see Artifact Style Guide) */
 :root{
   --gs-bg:#f5f5f3;--gs-surface:#ffffff;--gs-raised:#ececea;
   --gs-ink:#161616;--gs-text:#3a3a38;--gs-muted:#5c5c58;--gs-line:#d4d4d0;--gs-hair:#e6e6e3;
-  --gs-accent:#0f766e;--gs-accent-hover:#115e59;--gs-accent-tint:#e3f2ef;--gs-on-accent:#ffffff;
-  --gs-mast:#ffffff;--gs-mast-text:#161616;--gs-mast-sub:#5c5c58;--gs-mast-label:#0f766e;--gs-mast-line:#0f766e;
-  --gs-head:#ececea;--gs-head-text:#161616;--gs-head-label:#0f766e;
+  --gs-accent:#1c1c1c;--gs-accent-hover:#3a3a38;--gs-accent-tint:#eeeeeb;--gs-on-accent:#ffffff;
+  --gs-mast:#ffffff;--gs-mast-text:#161616;--gs-mast-sub:#5c5c58;--gs-mast-label:#815b04;--gs-mast-line:#b67800;
+  --gs-head:#ececea;--gs-head-text:#161616;--gs-head-label:#8048b6;
   --gs-th:#ececea;--gs-th-text:#161616;
   --gs-note:#161616;--gs-note-tint:#f0f0ee;--gs-note-bar:#5c5c58;
   --gs-ok:#15803d;--gs-ok-tint:#f0fdf4;--gs-ok-bar:#16a34a;
   --gs-warn:#b45309;--gs-warn-tint:#fffbeb;--gs-warn-bar:#d97706;
   --gs-bad:#b91c1c;--gs-bad-tint:#fef2f2;--gs-bad-bar:#dc2626;
   --gs-think:#5746af;--gs-think-tint:#f4f0fe;--gs-think-bar:#6e56cf;
-  --gs-term-bar:#0a0a0a;--gs-term:#1c1c1c;--gs-term-text:#f2f2f0;--gs-term-comment:#8f8f8b;--gs-term-ph:#fbd38d;--gs-term-label:#5eead4;
+  --gs-term-bar:#0a0a0a;--gs-term:#1c1c1c;--gs-term-text:#f2f2f0;--gs-term-comment:#8f8f8b;--gs-term-ph:#fbd38d;--gs-term-label:#ffbe3d;
   --gs-r:3px;--gs-r-sm:2px;
   --gs-sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   --gs-mono:Consolas,Menlo,Monaco,"Courier New",monospace;
@@ -376,7 +376,7 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .pcard-h .ghost{color:var(--gs-accent)}
 .pcard-h .ghost:hover{background:var(--gs-surface)}
 .pcard.resolved .pcard-h{background:var(--gs-ok-tint);color:var(--gs-ok)}
-.doc{--head:#161616;--check:#0f766e}
+.doc{--head:#1c1c1c;--check:#815b04}
 .doc thead th{background:#ececea;color:#161616;border-bottom:1.5pt solid #161616}
 .doc .card .ch{background:#ececea;color:#161616;border-bottom:.75pt solid #d4d4d0}
 .doc .card .ch .tag{border-color:#d4d4d0;color:#3a3a38;background:#fff}
@@ -387,7 +387,7 @@ table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px 
 
 /* Evidence and ticket card headers are light gray in Graphite, so their mono label switches from teal light to teal */
 .deliv header .evn{color:var(--gs-head-label)}
-.doc .card .ch .evn{color:#0f766e}
+.doc .card .ch .evn{color:#8048b6}
 
 /* Callouts follow the design language: a colored rule across the top on a neutral fill, with square corners. */
 .callout,.note{border-left:0;border-top:2px solid var(--c,#8a8a86);background:#f6f6f4;padding:12px 16px}
@@ -396,6 +396,78 @@ table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px 
 .main .work .note{background:#fff}
 .wl-entry{border-left-width:1px;border-top:2px solid #8f8f8b}
 .wsec h3{text-transform:none;letter-spacing:0;font-size:15px;margin:16px 0 4px}
+
+/* ------------------------------------------------------------------ design language, Canvas mode
+   One white page on #ededeb. Condensed section headings over a 2px amber rule. Ink controls, navy links, purple for
+   evidence, amber for questions, square corners. Same values as the course pages (design-system skill). */
+:root{--dl:"Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;--amber:#b67800;--amber-t:#815b04;--ev:#8048b6;--line:#d5d5d2;--form:#8a8a86;--fill:#f6f6f4}
+html:root{--gs-ink:#1c1c1c;--gs-text:#3a3a38;--gs-muted:#5f6368;--gs-line:#d5d5d2;--gs-hair:#e6e6e3;--gs-bg:#ededeb;--gs-raised:#eeeeeb;--gs-head:#ffffff;--gs-th:#f4f4f2}
+body{font-size:15px;line-height:1.55;background:#ededeb}
+button{min-height:44px;padding:8px 14px;border-color:var(--form);color:#1c1c1c;font-weight:600;transition:background .12s}
+button.small{min-height:44px;padding:8px 12px;font-size:14px}
+button:hover{background:#eeeeeb}button:active{transform:translateY(1px)}
+button.primary{border-color:#1c1c1c}button.danger{color:#b63132;border-color:#d55853}
+button.ghost{border-color:transparent;font-weight:600}
+input,select,textarea{border-color:var(--form);min-height:44px;padding:9px 10px}
+input[type=checkbox]{min-height:0;padding:0}
+label{font-size:14px;font-weight:700}.hintline{font-size:13px}
+.bar{border-bottom:2px solid var(--amber)}
+.brand b{font:700 24px/1.1 var(--dl);color:#1c1c1c}.brand small{font-size:13px;margin-top:2px}
+.seg{border-color:var(--form)}.seg button{min-height:42px;font-weight:600}
+.savebar{background:#fff;border-bottom:1px solid var(--line);font-size:14px}.savebar button{min-height:44px;font-size:14px;padding:6px 12px}
+.bkwarn,.bkwarn.red{border-left:0;border-top:2px solid #d55853;background:var(--fill);color:#b63132;animation:none;box-shadow:none;padding:4px 6px 4px 12px}
+.menu-list button{border:0;font-weight:400;min-height:44px}.menu-list .mh{font:700 14px/1.3 var(--dl);letter-spacing:.08em;text-transform:uppercase;color:#1c1c1c}
+/* Section list: plain text, with an amber bar on the open section */
+.rail{width:252px;padding:16px 0 30px}
+.rail h3{font:700 14px/1.3 var(--dl);letter-spacing:.08em;color:#1c1c1c;margin:20px 16px 6px}
+.step{grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 14px 8px 13px;border-left:3px solid transparent;min-height:44px}
+.step .n,.step[aria-current=true] .n{width:auto;height:auto;border:0;background:none;box-shadow:none;color:#5f6368;font:600 14px/1.3 var(--gs-sans);place-items:start}
+.step .n:empty{display:none}.step .n:empty+span{grid-column:1/-1}
+.step b{font-size:14.5px;font-weight:400;color:#3a3a38}.step small{font-size:13px}
+.step[aria-current=true]{background:var(--fill);border-left-color:var(--amber)}.step[aria-current=true] b{font-weight:700;color:#1c1c1c}.step[aria-current=true] .n{color:var(--amber-t)}
+/* The page */
+.work{padding:24px}
+.work > .sheet{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--line);padding:28px 32px 36px}
+.work h2{font:700 30px/1.2 var(--dl);border:0;padding:0;margin:0 0 8px}
+.work h3{font:700 23px/1.25 var(--dl);color:#1c1c1c;border-bottom:2px solid var(--amber);padding-bottom:6px;margin:36px 0 14px}
+.sub{font-size:15px;color:#3a3a38;max-width:none}
+.card{border-color:var(--form);padding:18px 20px}
+.boxlabel{margin:0 0 10px;font:700 15px/1.3 var(--dl);letter-spacing:.08em;text-transform:uppercase}
+.card.ask{border-color:var(--amber)}.card.ask .boxlabel{color:var(--amber-t)}
+.qa{border:0;padding:0;margin:14px 0 0}.qa p.q{display:grid;grid-template-columns:28px 1fr;font-weight:400;margin:0 0 8px}.qn{font-weight:700;color:var(--amber-t)}
+/* Tables, as on the pages: shaded header row, thin lines, no zebra */
+.tbox{border-color:var(--line)}
+table.edit{font-size:14.5px}table.edit th{background:#f4f4f2;color:#1c1c1c;font-size:14.5px;font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line)}
+table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(even) td{background:#fff}
+/* Evidence: white with a thick purple border. Screenshots: dashed purple. */
+.deliv{border:2px solid var(--ev)}
+.deliv header{background:#fff;border:0;padding:16px 20px 0;align-items:flex-start}.deliv header b{font-size:17px;color:#1c1c1c}
+.deliv header .evn,.evn{font:700 15px/1.3 var(--dl);letter-spacing:.08em;color:var(--ev)}
+.deliv header > span{border:1px solid var(--ev);color:#5e2d7d;font-size:13px;font-weight:700;padding:2px 8px}
+.deliv .in{padding:8px 20px 18px}.deliv .in p{font-size:15px}.deliv .in p.kind{font-size:14px;letter-spacing:0;text-transform:none;color:#1c1c1c}
+.checks{font-size:14.5px;color:#3a3a38;background:var(--fill);padding:12px 16px 12px 34px;list-style:square}.checks li{margin:0 0 4px}.checks li::before{content:none}
+.well{border:2px dashed var(--ev);background:#f9f5ff;padding:12px}.wellhint{font-size:14px;color:#3a3a38}
+.pcard,.wl-entry,.ctrl,.frow{border-color:var(--form)}.pcard-h{background:#f4f4f2;border-bottom:1px solid var(--line)}
+.wl-entry{border-top:2px solid var(--form);background:#fff}
+.callout .ct{font-size:16px}.note,.callout{font-size:15px}
+.pill,.chip,.tally span{font-size:13px}.pill.confirmed{color:#007132;border-color:#20a04e;background:#fff}.pill.not-verified{color:#9c4700;border-color:#cf630c;background:#fff}
+.panel h2,.modal h2{font:700 24px/1.2 var(--dl);color:#1c1c1c}
+.opts button,.metric span,.missing-list,.hist li{font-size:14px}
+.wsec h3{font:700 20px/1.25 var(--dl)}
+/* PDFs: the same headings, tables and evidence cards */
+.doc h1.s,.doc h2.s{font-family:var(--dl)}.doc h1.s{font-size:18pt;border-bottom:1.5pt solid var(--amber)}.doc h2.s{font-size:14pt}
+.doc .cov .band{background:var(--amber)}.doc .cov .kick,.doc .runhead{color:var(--amber-t);font-family:var(--dl)}
+.doc thead th{background:#f4f4f2;border-bottom:1.5pt solid var(--line)}.doc .card .ch{background:#f4f4f2}
+@media (max-width:820px){.work{padding:0}.work > .sheet{border:0;padding:20px 16px 32px}.rail{width:auto;padding:8px}.step{border-left:0;border-bottom:3px solid transparent}.step[aria-current=true]{border-bottom-color:var(--amber)}}
+.step small{font-weight:400;color:#5f6368}
+.ctrl{padding:18px 20px}.work .ctrl h3,.work .card h3{font:700 17px/1.35 var(--gs-sans);border:0;padding:0;margin:0 0 4px}.ctrl .rq{font-size:15px;margin:0 0 12px}
+.brand small{max-width:300px}
+.work h2 + .card,.work h2 + h3{margin-top:18px}
+/* PDFs print on white. Cards in a PDF keep their own spacing, and evidence keeps its purple border. */
+.doc h1.s{border-bottom:1.5pt solid #b67800!important}
+.doc .card{padding:0;border:.75pt solid #8a8a86}.doc .card:has(.evn){border:1.5pt solid #8048b6}.doc .card:has(.evn) .ch{background:#fff;border-bottom:0}.doc .card .ch .tag{border-color:#8a8a86;color:#3a3a38}.doc .card:has(.evn) .ch .tag{border-color:#8048b6;color:#5e2d7d}
+.doc tbody tr:nth-child(even) td{background:#fff}.doc table.form th{background:#f4f4f2!important}
+@media print{html,body{background:#fff!important}}
 </style></head><body>
 <header class="bar">
  <div class="brand"><b>Report Builder</b><small id="brand-co">Cyber Hub</small></div>
@@ -1022,7 +1094,7 @@ function logCover() {
     h("h2", {}, "Cover and team agreement"),
     h("div", { class: "card" },
       h("div", { class: "grid2" },
-        field("Company name", doc.meta, "company", { req: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
+        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
@@ -1103,8 +1175,8 @@ function logHub(l) {
   out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add screenshots and notes beyond the required evidence."),
     imageWell(d.shots, { prompt: "Add a screenshot", label: "Additional evidence" }), field("", d, "notes", { area: true, placeholder: "Notes" }));
   if (l.questions.length) {
-    out.push(h("h3", {}, "Before you continue"), h("div", { class: "card" }, l.questions.map((q, i) => h("div", { class: "qa" },
-      h("p", { class: "q" }, q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
+    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, h("p", { class: "boxlabel" }, "Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
+      h("p", { class: "q" }, h("span", { class: "qn" }, `Q${i + 1}`), q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
   }
   out.push(h("h3", {}, "Evidence"));
   for (const x of l.deliverables) {
@@ -1978,7 +2050,7 @@ async function exportDoc(kind, arg) {
 // The status functions still feed the export's "still empty" list.
 function stepBtn(tab, key, title, sub, status, num) {
   return h("button", { class: "step", "aria-current": String(state[tab] === key), onclick: () => { state[tab] = key; state.sel = null; renderAll(); $("work").scrollTop = 0; } },
-    h("span", { class: "n", "aria-hidden": "true" }, num || "•"),
+    h("span", { class: "n", "aria-hidden": "true" }, num || ""),
     h("span", {}, h("b", {}, title), sub ? h("small", {}, sub) : null));
 }
 function renderRail() {
@@ -1989,8 +2061,10 @@ function renderRail() {
 function renderWork() {
   const w = $("work");
   const parts = state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp();
-  w.replaceChildren(...[].concat(parts).flat(Infinity).filter(Boolean));
-  if (state.tab === "log") w.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
+  // One white page on the grey background, like a Canvas page.
+  const page = h("div", { class: "sheet" }, ...[].concat(parts).flat(Infinity).filter(Boolean));
+  w.replaceChildren(page);
+  if (state.tab === "log") page.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
 }
 function renderPanel() {
   const p = $("panel");

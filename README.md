@@ -15,8 +15,7 @@ Live at https://glgoltz.github.io/report-builder/
 - **Tests:** `test/run.js` (Playwright) drives the app with the sample Nmap and Greenbone files in `test/`. Serve the
   folder first: `python3 -m http.server 8765`, then `node test/run.js` from `test/`.
 - **Diagram motion:** `test/motion.js` checks that cable traffic never stops on its own, that Pause works, and that older
-  diagrams open with the current names. On screen the drawing is dark (`#svg.live` in `src/diagram/style.css`); PNG and
-  PDF exports copy only the `.d-` rules and stay white.
+  diagrams open with the current names.
 - **Visual sweep:** `test/audit-ui.js` (every view at three widths: sideways scroll, clipped text, cut-off
   placeholders, overlapping text), `test/audit-diagram.js` (labels inside their boxes, no covered ×),
   `test/audit-print.js <folder>` (PDF exports) and `test/audit-pages.js <files>` (course pages and guides). Run them

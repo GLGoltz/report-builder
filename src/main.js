@@ -3,7 +3,7 @@
 // The status functions still feed the export's "still empty" list.
 function stepBtn(tab, key, title, sub, status, num) {
   return h("button", { class: "step", "aria-current": String(state[tab] === key), onclick: () => { state[tab] = key; state.sel = null; renderAll(); $("work").scrollTop = 0; } },
-    h("span", { class: "n", "aria-hidden": "true" }, num || "•"),
+    h("span", { class: "n", "aria-hidden": "true" }, num || ""),
     h("span", {}, h("b", {}, title), sub ? h("small", {}, sub) : null));
 }
 function renderRail() {
@@ -14,8 +14,10 @@ function renderRail() {
 function renderWork() {
   const w = $("work");
   const parts = state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp();
-  w.replaceChildren(...[].concat(parts).flat(Infinity).filter(Boolean));
-  if (state.tab === "log") w.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
+  // One white page on the grey background, like a Canvas page.
+  const page = h("div", { class: "sheet" }, ...[].concat(parts).flat(Infinity).filter(Boolean));
+  w.replaceChildren(page);
+  if (state.tab === "log") page.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
 }
 function renderPanel() {
   const p = $("panel");
