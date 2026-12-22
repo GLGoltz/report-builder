@@ -72,12 +72,12 @@ function restoreSection() {
     const done = restoreComplete(r);
     if (r.sign) {
       const st = h("p", { class: "hintline" }, "Checking…");
-      sealOk(r).then((ok) => { st.replaceWith(ok ? h("p", { class: "hintline" }, "The record hasn't changed since it was signed.")
-        : h("p", { class: "note warn" }, "The record changed after it was signed. Ask the instructor to check the rack and sign again.")); renderRail(); });
+      sealOk(r).then((ok) => { st.replaceWith(ok ? h("p", { class: "hintline" }, "The record has not changed since the instructor signed.")
+        : h("p", { class: "note warn" }, "The record changed after the instructor signed. Ask the instructor to check the rack and sign again.")); renderRail(); });
       signBox.replaceChildren(h("div", { class: "signed-by" }, h("span", { class: "seal", "aria-hidden": "true" }, "✓"),
           h("div", {}, h("b", {}, `Verified by ${r.sign.by}`), h("div", {}, `${fmtDate(r.sign.date)} · Sign-off code `, h("code", {}, r.sign.code)))),
         st, h("div", { class: "tools" }, h("button", { class: "small", onclick: () => checkDialog(r) }, "Check a sign-off (instructors)"),
-          h("button", { class: "small ghost", onclick: () => ask("Remove the sign-off?", [h("p", {}, "The instructor will need to check the rack and sign again.")],
+          h("button", { class: "small ghost", onclick: () => ask("Remove the sign-off?", [h("p", {}, "The instructor must then check the rack and sign again.")],
             [["Cancel"], ["Remove", () => { r.sign = null; commit(); refresh(); }, "danger"]]) }, "Remove sign-off")));
       return;
     }
@@ -85,10 +85,10 @@ function restoreSection() {
     const pw = h("input", { id: "so-pw", type: "password", autocomplete: "off", placeholder: "Instructor password" });
     const msg = h("p", { class: "hintline", role: "status" });
     const go = async () => {
-      if (!name.value.trim()) { msg.textContent = "Type the instructor's name."; name.focus(); return; }
+      if (!name.value.trim()) { msg.textContent = "Enter the instructor's name."; name.focus(); return; }
       msg.textContent = "Checking…";
-      let key = null; try { key = await signoffKey(pw.value); } catch { msg.textContent = "This browser can't sign. Open the Report Builder from its usual address in Chrome or Edge."; return; }
-      if (!key) { msg.textContent = "That password isn't right."; pw.value = ""; pw.focus(); return; }
+      let key = null; try { key = await signoffKey(pw.value); } catch { msg.textContent = "This browser can't create a sign-off. Open the Report Builder at its own address in Chrome or Edge."; return; }
+      if (!key) { msg.textContent = "Incorrect password."; pw.value = ""; pw.focus(); return; }
       const sign = { by: name.value.trim(), date: today() };
       const canon = restoreCanon(r, sign);
       sign.code = await makeCode(key, canon); sign.seal = await sha(canon);
@@ -96,16 +96,16 @@ function restoreSection() {
     };
     pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     signBox.replaceChildren(
-      done ? h("p", {}, "Your record is complete. Your instructor will check the rack and the drawer, then sign here.")
-           : h("p", { class: "note" }, "Complete every row first. Your instructor will check the rack and the drawer before signing."),
+      done ? h("p", {}, "The record is complete. The instructor checks the rack and the drawer, then signs here.")
+           : h("p", { class: "note" }, "Complete every row. The instructor then checks the rack and the drawer before signing."),
       h("div", { class: "grid2" }, h("div", { class: "field" }, h("label", { for: "so-name" }, "Instructor"), name), h("div", { class: "field" }, h("label", { for: "so-pw" }, "Password"), pw)),
       h("div", { class: "tools" }, h("button", { class: "primary", disabled: done ? null : "", onclick: go }, "Sign off")), msg);
   }
   drawSign();
   return [h("h3", {}, "Reset record"),
-    h("p", { class: "sub" }, "Check off each device once it's been reset and verified, and record your proof."), resetTable,
+    h("p", { class: "sub" }, "Mark each device complete after you reset and verify the device, and record your proof."), resetTable,
     h("h3", {}, "Utility drawer"),
-    h("p", { class: "sub" }, "Check off each item as it goes back in the drawer, and note anything that's missing or damaged."), drawerTable,
+    h("p", { class: "sub" }, "Mark each item present after you return the item to the drawer, and note any missing or damaged item."), drawerTable,
     h("h3", {}, "Instructor sign-off"), signBox];
 }
 function checkDialog(r) {
@@ -114,10 +114,10 @@ function checkDialog(r) {
   const run = async () => {
     out.textContent = "Checking…";
     const key = await signoffKey(pw.value).catch(() => null);
-    if (!key) { out.textContent = "That password isn't right."; return; }
+    if (!key) { out.textContent = "Incorrect password."; return; }
     const ok = (await makeCode(key, restoreCanon(r, r.sign))) === r.sign.code;
     out.className = ok ? "note" : "note warn";
-    out.textContent = ok ? `Genuine. ${r.sign.by} signed this record on ${fmtDate(r.sign.date)}, and nothing has changed since.` : "Not genuine. Either this code wasn't made with the instructor password, or the record was changed after it was signed.";
+    out.textContent = ok ? `Valid. ${r.sign.by} signed this record on ${fmtDate(r.sign.date)}, and the record has not changed.` : "Not valid. The code was not created with the instructor password, or the record changed after signing.";
   };
   pw.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
   ask("Check a sign-off", [h("p", {}, "For instructors only. Enter the instructor password to confirm that an instructor signed off on this exact record."), pw, out],

@@ -17,10 +17,10 @@ const VB = { w: 1540, h: 900 };
 const HOST = (() => { try { return window.parent !== window && window.parent.rbDiagram ? window.parent.rbDiagram : null; } catch { return null; } })();
 if (HOST) document.documentElement.classList.add("embedded");
 const SW_PORTS = ["XG1","XG2","XG3","XG4","XG5","XG6","XG7","XG8","XG9","XG10","XG11","XG12","OOB"];
-const FW_IFS = ["wan1", "internal", "dmz", "guest Wi-Fi"];
+const FW_IFS = ["wan1", "lan", "dmz", "guest Wi-Fi"];
 const SERVICES = ["ALL", "PING", "HTTP", "HTTPS", "SSH", "FTP", "DNS"];
 const KINDS = {
-  isp: "Provider", firewall: "Firewall", switch: "Switch", hypervisor: "Hypervisor", nas: "NAS",
+  isp: "Internet service provider", firewall: "Firewall", switch: "Switch", hypervisor: "Hypervisor", nas: "NAS",
   pi: "Raspberry Pi", laptop: "Laptop", vm: "Virtual machine",
 };
 const ENDPOINT = new Set(["hypervisor", "nas", "pi", "laptop", "vm"]);
@@ -39,7 +39,7 @@ function blankDoc() {
   return {
     v: SCHEMA, meta: { company: "", updated: null },
     devices: [
-      { id: "isp", kind: "isp", name: "Provider (instructor rack)", address: "", mask: "" },
+      { id: "isp", kind: "isp", name: "ISP (instructor rack)", address: "", mask: "" },
       { id: "isplap", kind: "laptop", name: "Internet laptop", ...ep() },
       { id: "fw", kind: "firewall", name: "Firewall", hostname: "",
         interfaces: FW_IFS.map((n) => ({ name: n, address: "", mask: "", ...(n === "guest Wi-Fi" ? { ssid: "" } : {}) })),
@@ -79,7 +79,7 @@ function normalize(x) {
     const v = old.get(base.id);
     if (!v || v.kind !== base.kind) return base;
     const o = { ...base };
-    o.name = String(v.name || base.name);
+    o.name = v.name === "Provider (instructor rack)" ? base.name : String(v.name || base.name);
     for (const k of ["hostname", "address", "mask", "gateway", "vlanTag"]) if (k in base && v[k] != null) o[k] = String(v[k]);
     if ("dhcp" in base) o.dhcp = !!v.dhcp;
     if (base.kind === "switch") {
@@ -89,8 +89,12 @@ function normalize(x) {
       o.ports = base.ports.map((p) => { const q = have.get(p.name) || {}; return { ...p, mode: q.mode || "", pvid: String(q.pvid || ""), tagged: Array.isArray(q.tagged) ? q.tagged : [], shutdown: !!q.shutdown }; });
     }
     if (base.kind === "firewall") {
+      // Saves from before December 22, 2026 called the lan interface "internal".
+      const lan = (n) => (n === "internal" ? "lan" : n);
       for (const k of ["routes", "vips", "policies"]) o[k] = Array.isArray(v[k]) ? v[k] : [];
-      const have = new Map((v.interfaces || []).map((p) => [p.name, p]));
+      o.routes = o.routes.map((q) => ({ ...q, ...("interface" in q ? { interface: lan(q.interface) } : {}) }));
+      o.policies = o.policies.map((q) => ({ ...q, ...("from" in q ? { from: lan(q.from) } : {}), ...("to" in q ? { to: lan(q.to) } : {}) }));
+      const have = new Map((v.interfaces || []).map((p) => [lan(p.name), p]));
       o.interfaces = base.interfaces.map((i) => { const q = have.get(i.name) || {}; return { ...i, address: q.address || "", mask: q.mask || "", ...("ssid" in i ? { ssid: q.ssid || "" } : {}) }; });
     }
     return o;
@@ -100,7 +104,7 @@ function normalize(x) {
     .map((l) => {
       // Saves from before the instructor-rack upstream used LAN, LAN 1 and LAN 2 on the ISP router.
       const OLD = { "LAN 1": "Uplink", "LAN 2": "Internet Wi-Fi", "Internet": "Internet Wi-Fi" };
-      const fix = (e, o) => ({ device: e.device, port: e.device === "isp" ? (OLD[e.port] || (ISP_PORTS.includes(e.port) ? e.port : o.device === "fw" ? "Uplink" : "Internet Wi-Fi")) : String(e.port || "") });
+      const fix = (e, o) => ({ device: e.device, port: e.device === "isp" ? (OLD[e.port] || (ISP_PORTS.includes(e.port) ? e.port : o.device === "fw" ? "Uplink" : "Internet Wi-Fi")) : e.device === "fw" && e.port === "internal" ? "lan" : String(e.port || "") });
       return { id: String(l.id || newId("l")), a: fix(l.a, l.b), b: fix(l.b, l.a) };
     });
   return d;
@@ -136,11 +140,11 @@ function commit() {
 }
 function save() {
   if (HOST) { try { saveFailed = !HOST.save(JSON.parse(JSON.stringify(doc))); } catch { saveFailed = true; } }
-  else { $("saved").textContent = "You're viewing a shared diagram. Any changes you make here won't be saved."; return; }
+  else { $("saved").textContent = "This is a shared, view-only diagram. Changes made here are not saved."; return; }
   const s = $("saved");
   s.classList.toggle("warn", saveFailed);
   // If the browser refuses (storage blocked or full), the share link still holds everything: offer it right here.
-  if (saveFailed) s.textContent = "Your diagram couldn't be saved. Use Back up now at the top of the Report Builder.";
+  if (saveFailed) s.textContent = "The diagram was not saved. Select Back up now at the top of the Report Builder.";
   else s.textContent = "Saved with your team file at " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
 function updateButtons() {
@@ -201,7 +205,10 @@ function assignVlanColors() {
   if (changed) doc.meta.vlanColors = vc;
   return changed;
 }
-const vcolor = (v) => { const i = doc.meta.vlanColors?.[v]; return i === undefined ? "#64748b" : VPAL[i % VPAL.length]; };
+// The same colors, brighter, for the dark drawing on screen. PDFs and PNGs are white and use VPAL.
+const VPAL_LIVE = ["#5b9dff", "#ff8b3d", "#b08cff", "#ff72b8", "#ffd23f", "#3ee07f", "#30d5f2", "#ff7373", "#9093ff", "#dba15f", "#a8e63a", "#a3b4cb"];
+let live = false;   // true while the drawing on screen is being built
+const vcolor = (v) => { const i = doc.meta.vlanColors?.[v]; return i === undefined ? (live ? "#8fa3bf" : "#64748b") : (live ? VPAL_LIVE : VPAL)[i % VPAL.length]; };
 // The VLANs a cable carries: those of the switch port at either end.
 function linkVlans(l) {
   for (const e of [l.a, l.b]) if (e.device === "sw" && e.port) return portVlans(dev("sw").ports.find((p) => p.name === e.port));
@@ -289,7 +296,7 @@ function tabRect(d, name) {
   }
   if (d.kind !== "firewall") return null;
   if (name === "wan1") return { x: d.x + 30, y: d.y - TAB_H / 2, w: TAB_W, h: TAB_H, side: "top" };
-  if (name === "internal") return { x: d.x + 30, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
+  if (name === "lan") return { x: d.x + 30, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
   if (name === "dmz") return { x: d.x + 30 + PITCH, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
   if (name === "guest Wi-Fi") return { x: d.x + w - 45, y: d.y + h / 2 - TAB_H / 2, w: 90, h: TAB_H, side: "right" };
   return null;
@@ -464,20 +471,24 @@ function plug(g, a, wifi) {
   if (wifi) { el("circle", { cx: a.x, cy: a.y, r: 4.5, class: "d-plug" }, g); return; }
   const [dx, dy] = DIR[a.side], v = dx === 0;
   const w = v ? 16 : 11, h = v ? 11 : 16;
-  el("rect", { x: a.x - w / 2 + dx * 3, y: a.y - h / 2 + dy * 3, width: w, height: h, rx: 2.5, class: "d-plug" }, g);
+  el("rect", { x: a.x - w / 2 + dx * 3, y: a.y - h / 2 + dy * 3, width: w, height: h, class: "d-plug" }, g);
 }
 
 function drawInto(root, ui) {
+  live = ui;
   layout();
   const lw = COL, lh = 110, lx = colX(4), ly = 36;
   if (doc.meta.logo) {
     const g = el("g", ui ? { "data-logo": "1", class: "logo-slot", tabindex: 0, role: "button", "aria-label": "Company logo. Select to change or remove it." } : {}, root);
-    el("image", { href: doc.meta.logo, x: lx, y: ly, width: lw, height: lh, preserveAspectRatio: "xMaxYMin meet", class: "d-logo" }, g);
+    // A white plate on screen, so a dark logo stays readable on the dark canvas.
+    if (ui) el("rect", { x: lx, y: ly, width: lw, height: lh, class: "logo-plate" }, g);
+    const pd = ui ? 10 : 0;
+    el("image", { href: doc.meta.logo, x: lx + pd, y: ly + pd, width: lw - 2 * pd, height: lh - 2 * pd, preserveAspectRatio: ui ? "xMidYMid meet" : "xMaxYMin meet", class: "d-logo" }, g);
     if (ui) el("rect", { x: lx, y: ly, width: lw, height: lh, class: "logo-hit" }, g);
   } else if (ui) {
     // A placeholder only on screen; exports leave the corner empty until a logo is added.
     const g = el("g", { "data-logo": "1", class: "logo-slot empty", tabindex: 0, role: "button", "aria-label": "Upload your company logo" }, root);
-    el("rect", { x: lx, y: ly, width: lw, height: lh, rx: 8, class: "logo-ph" }, g);
+    el("rect", { x: lx, y: ly, width: lw, height: lh, class: "logo-ph" }, g);
     if (HOST) {
       text(g, lx + lw / 2, ly + 46, "logo-ph-t", "Your logo", "middle");
       text(g, lx + lw / 2, ly + 66, "logo-ph-s", "Add it on the", "middle");
@@ -500,8 +511,10 @@ function drawInto(root, ui) {
     const a11y = ui ? { tabindex: 0, role: "button", "aria-label": `${d.name}, ${KINDS[d.kind]}` } : {};
     const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id ? " sel" : ""), "data-dev": d.id,
       transform: `translate(${d.x},${d.y})`, ...(nests ? {} : a11y) }, gd);
-    el("rect", { width: w, height: h, rx: 10, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, nests && ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
+    el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, nests && ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
     const lines = valueLines(d);
+    if (ui) corners(g, w, h);
+    icon(g, d.kind, d.kind === "switch" || d.id === "isplap" || d.id === "guest" ? w - 36 : 14, 13);
     if (d.kind === "switch") {
       const tx = w - SW_TEXT_W + 6;
       el("line", { x1: tx - 14, y1: 14, x2: tx - 14, y2: h - 14, class: "d-div" }, g);
@@ -510,13 +523,14 @@ function drawInto(root, ui) {
       for (const p of d.ports) {
         const r = portRect(d, p.name), [mode, vl] = portMode(p), on = connected.has(d.id + "|" + p.name);
         const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id } : {}) }, g);
-        el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, rx: 5, class: "d-port" }, pg);
+        el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, class: "d-port" }, pg);
         const pv = portVlans(p);
         if (pv.length) {
           pg.setAttribute("data-vl", pv.join(" "));
           const bw = (r.w - 8) / pv.length;
-          pv.forEach((v, i) => el("rect", { x: r.x - d.x + 4 + i * bw, y: r.y - d.y + r.h - 2.5, width: bw - (pv.length > 1 ? 1 : 0), height: 5, rx: 1.5, fill: vcolor(v) }, pg));
+          pv.forEach((v, i) => el("rect", { x: r.x - d.x + 4 + i * bw, y: r.y - d.y + r.h - 2.5, width: bw - (pv.length > 1 ? 1 : 0), height: 5, fill: vcolor(v) }, pg));
         }
+        if (ui && on && !p.shutdown) led(pg, r.x - d.x + 8, r.y - d.y + 8);
         if (ui && on) ux.push([r.x + r.w - 2, r.y + 2, d.id, p.name, `${d.name} ${p.name}`]);
         text(pg, r.cx - d.x, r.y - d.y + 19, "d-pname", p.name, "middle");
         if (mode) text(pg, r.cx - d.x, r.y - d.y + 33, "d-pmode", mode, "middle");
@@ -528,8 +542,9 @@ function drawInto(root, ui) {
     const dv = devVlan(d);
     if (dv) {
       g.setAttribute("data-vl", dv);
+      if (ui) g.style.setProperty("--vc", vcolor(dv));
       const pw = 16 + dv.length * 7.5;
-      el("rect", { x: w - pw - 8, y: 8, width: pw, height: 17, rx: 8.5, fill: vcolor(dv) }, g);
+      el("rect", { x: w - pw - 8, y: 8, width: pw, height: 17, fill: vcolor(dv) }, g);
       text(g, w - pw / 2 - 8, 20.5, "d-vpill", dv, "middle");
     }
     text(g, w / 2, alone ? h / 2 + 6 : 30, "d-name", d.name, "middle");
@@ -539,9 +554,9 @@ function drawInto(root, ui) {
       for (const v of vmsOf(d.id)) {
         const vg = el("g", { class: "vm" + (ui && sel?.type === "dev" && sel.id === v.id ? " sel" : ""), "data-vm": v.id,
           ...(ui ? { tabindex: 0, role: "button", "aria-label": `${v.name}, virtual machine` } : {}) }, g);
-        el("rect", { x: 12, y, width: w - 24, height: VM_H, rx: 6, class: "d-vm" }, vg);
+        el("rect", { x: 12, y, width: w - 24, height: VM_H, class: "d-vm" }, vg);
         const tv = vnum(v.vlanTag);
-        if (tv) { vg.setAttribute("data-vl", tv); el("rect", { x: 13, y: y + 1, width: 5, height: VM_H - 2, rx: 2, fill: vcolor(tv) }, vg); }
+        if (tv) { vg.setAttribute("data-vl", tv); el("rect", { x: 13, y: y + 1, width: 5, height: VM_H - 2, fill: vcolor(tv) }, vg); }
         const det = [v.vlanTag ? "tag " + v.vlanTag : "", withPrefix(v.address, v.mask) || (v.dhcp ? "DHCP" : "")].filter(Boolean).join("  ");
         text(vg, 24, y + (det ? 17 : 26), "d-vmname", v.name, "start");
         if (v.hostname) text(vg, w - 22, y + (det ? 17 : 26), "d-vmhost", v.hostname, "end");
@@ -553,7 +568,7 @@ function drawInto(root, ui) {
     for (const name of tabs) {
       const t = tabRect(d, name), on = single ? doc.links.some((l) => l.a.device === d.id || l.b.device === d.id) : connected.has(d.id + "|" + name);
       const tg = el("g", { class: "port" + (on ? " on" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id } : {}) }, g);
-      el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, rx: 4, class: "d-tab" }, tg);
+      el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, class: "d-tab" }, tg);
       text(tg, t.x - d.x + t.w / 2, t.y - d.y + 15, "d-tabname", name, "middle");
       if (ui && on) ux.push([t.x + t.w - 1, t.y + 1, d.id, single ? "" : name, `${d.name} ${name}`]);
     }
@@ -563,22 +578,57 @@ function drawInto(root, ui) {
     if (!r) continue;
     const path = pathOf(r.pts), wifi = isWifi(l);
     const lv = wifi ? [] : linkVlans(l);
-    const busy = ui && sel && (sel.type === "link" ? sel.id === l.id : [l.a.device, l.b.device].includes(sel.id) || [l.a.device, l.b.device].includes(dev(sel.id)?.host));
-    const g = el("g", { class: "lk" + (ui && sel?.type === "link" && sel.id === l.id ? " sel" : "") + (ui && l.id === freshLink ? " fresh" : "") + (busy ? " busy" : ""),
+    const near = ui && sel?.type === "dev" && ([l.a.device, l.b.device].includes(sel.id) || [l.a.device, l.b.device].includes(dev(sel.id)?.host));
+    const g = el("g", { class: "lk" + (ui && sel?.type === "link" && sel.id === l.id ? " sel" : "") + (ui && l.id === freshLink ? " fresh" : "") + (near ? " near" : ""),
       "data-link": l.id, ...(lv.length ? { "data-vl": lv.join(" ") } : {}) }, gl);
+    const down = [l.a, l.b].some((e) => e.device === "sw" && dev("sw").ports.find((p) => p.name === e.port)?.shutdown);
+    if (down) g.classList.add("down");
     if (!wifi) el("path", { d: path, class: "d-case" }, g);
+    if (ui && !down) (lv.length ? lv.slice(0, 1) : [""]).forEach((v) => el("path", { d: path, class: "halo", style: v && lv.length === 1 ? `stroke:${vcolor(v)}` : null }, g));
     if (lv.length === 1) el("path", { d: path, class: "d-link", style: `stroke:${vcolor(lv[0])}` }, g);
     else if (lv.length > 1) {
       // A trunk: one dash per VLAN, repeating along the cable.
       const seg = 12, gap = seg * (lv.length - 1);
       lv.forEach((v, i) => el("path", { d: path, class: "d-link stripe", style: `stroke:${vcolor(v)};stroke-dasharray:${seg} ${gap};stroke-dashoffset:${-i * seg};stroke-linecap:butt` }, g));
     } else el("path", { d: path, class: "d-link" + (wifi ? " wifi" : "") }, g);
-    if (ui) el("path", { d: path, class: "d-flow" }, g);
+    if (ui && !down) traffic(g, path, lv, wifi, r.ends[l.a.device === "isp" || l.a.device === "fw" ? 0 : 1]);
     r.ends.forEach((a) => plug(g, a, wifi));
     if (ui) el("path", { d: path, class: "hit" }, g);
   }
   if (ux.length) { const gu = el("g", { class: "unplugs" }, root); for (const a of ux) unplugBtn(gu, ...a); }
   drawLegend(root, ui);
+}
+// ---- on-screen detail: corner marks, link lights and moving traffic. None of it is exported.
+const ICONS = {
+  isp: "M10 1.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17M1.5 10h17M10 1.5c-5 5-5 12 0 17M10 1.5c5 5 5 12 0 17",
+  firewall: "M10 1.5l7.5 3v5c0 4.5-3 7.5-7.5 9c-4.500-1.500-7.500-4.500-7.500-9v-5zM6.500 10l2.500 2.500l4.500-5",
+  switch: "M2 6.500h13M12 3l3.500 3.500l-3.500 3.500M18 13.500h-13M8 10l-3.500 3.500l3.500 3.500",
+  hypervisor: "M2 2.500h16v6h-16zM2 11.500h16v6h-16zM5 5.500h.01M5 14.500h.01M9 5.500h6M9 14.500h6",
+  nas: "M3 1.500h14v17h-14zM3 7h14M3 12.500h14M6 4.250h5M6 9.750h5M6 15.500h5",
+  pi: "M5 5h10v10h-10zM8 1.500v3.500M12 1.500v3.500M8 15v3.500M12 15v3.500M1.500 8h3.500M1.500 12h3.500M15 8h3.500M15 12h3.500",
+  laptop: "M3.500 3.500h13v9.500h-13zM1 16.500h18",
+};
+function icon(g, kind, x, y) { if (ICONS[kind]) el("path", { d: ICONS[kind], class: "d-ico", transform: `translate(${x},${y})` }, g); }
+function corners(g, w, h) {
+  const k = 12;
+  el("path", { class: "corner", d: `M0,${k}V0H${k}M${w - k},0H${w}V${k}M${w},${h - k}V${h}H${w - k}M${k},${h}H0V${h - k}` }, g);
+}
+let leds = 0;
+function led(g, cx, cy) { el("circle", { cx, cy, r: 2.6, class: "led", style: `--i:${(leds = (leds + 5) % 13)}` }, g); }
+function traffic(g, path, lv, wifi, ap) {
+  if (wifi) {
+    // Radio waves leaving the access point.
+    [13, 21, 29].forEach((q, i) => el("path", { class: "wave", style: `--i:${i}`, d: `M${ap.x + q * 0.8},${ap.y - q * 0.6}A${q},${q} 0 0 1 ${ap.x + q * 0.8},${ap.y + q * 0.6}` }, g));
+    return;
+  }
+  // On a trunk, each VLAN has its own packets in its own color.
+  const many = lv.length > 1, set = many ? lv : [lv[0] || ""];
+  set.forEach((v, i) => {
+    const st = `--at:${(i / set.length).toFixed(3)}` + (v ? `;--pc:${vcolor(v)}` : "");
+    el("path", { d: path, class: "pk tail", style: st }, g);
+    el("path", { d: path, class: "pk", style: st }, g);
+  });
+  el("path", { d: path, class: "pk back" }, g);
 }
 function unplugBtn(g, cx, cy, devId, port, label) {
   const b = el("g", { class: "unplug", "data-unplug": devId + "|" + port, tabindex: 0, role: "button", "aria-label": "Remove the cable from " + label }, g);
@@ -595,17 +645,20 @@ function drawLegend(root, ui) {
   vs.forEach((v, i) => {
     const y = y0 + 12 + i * step, svi = dev("sw").svis.find((s) => vnum(s.vlan) === v);
     const r = el("g", { class: "leg", "data-leg": v, ...(ui ? { tabindex: 0, role: "button", "aria-label": `VLAN ${v}. Hover to highlight it.` } : {}) }, g);
-    el("rect", { x, y, width: 14, height: 14, rx: 3, fill: vcolor(v) }, r);
+    el("rect", { x, y, width: 14, height: 14, fill: vcolor(v) }, r);
     text(r, x + 22, y + 11.5, "d-legt", "VLAN " + v + (svi && svi.address ? "   " + netOf(svi.address, svi.mask) : ""), "start");
   });
 }
 function renderSvg() {
   svg.replaceChildren();
+  // The drawing is rebuilt on every change. Starting each animation this far in keeps the traffic moving without a jump.
+  svg.style.setProperty("--now", `-${(performance.now() / 1000).toFixed(3)}s`);
+  leds = 0;
   drawInto(svg, true);
   if (view === "table") renderTable();
   const gx = colX(4);
   const tips = hasContent() ? ["Solid: cable.  Dashed: Wi-Fi."]
-    : ["Solid: cable.  Dashed: Wi-Fi.", "", "Drag from a labeled port to", "another device to add a cable.", "", "Select a device to enter", "its settings."];
+    : ["Solid: cable.  Dashed: Wi-Fi.", "", "To add a cable, drag from a", "labeled port to another device.", "", "To enter settings, select", "a device."];
   const g = el("g", {}, svg);
   tips.forEach((s, i) => text(g, gx, 36 + 110 + 30 + i * 22, "ghint", s));
 }
@@ -635,7 +688,7 @@ function unplug(key) {
   doc.links = doc.links.filter((l) => !gone.includes(l));
   if (sel?.type === "link" && gone.some((l) => l.id === sel.id)) sel = null;
   commit(); renderSvg(); renderPanel();
-  toast(gone.length > 1 ? "Cables removed. Use Undo to bring them back." : "Cable removed. Use Undo to bring it back.");
+  toast(gone.length > 1 ? "Cables removed. Select Undo to restore them." : "Cable removed. Select Undo to restore the cable.");
 }
 svg.addEventListener("click", (e) => { const u = e.target.closest("[data-unplug]"); if (u) unplug(u.dataset.unplug); });
 svg.addEventListener("keydown", (e) => { const u = e.target.closest?.("[data-unplug]"); if (u && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); unplug(u.dataset.unplug); } });
@@ -714,12 +767,12 @@ function addLink(a, b) {
   doc.links.push(l); freshLink = l.id; clearTimeout(freshT); freshT = setTimeout(() => { freshLink = null; }, 900);
   commit(); select({ type: "link", id: l.id });
   const needPort = (e) => portsFor(dev(e.device)).length && !e.port;
-  toast(gone.length ? "The old cable was replaced. Use Undo to bring it back." : needPort(a) || needPort(b) ? "Cable added. Choose the port it plugs into." : "Cable recorded.");
+  toast(gone.length ? "The new cable replaced the old cable. Select Undo to restore the old cable." : needPort(a) || needPort(b) ? "Cable added. Choose the port for each end." : "Cable recorded.");
 }
 function setPort(l, end, port) {
   end.port = port;
   const gone = occupied(end, l);
-  if (gone.length) { doc.links = doc.links.filter((x) => !gone.includes(x)); toast("Replaced the old cable on " + port + ". Undo brings it back."); }
+  if (gone.length) { doc.links = doc.links.filter((x) => !gone.includes(x)); toast("Replaced the old cable on " + port + ". Select Undo to restore the old cable."); }
   commit(); renderSvg();
 }
 
@@ -854,26 +907,26 @@ function portSelect(l, end) {
 function linkEditor(l) {
   const A = dev(l.a.device), B = dev(l.b.device);
   return [field(A.name, portSelect(l, l.a)), field(B.name, portSelect(l, l.b)),
-    h("p", { class: "muted" }, "Enter switch port settings on the switch itself. If you choose a port that already has a cable, the new cable will replace it.")];
+    h("p", { class: "muted" }, "Enter switch port settings on the switch itself. If you choose a port that already has a cable, the new cable replaces the old cable.")];
 }
 function help() {
   ask("How to use the Network Diagram", [
-    h("p", {}, "Use this diagram to record the network your team has built on the rack. Each Cyber Hub page ends with an “Update your network diagram” box that tells you what to add from that lab."),
+    h("p", {}, "The diagram is your team's record of the network on your rack. Near the end of each lab, a box titled “Update your network diagram” lists what to add."),
     sec("Record a cable"),
-    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, and drop it on the device at the other end. If you drop it on a specific port, that port is recorded too. If a port already has a cable, the new one replaces it, and you can use Undo to bring the old one back."),
+    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the device at the other end. To record the port on that device, drop the cable on the port. If the port already has a cable, the new cable replaces the old cable."),
     sec("Enter settings"),
-    h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab lists every interface and cable you've entered next to the addressing plan for your rack."),
+    h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
-    h("p", {}, "Each VLAN gets its own color the first time you use it. Ports, cables, VMs and devices are colored by their VLAN, and trunk cables are striped with every VLAN they carry. Hover over a VLAN in the legend to highlight everything on it."),
+    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable carries a moving packet in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
     sec("Remove a cable"),
-    h("p", {}, "Select the small × on a port that has a cable, or select the cable and choose Delete cable. You can use Undo to bring it back."),
+    h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then select Delete cable. Undo restores the cable."),
     sec("Your logo"),
     h("p", {}, HOST ? "You can add or change your logo on the Team Log cover." : "Select Upload logo in the top corner of the diagram and choose a PNG or JPG. Select your logo again to change or remove it."),
     sec("Save and share"),
-    h("p", {}, "Your diagram saves with the rest of your team file and is included in every Cyber Hub export. If your instructor asks for a link, use Copy share link to make a view-only copy."),
+    h("p", {}, "The diagram is saved in your team file and appears in every Cyber Hub export. If your instructor asks for a link, select Copy share link, which creates a view-only copy."),
     sec("The addressing plan"),
-    h("p", {}, "The Planned column in the Addressing table shows the addressing plan for your rack. Anything you enter that doesn't match the plan is marked in amber. Your diagram and exports only show what you entered."),
-    h("p", { class: "muted" }, "Matching the plan doesn't mean it works. Always test on the rack."),
+    h("p", {}, "The Planned column in the Addressing table shows the addressing plan for your rack. Entries that differ from the plan are marked in amber. The diagram and the exports show only your own entries."),
+    h("p", { class: "muted" }, "The table checks your entries, not the devices. Test every connection on the rack."),
   ], [["Close"]]);
 }
 
@@ -884,8 +937,8 @@ function renderPanel() {
   // The panel always shows. With nothing selected it says how to get started; the drawing scales to fit beside it.
   if (!s) {
     kids.push(h("h2", {}, "Your network diagram"),
-      h("p", {}, "Use this diagram to record the network your team has built on the rack. Each Cyber Hub page tells you what to add."),
-      h("p", {}, "Select a device to enter its settings. To add a cable, drag from a labeled port to the device at the other end."),
+      h("p", {}, "The diagram is your team's record of the network on your rack. Each lab page tells you what to add."),
+      h("p", {}, "To enter settings, select a device. To add a cable, drag from a labeled port to the device at the other end."),
       h("p", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); help(); } }, "How to use the network diagram")));
   } else if (sel.type === "dev") {
     kids.push(h("h2", {}, s.name), h("p", { class: "kind" }, s.kind === "vm" ? "Virtual machine on the hypervisor" : KINDS[s.kind]));
@@ -910,7 +963,7 @@ function prefixToMask(p) {
 // The addressing plan, as Reference: Rack Schema and VLAN Plan shows it. R is the rack number.
 // [address, prefix, gateway] for a fixed address, or { dhcp: "range" } for a DHCP client.
 const PLAN = {
-  "isp|Uplink": ["10.R.200.1", 24], "fw|wan1": ["10.R.200.2", 24], "fw|internal": ["10.R.100.1", 24],
+  "isp|Uplink": ["10.R.200.1", 24], "fw|wan1": ["10.R.200.2", 24], "fw|lan": ["10.R.100.1", 24],
   "fw|dmz": ["10.R.40.1", 24], "fw|guest Wi-Fi": ["10.R.50.1", 24], "sw|OOB": ["192.168.1.254", 24],
   "sw|VLAN 10": ["10.R.10.254", 24], "sw|VLAN 20": ["10.R.20.254", 24], "sw|VLAN 30": ["10.R.30.254", 24],
   "sw|VLAN 100": ["10.R.100.254", 24],
@@ -1017,17 +1070,17 @@ function renderTable() {
       flagged(r.ip, r.diff.ip), flagged(r.mask, r.diff.mask), flagged(r.gw, r.diff.gw)], (r) => r.d.id, "addr");
   const nd = A.reduce((n, r) => n + Object.keys(r.diff).length, 0);
   const planNote = !HOST ? null
-    : !rk ? h("p", { class: "plannote" }, "Add your rack number on the Team Log cover to see the plan for your rack.")
-    : nd ? h("p", { class: "plannote warn" }, `${nd} ${nd === 1 ? "entry differs" : "entries differ"} from the plan and marked in amber. Either the rack or your diagram is wrong, so check the device and fix whichever one is off.`)
-    : h("p", { class: "plannote" }, "Everything you've entered matches the plan. That doesn't mean it works, so test it on the rack.");
+    : !rk ? h("p", { class: "plannote" }, "To see the plan for your rack, enter your rack number on the Team Log cover.")
+    : nd ? h("p", { class: "plannote warn" }, `${nd} ${nd === 1 ? "entry differs" : "entries differ"} from the plan, marked in amber. Check the setting on the device. If the device is wrong, correct the device. If the diagram is wrong, correct the diagram.`)
+    : h("p", { class: "plannote" }, "Every entry matches the plan. The table does not check the devices, so test each connection on the rack.");
   const ct = C.length ? tableEl("Connections", ["Device", "Port", "Connects to", "Port", "Mode", "VLANs"], C,
     (r, first) => [r.A.name, dash(r.pa), r.B.name, dash(r.pb), dash(r.mode), dash(r.vlans)], (r) => r.A.id + r.pa, "conn")
     : h("p", { class: "muted" }, "No cables recorded yet.");
   const head = (title, note, t) => h("div", { class: "thead" }, h("div", {}, h("h2", {}, title), h("p", { class: "muted" }, note)),
     t.tagName === "TABLE" ? h("button", { class: "small", onclick: () => copyTable(t) }, "Copy table") : null);
   tableView.replaceChildren(
-    head("Addressing table", "Every interface you've entered, next to the plan for your rack. Select a row to edit that device.", at), planNote, at,
-    head("Connections", "Every cable you've recorded, with each switch port's mode and VLANs.", ct), ct);
+    head("Addressing table", "Your interface settings, compared with the plan for your rack. To edit a device, select its row.", at), planNote, at,
+    head("Connections", "Your cables, with the mode and VLANs of each switch port.", ct), ct);
   tableView.scrollTop = top;
 }
 let view = "canvas";
@@ -1119,7 +1172,7 @@ async function exportPng() {
   try {
     const c = await renderPng(); const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     download(blob, fileBase() + ".png"); toast("PNG downloaded.");
-  } catch { toast("This browser couldn't create the PNG. Try Print, then Save as PDF instead."); }
+  } catch { toast("The PNG was not created. Select More, then Print, and save the diagram as a PDF."); }
 }
 // Used by the Report Builder: the diagram as an image for the PDFs and the SSP, the share link, and a reload.
 window.rbPNG = async () => { const c = await renderPng(); return c.toDataURL("image/png"); };
@@ -1158,7 +1211,7 @@ $("logofile").addEventListener("change", async (e) => {
   if (!f) return;
   let d = null;
   try { d = await readLogo(f); } catch {}
-  if (!d) { toast("That file couldn't be used as a logo. Try a PNG or JPG image."); return; }
+  if (!d) { toast("That file cannot be used as a logo. Choose a PNG or JPG image."); return; }
   doc.meta.logo = d; commit(); renderAll(); toast("Your logo has been added.");
 });
 const more = $("more");
@@ -1169,11 +1222,25 @@ $("b-open").onclick = () => $("file").click();
 $("file").onchange = async (e) => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
-  try { const o = JSON.parse(await f.text()); normalize(o); ask("Open " + f.name + "?", [h("p", {}, "This will replace the diagram on screen. If you want to keep it, copy its share link first.")], [["Cancel"], ["Open", () => load(o, "Opened " + f.name)]]); }
-  catch { toast("That file isn't a diagram backup."); }
+  try { const o = JSON.parse(await f.text()); normalize(o); ask("Open " + f.name + "?", [h("p", {}, "The file replaces the diagram on screen. To keep the current diagram, copy its share link first.")], [["Cancel"], ["Open", () => load(o, "Opened " + f.name)]]); }
+  catch { toast("That file is not a diagram backup."); }
 };
+// Motion runs all the time. Accessibility rules (WCAG 2.2.2) call for a way to stop it, and a computer set to reduce
+// motion starts paused.
+const STILL_KEY = "cyberhub-diagram-still";
+let still = (() => { try { const s = localStorage.getItem(STILL_KEY); if (s) return s === "1"; } catch {} return matchMedia("(prefers-reduced-motion:reduce)").matches; })();
+function setStill(on, keep) {
+  still = on; svg.classList.toggle("still", on);
+  $("b-motion").textContent = on ? "Play animation" : "Pause animation";
+  if (keep) try { localStorage.setItem(STILL_KEY, on ? "1" : "0"); } catch {}
+}
+$("b-motion").onclick = () => setStill(!still, true);
+setStill(still);
+// Printing uses the white drawing, the same as the PDFs.
+addEventListener("beforeprint", () => { svg.classList.remove("live"); svg.replaceChildren(); drawInto(svg, false); });
+addEventListener("afterprint", () => { svg.classList.add("live"); renderSvg(); });
 $("b-print").onclick = () => { setView("canvas"); setTimeout(() => print(), 50); };
-$("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This will clear every cable and setting."), h("p", { class: "muted" }, "You can undo this, and earlier versions are kept in History.")],
+$("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This removes every cable and setting."), h("p", { class: "muted" }, "Select Undo to restore the diagram. Earlier versions are also in History.")],
   [["Cancel"], ["Reset", () => { const co = doc.meta.company, lg = doc.meta.logo; doc = blankDoc(); doc.meta.company = co; if (lg) doc.meta.logo = lg; sel = null; sharedJSON = null; commit(); renderAll(); }, "danger"]]);
 $("company").addEventListener("input", (e) => { doc.meta.company = e.target.value; });
 $("company").addEventListener("change", commit);
@@ -1202,7 +1269,7 @@ async function start() {
       if (differs && hasContent(local)) {
         doc = local; renderAll(); commit();
         ask("Which diagram do you want?", [h("p", {}, "This browser already holds a different diagram" + (local.meta.company ? ` (${local.meta.company})` : "") + "."),
-          h("p", {}, "Opening the link will replace it. If you want to keep the one in this browser, cancel and copy its share link first.")],
+          h("p", {}, "The link replaces the diagram in this browser. To keep the current diagram, cancel and copy its share link first.")],
           [["Keep this browser's diagram", () => { sharedJSON = null; updateButtons(); }], ["Open the link", () => { load(linked, "Opened the shared diagram."); sharedJSON = snapshot(); updateButtons(); }]]);
         return;
       }

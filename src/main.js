@@ -42,8 +42,8 @@ function renderAll() {
 function renderSaveBar() {
   const bar = $("savebar"), s = $("saved"), b = $("backup");
   bar.classList.toggle("bad", saveFailed);
-  if (!db) s.textContent = "This browser can't save your work. Use Save team file so you don't lose anything.";
-  else if (saveFailed) s.textContent = "Your work couldn't be saved in this browser. Back up now so you don't lose anything.";
+  if (!db) s.textContent = "This browser can't save your work. Save a team file before you close the page.";
+  else if (saveFailed) s.textContent = "Your work was not saved in this browser. Back up now, before you close the page.";
   else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser as you type.";
   const age = Date.now() - (lastBackup || sessionStart), edited = !!doc.meta.updated && dirtySinceBackup;
   if (backupState === "on") {
@@ -51,7 +51,7 @@ function renderSaveBar() {
   } else if (backupState === "paused") {
     b.replaceChildren(h("span", { class: "bkwarn" }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
   } else if (edited && (!lastBackup || age > 20 * 60e3)) {
-    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file so you don't lose anything.` : "You haven't backed up yet. Save a team file to keep your work safe.";
+    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file.` : "This work has no backup. Save a team file.";
     b.replaceChildren(h("span", { class: "bkwarn" + (age > 60 * 60e3 ? " red" : "") }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
   } else {
     b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"), lastBackup ? h("button", { class: "small", onclick: backupNow }, "Back up now") : null);
@@ -76,7 +76,7 @@ $("b-export").addEventListener("click", () => {
   if (state.tab === "var") return exportDoc("var");
   if (state.tab === "ssp") return exportDoc("ssp");
   const l = LABS.find((x) => x.num === state.log);
-  ask("Export the Team Log", [h("p", {}, "Each Cyber Hub page asks you to submit that Cyber Hub's section. For the final submission, you'll export the whole log.")],
+  ask("Export the Team Log", [h("p", {}, "For a lab, export that Cyber Hub's section. For the final submission, export the whole log.")],
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
 });
 $("b-save").addEventListener("click", backupNow);
@@ -85,8 +85,8 @@ $("b-open").addEventListener("click", async () => {
   let x; try { x = parseTeamFile(await f.text()); } catch (e) { return toast(e.message, true); }
   const newer = doc.meta.updated > x.savedAt + 60e3 && imageRefs(doc).size + JSON.stringify(doc.log).length > 2000;
   ask("Open this team file?", [h("p", {}, `${f.name}, saved ${x.savedAt ? fmtTime(x.savedAt) : "at an unknown time"}${x.savedBy ? " by " + x.savedBy : ""}.`),
-    newer ? h("p", { class: "note warn" }, `This browser has work from ${fmtTime(doc.meta.updated)}, which is newer than this file. Opening the file will replace it, but a copy will stay in History.`) : h("p", {}, "Opening a team file replaces the work in this browser. A copy of your current work will stay in History.")],
-    [["Cancel"], ["Add it to mine instead", () => mergeFile(x)], ["Open it", () => loadTeamFile(x).then(() => toast("Team file opened.")), "primary"]]);
+    newer ? h("p", { class: "note warn" }, `This browser has work from ${fmtTime(doc.meta.updated)}, which is newer than this file. The file replaces the newer work. A copy of the newer work stays in History.`) : h("p", {}, "The file replaces the work in this browser. A copy of your current work stays in History.")],
+    [["Cancel"], ["Add to my work instead", () => mergeFile(x)], ["Open file", () => loadTeamFile(x).then(() => toast("Team file opened.")), "primary"]]);
 });
 $("b-merge").addEventListener("click", async () => {
   const f = await pickFile(".cyberhub,application/json"); if (!f) return;
@@ -95,33 +95,33 @@ $("b-merge").addEventListener("click", async () => {
 $("b-history").addEventListener("click", showHistory);
 $("b-setup").addEventListener("click", () => {
   const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
-  if (framed) return ask("Open the app on its own page", [h("p", {}, "Automatic backup won't work inside another page, such as a preview. Open the Report Builder at its own address and set it up there:"), h("p", {}, h("code", {}, "https://glgoltz.github.io/report-builder/"))], [["OK", null, "primary"]]);
-  if (!canAutoBackup()) return ask("Automatic backup isn't available here", [h("p", {}, "This browser can't save a backup file on its own. Automatic backup works in Chrome and Edge on Windows, Mac and Chromebook laptops. It doesn't work on phones, tablets, Firefox, Safari or Brave."), h("p", {}, "Use Back up now in the save bar at the end of each session, and upload the file to your team's Google Drive folder.")], [["OK", null, "primary"]]);
-  ask("Set up automatic backup", [h("p", {}, "Choose where to keep your backup file. It will update every few minutes while you work, and again when you leave the page."),
-    h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder and the backup will sync on its own. Otherwise, choose Documents and upload the file to Drive at the end of each session.")],
+  if (framed) return ask("Open the app on its own page", [h("p", {}, "Automatic backup does not work inside another page, such as a preview. Set up the backup at the Report Builder's own address:"), h("p", {}, h("code", {}, "https://glgoltz.github.io/report-builder/"))], [["OK", null, "primary"]]);
+  if (!canAutoBackup()) return ask("Automatic backup is not available", [h("p", {}, "Automatic backup works in Chrome and Edge on Windows, Mac and Chromebook laptops. Phones, tablets, Firefox, Safari and Brave do not support automatic backup."), h("p", {}, "At the end of each session, select Back up now at the top of the page. Then upload the file to your team's Google Drive folder.")], [["OK", null, "primary"]]);
+  ask("Set up automatic backup", [h("p", {}, "Choose where to keep your backup file. The Report Builder updates the file every few minutes while you work, and again when you leave the page."),
+    h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder, and Drive uploads each backup for you. Otherwise, choose Documents, and upload the file to Drive at the end of each session.")],
     [["Cancel"], ["Choose the file", setupBackup, "primary"]]);
 });
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
-const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "1";
+const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "2";
 // The Canvas style guide's callout box: colored left rule, tinted background, colored title.
 const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, h("p", { class: "ct" }, title), ...kids);
 function welcomeBody() {
   const sec = (t, ...kids) => h("div", { class: "wsec" }, h("h3", {}, t), ...kids);
   return [
-    h("p", { class: "wlead" }, "This is where your team keeps its whole project: the Team Log, your network diagram, and the two reports you'll write for a client. You fill in the forms, and the Report Builder formats every PDF you submit."),
-    sec("Why it works this way", h("p", {}, "Security teams don't format reports by hand. Assessors fill in their findings in a reporting platform, compliance teams work through each control, and the software produces the final document. You'll work the same way.")),
-    sec("What's in each tab", h("ul", {},
-      h("li", {}, h("b", {}, "Team Log: "), "your cover page, signed team agreement, and a section for each Cyber Hub with your sessions, commands, troubleshooting tickets, answers and evidence. It's your team's record, not just something you hand in."),
-      h("li", {}, h("b", {}, "Diagram: "), "a drawing of the network you've built. Each Cyber Hub page tells you when to update it, and it's included in every export."),
-      h("li", {}, h("b", {}, "VAR: "), "the vulnerability assessment report you'll write about another team's rack in Cyber Hub 12."),
-      h("li", {}, h("b", {}, "SSP: "), "the system security plan you'll write for your own rack in Cyber Hub 13."))),
+    h("p", { class: "wlead" }, "The Report Builder holds your team's project records: the Team Log, the network diagram, the vulnerability assessment report (VAR) and the system security plan (SSP). You fill in the forms, and the Report Builder formats every PDF you submit."),
+    sec("Reporting platforms in industry", h("p", {}, "Security assessors and compliance teams enter their work in a reporting platform, and the software produces the final document. The Report Builder follows the same process.")),
+    sec("Tabs", h("ul", {},
+      h("li", {}, h("b", {}, "Team Log: "), "your cover page, your signed team agreement, and a section for each Cyber Hub. Each section holds your sessions, configuration changes, troubleshooting tickets, answers and evidence."),
+      h("li", {}, h("b", {}, "Diagram: "), "a drawing of the network on your rack. Each lab page tells you what to add, and every export includes the diagram."),
+      h("li", {}, h("b", {}, "VAR: "), "the report you write in Cyber Hub 12 about another team's network."),
+      h("li", {}, h("b", {}, "SSP: "), "the plan you write in Cyber Hub 13 for your own network."))),
     callout("caution", "Saving your work", h("ul", {},
-      h("li", {}, "Your work saves as you type, but only in this browser on this laptop."),
-      h("li", {}, h("b", {}, "Back up at the end of every session: "), "Choose Save and export, then Save team file, and upload the file to your team's Google Drive folder. That file is your real copy."),
-      h("li", {}, "If you're starting a session on a different laptop, use Open team file to open your newest team file."),
-      h("li", {}, "In Chrome or Edge, you can use Set up automatic backup to keep a backup file up to date for you. If you see a red warning at the top, you haven't backed up."),
-      h("li", {}, "One person types for the team each session. Teammates can draft on their own laptops, and the typist can bring their work in with Add from a teammate's file."))),
-    callout("danger", "Handle it like real client work", h("p", {}, "Your VAR describes how to break into another team's network. Share it only with that team's members, never with \"anyone with the link\".")),
+      h("li", {}, "The Report Builder saves your work as you type, but only in this browser on this laptop."),
+      h("li", {}, h("b", {}, "Back up at the end of every session: "), "select ", h("b", {}, "Save and export > Save team file"), ", and upload the file to your team's Google Drive folder. The team file is your official copy."),
+      h("li", {}, h("b", {}, "On a different laptop: "), "at the start of the session, open the newest team file with ", h("b", {}, "Save and export > Open team file"), "."),
+      h("li", {}, h("b", {}, "In Chrome or Edge: "), "select ", h("b", {}, "Save and export > Set up automatic backup"), " to keep a backup file up to date. A red warning at the top of the page means that your latest work has no backup."),
+      h("li", {}, h("b", {}, "Several laptops: "), "one person keeps the team file. Teammates draft on their own laptops and send that person their files, which ", h("b", {}, "Save and export > Add from a teammate's file"), " adds to the team file."))),
+    callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor. Do not use an \"Anyone with the link\" setting.")),
   ];
 }
 function showWelcome(first) {
@@ -134,10 +134,10 @@ $("b-help").addEventListener("click", () => showWelcome(false));
 // ---- history
 async function showHistory() {
   let list = []; try { list = (await historyList()).sort((a, b) => b.at - a.at); } catch {}
-  if (!list.length) return ask("History", [h("p", {}, "No saved versions yet. A new version is saved every few minutes while you work.")], [["OK", null, "primary"]]);
-  ask("History", [h("p", {}, "Restoring a version replaces your current work. Your current work is saved in History first, so you can always go back to it."),
+  if (!list.length) return ask("History", [h("p", {}, "No saved versions yet. The Report Builder saves a new version every few minutes while you work.")], [["OK", null, "primary"]]);
+  ask("History", [h("p", {}, "A restored version replaces your current work. History keeps a copy of your current work first."),
     h("ul", { class: "hist" }, list.slice(0, 120).map((x) => h("li", {}, h("span", {}, h("b", {}, fmtTime(x.at)), " · ", x.label, x.by ? " · " + x.by : ""),
-      h("button", { class: "small", onclick: async () => { closeModal(); await snapshot("Before restoring"); try { doc = normalize(JSON.parse(x.json)); commit(); await save(); renderAll(); toast("Restored the version from " + fmtTime(x.at) + "."); } catch { toast("That version couldn't be restored.", true); } } }, "Restore"))))],
+      h("button", { class: "small", onclick: async () => { closeModal(); await snapshot("Before restoring"); try { doc = normalize(JSON.parse(x.json)); commit(); await save(); renderAll(); toast("Restored the version from " + fmtTime(x.at) + "."); } catch { toast("That version was not restored.", true); } } }, "Restore"))))],
   [["Close"]]);
 }
 

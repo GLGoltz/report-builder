@@ -9,7 +9,7 @@ const full = () => {
     { id: "isp", kind: "isp", address: `10.${R}.200.1`, mask: "24" },
     { id: "isplap", kind: "laptop", hostname: "nw-ext-laptop-01", address: "198.51.100.137", mask: "24", gateway: "198.51.100.1" },
     { id: "fw", kind: "firewall", hostname: "nw-fgt60e-perimeter", interfaces: [
-      { name: "wan1", address: `10.${R}.200.2`, mask: "24" }, { name: "internal", address: `10.${R}.100.1`, mask: "24" },
+      { name: "wan1", address: `10.${R}.200.2`, mask: "24" }, { name: "lan", address: `10.${R}.100.1`, mask: "24" },
       { name: "dmz", address: `10.${R}.40.1`, mask: "24" }, { name: "guest Wi-Fi", address: `10.${R}.50.1`, mask: "24", ssid: "Northwind-Guest-WiFi" }],
       routes: [{ dest: `10.${R}.0.0/16`, nextHop: `10.${R}.100.254` }, { dest: "0.0.0.0/0", nextHop: `10.${R}.200.1` }],
       vips: [{ name: "VIP-HTTP" }, { name: "VIP-FTP" }], policies: [{ name: "Internal_to_DMZ" }] },
@@ -32,7 +32,7 @@ const full = () => {
     { id: "lap", kind: "laptop", hostname: "nw-team-lt03", dhcp: true },
   ], links: [
     L("l1", P("isp", "Uplink"), P("fw", "wan1")), L("l2", P("isp", "Internet Wi-Fi"), P("isplap", "")),
-    L("l3", P("fw", "internal"), P("sw", "XG1")), L("l4", P("fw", "dmz"), P("sw", "XG2")), L("l5", P("fw", "guest Wi-Fi"), P("guest", "")),
+    L("l3", P("fw", "lan"), P("sw", "XG1")), L("l4", P("fw", "dmz"), P("sw", "XG2")), L("l5", P("fw", "guest Wi-Fi"), P("guest", "")),
     L("l6", P("sw", "XG3"), P("hv", "")), L("l7", P("sw", "XG4"), P("nas", "")), L("l8", P("sw", "XG5"), P("admin", "")),
     L("l9", P("sw", "XG9"), P("pi", "")), L("l10", P("sw", "XG10"), P("lap", "")), L("l11", P("sw", "OOB"), P("lap", "")),
   ] };
@@ -41,7 +41,7 @@ const full = () => {
   const b = await chromium.launch(); const out = [];
   for (const [label, logo] of [["no logo", false], ["logo", true]]) {
     const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-    await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '1'); } catch {} });
+    await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '2'); } catch {} });
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(400);
     await p.evaluate(([d, logo]) => { doc.diagram = d; doc.meta.company = d.meta.company; doc.log.cover.rack = "4";
       if (logo) { const c = document.createElement('canvas'); c.width = 300; c.height = 120; const x = c.getContext('2d'); x.fillStyle = '#036'; x.fillRect(0, 0, 300, 120); doc.meta.logo = c.toDataURL('image/png'); }

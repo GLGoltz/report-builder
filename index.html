@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font:14px/1.45 var(--sans);color:var(--body);background:var(--page);display:flex;flex-direction:column}
-button{font:inherit;color:var(--body);background:#fff;border:1px solid var(--border);border-radius:3px;padding:6px 11px;cursor:pointer}
+button{font:inherit;color:var(--body);background:#fff;border:1px solid var(--border);border-radius:0;padding:6px 11px;cursor:pointer}
 button:hover{background:var(--soft)}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.primary:hover{background:var(--accent2);border-color:var(--accent2)}
@@ -18,7 +18,7 @@ button.ghost{border-color:transparent;background:transparent}
 button.ghost:hover{background:var(--soft)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
-input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--border);border-radius:3px;padding:6px 8px;background:#fff;width:100%;min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--border);border-radius:0;padding:6px 8px;background:#fff;width:100%;min-width:0}
 textarea{resize:vertical;line-height:1.45;min-height:38px}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin:0 0 4px}
 .req{color:var(--err)}
@@ -29,15 +29,15 @@ code{font:12.5px var(--mono)}
 .brand{display:flex;flex-direction:column;line-height:1.15}
 .brand b{color:var(--navy);font-size:16px}
 .brand small{color:var(--muted);font-size:12px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seg{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden}
+.seg{display:flex;border:1px solid var(--border);border-radius:0;overflow:hidden}
 .seg button{border:0;border-radius:0;padding:6px 16px}
 .seg button[aria-selected=true]{background:var(--accent);color:#fff}
 .who{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;color:var(--muted);font-size:12.5px}
 .who select{width:auto;max-width:170px}
 .acts{display:flex;gap:6px;margin-left:auto;align-items:center}
 .menu{position:relative}
-.menu-list{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--border);border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5px;z-index:30;min-width:230px;display:flex;flex-direction:column}
-.menu-list button{border:0;text-align:left;border-radius:3px}
+.menu-list{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--border);border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5px;z-index:30;min-width:230px;display:flex;flex-direction:column}
+.menu-list button{border:0;text-align:left;border-radius:0}
 .menu-list hr{border:0;border-top:1px solid var(--hair);margin:4px 0}
 
 .savebar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:12.5px;color:var(--muted);background:var(--page);border-bottom:1px solid var(--hair)}
@@ -51,10 +51,10 @@ code{font:12.5px var(--mono)}
 .rail{width:236px;flex:none;border-right:1px solid var(--border);background:#fff;padding:12px 8px 30px;overflow:auto}
 .rail h3{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 10px 8px}
 .rail h3:first-child{margin-top:4px}
-.step{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;border:0;border-radius:3px;padding:6px 8px;background:transparent}
+.step{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;padding:6px 8px;background:transparent}
 .step:hover{background:var(--soft)}
 .step[aria-current=true]{background:var(--tint)}
-.step .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font:600 10.5px/1 var(--mono);color:var(--muted);background:#fff}
+.step .n{width:24px;height:22px;border-radius:0;border:1.5px solid var(--border);display:grid;place-items:center;font:600 10.5px/1 var(--mono);color:var(--muted);background:#fff}
 .step[aria-current=true] .n{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
 .step b{display:block;color:var(--ink);font-weight:600;font-size:13px;line-height:1.25}
 .step small{display:block;color:#5c5c58;font-size:11.5px}
@@ -64,18 +64,18 @@ code{font:12.5px var(--mono)}
 .work h2{font-size:18px;color:var(--ink);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
 .work h3{font-size:14.5px;color:var(--ink);margin:22px 0 8px}
 .sub{margin:0 0 16px;color:var(--muted);font-size:13px;max-width:72ch}
-.card{background:#fff;border:1px solid var(--border);border-radius:3px;padding:16px 18px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--border);border-radius:0;padding:16px 18px;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
 .grid2 .wide{grid-column:1/-1}
 .field{margin:0 0 12px;min-width:0}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
-.note{border-left:5px solid #5c5c58;background:#f0f0ee;padding:10px 14px;border-radius:2px;font-size:13px;margin:0 0 14px;color:#1f1f1f}
+.note{border-left:5px solid #5c5c58;background:#f0f0ee;padding:10px 14px;border-radius:0;font-size:13px;margin:0 0 14px;color:#1f1f1f}
 .note.warn{border-color:#d97706;background:#fffbeb}
 .note.ok{border-color:#16a34a;background:#f0fdf4}
-.empty{color:var(--muted);font-size:13px;padding:18px;border:1.5px dashed var(--border);border-radius:3px;text-align:center;background:#fff}
+.empty{color:var(--muted);font-size:13px;padding:18px;border:1.5px dashed var(--border);border-radius:0;text-align:center;background:#fff}
 
 .tablewrap{margin:0 0 14px}
-.tbox{border:1px solid var(--border);border-radius:3px;overflow-x:auto;background:#fff;margin:0 0 6px}
+.tbox{border:1px solid var(--border);border-radius:0;overflow-x:auto;background:#fff;margin:0 0 6px}
 table.edit{border-collapse:collapse;width:100%;font-size:13px}
 table.edit th{background:var(--ink);font-size:12px;font-weight:600;color:#fff;text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
 table.edit td{padding:4px 5px;border-bottom:1px solid var(--hair);vertical-align:top;min-width:90px}
@@ -89,9 +89,9 @@ table.edit .fixed{display:block;padding:5px 6px;color:var(--ink)}
 table.edit td.ref-col .fixed{color:var(--muted);font-size:12.5px;min-width:180px}
 table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-size:12.5px}
 
-.well{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px dashed var(--border);border-radius:3px;padding:8px;background:var(--page);min-height:56px}
+.well{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px dashed var(--border);border-radius:0;padding:8px;background:var(--page);min-height:56px}
 .well.over{border-color:var(--accent);background:var(--tint)}
-.thumb{position:relative;margin:0;width:120px;height:80px;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:#fff}
+.thumb{position:relative;margin:0;width:120px;height:80px;border:1px solid var(--border);border-radius:0;overflow:hidden;background:#fff}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .x{position:absolute;top:2px;right:2px;background:rgba(255,255,255,.92);padding:0 6px}
 .thumb .missing{display:grid;place-items:center;height:100%;font-size:11px;color:var(--err)}
@@ -100,33 +100,33 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .qa{border-top:1px solid var(--hair);padding-top:10px;margin-top:10px}
 .qa:first-of-type{border-top:0;margin-top:0;padding-top:0}
 .qa p.q{margin:0 0 6px;color:var(--ink);font-weight:600}
-.deliv{border:1px solid var(--border);border-radius:3px;margin:0 0 12px;overflow:hidden;background:#fff}
+.deliv{border:1px solid var(--border);border-radius:0;margin:0 0 12px;overflow:hidden;background:#fff}
 .deliv header{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px}
 .deliv header b{font-size:13.5px}
 .evn{display:block;margin-bottom:2px;color:#5eead4;font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .deliv .in p.kind{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.deliv header > span{font-size:11px;border:1px solid #5c5c58;color:#d4d4d0;border-radius:2px;padding:1px 7px;font-weight:600}
+.deliv header > span{font-size:11px;border:1px solid #5c5c58;color:#d4d4d0;border-radius:0;padding:1px 7px;font-weight:600}
 .deliv .in{padding:14px 18px 16px}
 .deliv .in p{margin:0 0 8px;font-size:13px}
 .checks{margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
 .checks li::before{content:"✓ ";color:var(--ok)}
 
 .tally{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.tally span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tally span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;border-radius:0;padding:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .tally i{width:8px;height:8px;border-radius:50%}
 .flist{display:flex;flex-direction:column;gap:8px}
-.frow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:3px;padding:9px 12px;cursor:pointer;text-align:left;width:100%}
+.frow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:0;padding:9px 12px;cursor:pointer;text-align:left;width:100%}
 .frow:hover{border-color:#8f8f8b;background:#fff}
 .frow[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .frow .t{display:block;color:var(--ink);font-weight:600}
 .frow .m{display:block;color:var(--muted);font-size:12.5px}
 .frow.dim{opacity:.6}
-.sev{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:3px;color:#fff;padding:5px 0;width:64px;font-variant-numeric:tabular-nums;line-height:1.1}
+.sev{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;color:#fff;padding:5px 0;width:64px;font-variant-numeric:tabular-nums;line-height:1.1}
 .sev b{font:600 15px/1 var(--mono)}
 .sev small{font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
-.sev.mini{width:auto;padding:2px 7px;flex-direction:row;gap:5px;border-radius:3px}
+.sev.mini{width:auto;padding:2px 7px;flex-direction:row;gap:5px;border-radius:0}
 .sev.mini b{font-size:12px}
-.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid var(--border);white-space:nowrap;color:var(--muted);background:#fff}
+.pill{font-size:11.5px;font-weight:600;border-radius:0;padding:2px 8px;border:1px solid var(--border);white-space:nowrap;color:var(--muted);background:#fff}
 .pill.confirmed{color:var(--ok);border-color:#86efac;background:var(--okbg)}
 .pill.false-positive{text-decoration:line-through}
 .pill.not-verified{color:var(--warn);border-color:#fcd34d;background:var(--warnbg)}
@@ -135,28 +135,28 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .panel{width:460px;flex:none;border-left:1px solid var(--border);background:#fff;overflow:auto;padding:16px 18px 60px}
 .panel h2{font-size:16px;color:var(--ink);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12.5px;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:0;padding:3px 10px;font-size:12.5px;background:#fff}
 .chip[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
 .chip code{font-size:11.5px}
-.cvss{border:1px solid var(--border);border-radius:3px;padding:10px 12px;background:var(--page)}
+.cvss{border:1px solid var(--border);border-radius:0;padding:10px 12px;background:var(--page)}
 .cvss-head{display:flex;align-items:center;gap:12px;margin:0 0 8px}
 .cvss-head code{color:var(--muted);word-break:break-all;font-size:11.5px}
 .metric{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
 .metric span{font-size:12px}
-.opts{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:#fff;width:max-content;max-width:100%}
+.opts{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:0;overflow:hidden;background:#fff;width:max-content;max-width:100%}
 .opts button{border:0;border-right:1px solid var(--hair);border-radius:0;padding:4px 9px;font-size:12px}
 .opts button:last-child{border-right:0}
 .opts button[aria-pressed=true]{background:var(--accent);color:#fff}
 .seg3{display:flex;gap:6px;flex-wrap:wrap}
 .seg3 button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:600}
-.ref{font-size:12px;color:var(--muted);background:var(--soft);border-radius:3px;padding:8px 10px;margin:6px 0 0;white-space:pre-wrap;max-height:180px;overflow:auto}
+.ref{font-size:12px;color:var(--muted);background:var(--soft);border-radius:0;padding:8px 10px;margin:6px 0 0;white-space:pre-wrap;max-height:180px;overflow:auto}
 
-.ctrl{border:1px solid var(--border);border-radius:3px;background:#fff;margin:0 0 12px;padding:12px 14px}
+.ctrl{border:1px solid var(--border);border-radius:0;background:#fff;margin:0 0 12px;padding:12px 14px}
 .ctrl h3{margin:0 0 2px;font-size:14px;color:var(--ink)}
 .ctrl .rq{margin:0 0 8px;font-size:13px;color:var(--ink)}
 .missing-list{margin:0 0 14px;padding-left:18px;font-size:13px}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:3px;font-size:13px;z-index:60;max-width:min(560px,calc(100vw - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:0;font-size:13px;z-index:60;max-width:min(560px,calc(100vw - 32px));box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast.bad{background:var(--err)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .card{max-width:560px;width:100%;max-height:85vh;overflow:auto;margin:0}
@@ -217,12 +217,12 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .doc table.form th{background:var(--zebra);color:var(--navy);font-weight:700;width:1.9in}
 .doc table.form tbody tr:nth-child(even) td{background:#fff}
 .doc td.mono,.doc code{font-family:Consolas,Menlo,Monaco,"Courier New",monospace;font-size:9pt;color:var(--ink)}
-.doc .sevtag{display:inline-block;color:#fff;border-radius:3pt;padding:1pt 6pt;font-weight:700;font-size:8.5pt;white-space:nowrap}
-.doc .card{border:1pt solid var(--border);border-radius:5pt;margin:0 0 12pt;overflow:hidden;break-inside:avoid-page;background:#fff}
+.doc .sevtag{display:inline-block;color:#fff;border-radius:0;padding:1pt 6pt;font-weight:700;font-size:8.5pt;white-space:nowrap}
+.doc .card{border:1pt solid var(--border);border-radius:0;margin:0 0 12pt;overflow:hidden;break-inside:avoid-page;background:#fff}
 .doc .card .ch{display:flex;gap:10pt;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:6pt 10pt}
 .doc .card .ch b{font-size:11pt}
 .doc .evn{font-size:7.5pt}
-.doc .card .ch .tag{background:transparent;border:.75pt solid #5c5c58;color:#d4d4d0;border-radius:3pt;padding:1pt 6pt;font-size:8pt;font-weight:700;white-space:nowrap}
+.doc .card .ch .tag{background:transparent;border:.75pt solid #5c5c58;color:#d4d4d0;border-radius:0;padding:1pt 6pt;font-size:8pt;font-weight:700;white-space:nowrap}
 .doc .card .ch code{color:#d4d4d0;font-size:8pt;display:block;margin-top:1pt}
 .doc .card .cb{padding:8pt 10pt}
 .doc .card table{margin:0;border:0}
@@ -232,9 +232,9 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .doc .card tr:last-child th,.doc .card tr:last-child td{border-bottom:0}
 .doc .card figure{margin:8pt 10pt}
 .doc figure{margin:6pt 0 12pt;break-inside:avoid}
-.doc figure img{display:block;max-width:100%;max-height:6.5in;border:1pt solid var(--border);border-radius:4pt}
+.doc figure img{display:block;max-width:100%;max-height:6.5in;border:1pt solid var(--border);border-radius:0}
 .doc figcaption{font-size:8.5pt;color:var(--muted);margin-top:3pt}
-.doc .bar5{display:flex;height:8pt;border-radius:4pt;overflow:hidden;margin:4pt 0 12pt;background:var(--zebra)}
+.doc .bar5{display:flex;height:8pt;border-radius:0;overflow:hidden;margin:4pt 0 12pt;background:var(--zebra)}
 .doc .counts th,.doc .counts td{text-align:center;width:20%}
 .doc .counts td{font-size:16pt;font-weight:700;color:var(--ink);background:#fff!important}
 .doc .counts thead th{border-top-width:4pt}
@@ -263,7 +263,7 @@ button.big{padding:8px 14px;font-weight:600}
 @media (max-width:600px){.signrow{grid-template-columns:minmax(0,1fr)}}
 /* problem cards */
 .plist{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;align-items:flex-start}
-.pcard{width:100%;border:1px solid var(--border);border-radius:3px;background:#fff;overflow:hidden}
+.pcard{width:100%;border:1px solid var(--border);border-radius:0;background:#fff;overflow:hidden}
 .pcard-h{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:8px 18px}
 .pcard-h .ghost{color:#fff}
 .pcard-h .ghost:hover{background:rgba(255,255,255,.15)}
@@ -274,12 +274,12 @@ button.big{padding:8px 14px;font-weight:600}
 .pcard-f{margin-bottom:16px}
 .pcard-f .well{margin-bottom:10px}
 .pcard-h b{margin-right:auto}
-.tstat{font-size:11px;font-weight:700;background:#fff;color:var(--warn);border-radius:2px;padding:1px 7px;margin-right:8px}
+.tstat{font-size:11px;font-weight:700;background:#fff;color:var(--warn);border-radius:0;padding:1px 7px;margin-right:8px}
 .pcard.resolved .tstat{color:var(--ok)}
 .pcard.resolved .pcard-h{background:#15803d}
 /* backup reminder: the style guide's caution callout */
 #backup{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bkwarn{display:inline-flex;align-items:center;gap:10px;border-left:4px solid #d97706;background:#fffbeb;color:#b45309;padding:4px 10px;border-radius:0 3px 3px 0;font-weight:600}
+.bkwarn{display:inline-flex;align-items:center;gap:10px;border-left:4px solid #d97706;background:#fffbeb;color:#b45309;padding:4px 10px;border-radius:0;font-weight:600}
 .bkwarn.red{border-color:#b91c1c;background:#fef2f2;color:#991b1b}
 .bkwarn button{font-weight:600}
 /* the backup warning pulses softly in red until the team backs up */
@@ -303,15 +303,15 @@ table.edit.restore td.ctr{text-align:center;vertical-align:middle}
 .card.signoff .grid2{margin-top:10px}
 .signed-by{display:flex;gap:14px;align-items:center}
 .signed-by .seal{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#15803d;color:#fff;font-size:22px;font-weight:700;flex:none}
-.signed-by code{font-size:15px;letter-spacing:.06em;background:#efefed;padding:2px 6px;border-radius:2px}
+.signed-by code{font-size:15px;letter-spacing:.06em;background:#efefed;padding:2px 6px;border-radius:0}
 .doc table.restore td:nth-child(3),.doc table.restore td:last-child,.doc table.restore th:last-child{white-space:nowrap}
 /* Cover logo: shown on a checkerboard so a transparent background is visible */
 .logowell{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.logoprev{padding:6px;border:1px solid var(--border);border-radius:3px;background:#fff conic-gradient(#efefed 25%,#fff 0 50%,#efefed 0 75%,#fff 0) 0 0/14px 14px}
+.logoprev{padding:6px;border:1px solid var(--border);border-radius:0;background:#fff conic-gradient(#efefed 25%,#fff 0 50%,#efefed 0 75%,#fff 0) 0 0/14px 14px}
 .logoprev img{display:block;max-height:72px;max-width:240px}
 .logowell .tools{margin:0}
 /* Callouts, as in the Canvas style guide */
-.callout{border-left:5px solid var(--c);background:var(--cb);border-radius:2px;padding:12px 16px;margin:14px 0 4px}
+.callout{border-left:5px solid var(--c);background:var(--cb);border-radius:0;padding:12px 16px;margin:14px 0 4px}
 .callout .ct{margin:0 0 4px;font-weight:700;color:var(--ct)}
 .callout ul{margin:0;padding-left:18px}.callout li{margin:0 0 5px}.callout p:last-child{margin-bottom:0}
 .callout.caution{--c:#d97706;--cb:#fffbeb;--ct:#b45309}
@@ -321,8 +321,8 @@ table.edit.restore td.ctr{text-align:center;vertical-align:middle}
 /* Ticket work log */
 .wlog{margin:12px 0}
 .wlog>label{display:block;font-weight:600;margin-bottom:6px}
-.wl-entry{border:1px solid var(--border);border-left:4px solid #8f8f8b;border-radius:0 3px 3px 0;padding:12px 16px 14px;margin:0 0 10px;background:var(--page)}
-.wl-entry.o-ruled-out{border-left-color:#b91c1c}.wl-entry.o-confirmed{border-left-color:#15803d}
+.wl-entry{border:1px solid var(--border);border-left:4px solid #8f8f8b;border-radius:0;padding:12px 16px 14px;margin:0 0 10px;background:var(--page)}
+.wl-entry.o-ruled-out{border-top-color:#b91c1c!important}.wl-entry.o-confirmed{border-top-color:#15803d!important}
 .wl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .wl-h select{width:auto;margin-left:auto}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -367,8 +367,8 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .brand b{color:var(--gs-mast-text)}
 .brand small,.who{color:var(--gs-mast-sub)}
 .seg{border-color:var(--gs-line)}
-.note{border-left-width:4px;border-radius:0 3px 3px 0;color:var(--gs-text)}
-.callout{border-left-width:4px;border-radius:0 3px 3px 0}
+.note{border-left-width:4px;border-radius:0;color:var(--gs-text)}
+.callout{border-left-width:4px;border-radius:0}
 .callout.danger{--c:#dc2626;--ct:#b91c1c}
 .callout.think{--c:#6e56cf;--cb:#f4f0fe;--ct:#5746af}
 .deliv header,.pcard-h{background:var(--gs-head);color:var(--gs-head-text);border-bottom:1px solid var(--gs-line)}
@@ -381,13 +381,21 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .doc .card .ch{background:#ececea;color:#161616;border-bottom:.75pt solid #d4d4d0}
 .doc .card .ch .tag{border-color:#d4d4d0;color:#3a3a38;background:#fff}
 .doc .card .ch code{color:#5c5c58}
-.doc .card{border-radius:3pt}
-.bkwarn{border-radius:3px}
+.doc .card{border-radius:0}
+.bkwarn{border-radius:0}
 table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px solid var(--gs-ink)}
 
 /* Evidence and ticket card headers are light gray in Graphite, so their mono label switches from teal light to teal */
 .deliv header .evn{color:var(--gs-head-label)}
 .doc .card .ch .evn{color:#0f766e}
+
+/* Callouts follow the design language: a colored rule across the top on a neutral fill, with square corners. */
+.callout,.note{border-left:0;border-top:2px solid var(--c,#8a8a86);background:#f6f6f4;padding:12px 16px}
+.note.warn{--c:#cf630c;background:#f6f6f4}.note.ok{--c:#20a04e;background:#f6f6f4}
+.callout.caution{--c:#cf630c;--ct:#9c4700}.callout.danger{--c:#d55853;--ct:#b63132}.callout.note{--c:#008fd4;--ct:#026a9d}.callout.tip{--c:#20a04e;--ct:#007132}
+.main .work .note{background:#fff}
+.wl-entry{border-left-width:1px;border-top:2px solid #8f8f8b}
+.wsec h3{text-transform:none;letter-spacing:0;font-size:15px;margin:16px 0 4px}
 </style></head><body>
 <header class="bar">
  <div class="brand"><b>Report Builder</b><small id="brand-co">Cyber Hub</small></div>
@@ -403,13 +411,13 @@ table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px 
     <p class="mh">Export</p>
     <button id="b-export">Export PDF of this tab</button>
     <p class="mh">Save your work</p>
-    <button id="b-save">Save team file (backup)</button>
+    <button id="b-save">Save team file</button>
     <button id="b-setup">Set up automatic backup</button>
     <button id="b-open">Open team file</button>
     <button id="b-merge">Add from a teammate's file</button>
     <button id="b-history">History</button>
     <hr>
-    <button id="b-help">About and how saving works</button>
+    <button id="b-help">About the Report Builder</button>
    </div></div>
  </div>
 </header>
@@ -442,22 +450,22 @@ const RESETS = [
 
 // Deliverables that are their own document, keyed "hub-n".
 const SEPARATE = {
-  "00-1": ["cover", "Your cover page and team agreement are at the front of this log. They're included when you export Cyber Hub 00."],
-  "11-2": ["none", "Do not put your answer key in the Report Builder or anywhere the other team might see it. Submit it privately to your instructor."],
-  "12-5": ["var", "Your VAR is a separate document. Write it in the VAR tab, submit it on its own, and give your client a copy."],
-  "13-2": ["ssp", "Your SSP is a separate document. Write it in the SSP tab and submit it on its own."],
+  "00-1": ["cover", "Your cover page and team agreement are at the front of this log. The Cyber Hub 00 export includes both."],
+  "11-2": ["none", "Do not put your answer key in the Report Builder, or anywhere the other team could see the key. Submit the key privately to your instructor."],
+  "12-5": ["var", "Your VAR is a separate document. Write the VAR in the VAR tab, submit the PDF separately, and give your client a copy."],
+  "13-2": ["ssp", "Your SSP is a separate document. Write the SSP in the SSP tab and submit the PDF separately."],
   "14-1": ["link", "Slides link."],
-  "15-3": ["restore", "Your restoration record and the instructor's sign-off are above. They're included when you export Cyber Hub 15."],
+  "15-3": ["restore", "Your restoration record and the instructor's sign-off are above. The Cyber Hub 15 export includes both."],
 };
 
 const CHECKPOINT_05 = [
   ["Your own address", "In the Data pool"], ["Ping the Data gateway", "Replies"], ["Ping the Management gateway", "Replies"],
-  ["Ping the firewall's internal address", "Replies"], ["Open the firewall's login page", "Loads"],
-  ["Ping the provider's gateway, then 203.0.113.10", "Replies"],
+  ["Ping the firewall's lan address", "Replies"], ["Open the firewall's login page", "Loads"],
+  ["Ping the ISP's gateway, then 203.0.113.10", "Replies"],
 ];
 
 const CONTROLS = [
-  ["AC-4", "Information flow enforcement", "Traffic between networks is allowed only where the company needs it.", "Name the firewall policies and what each allows. Explain why the DMZ can't start connections to the internal network."],
+  ["AC-4", "Information flow enforcement", "Traffic between networks is allowed only where the company needs it.", "Name the firewall policies and what each allows. Explain why the DMZ can't start connections to the internal networks."],
   ["AC-17", "Remote access", "Devices are managed only from approved networks, over approved methods.", "Where can each device be managed from? Mention the Management VLAN and the out-of-band port."],
   ["IA-5", "Authenticator management", "Accounts are protected by passwords that are controlled and changed when needed.", "Which accounts exist on each device, and how are passwords handled?"],
   ["SC-7", "Boundary protection", "Public-facing systems are separated from internal systems.", "Describe the DMZ, the guest network and the port forwards (VIPs)."],
@@ -622,7 +630,7 @@ function imageRefs(d) {
 const IMG_MAX = 1600;
 function readImage(file) {
   return new Promise((res, rej) => {
-    if (!file || !/^image\//.test(file.type)) return rej(new Error("That isn't an image."));
+    if (!file || !/^image\//.test(file.type)) return rej(new Error("That file is not an image."));
     const url = URL.createObjectURL(file), im = new Image();
     im.onload = () => {
       const k = Math.min(1, IMG_MAX / Math.max(im.width, im.height));
@@ -633,7 +641,7 @@ function readImage(file) {
       if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/jpeg", 0.85);
       res(d);
     };
-    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That image couldn't be read.")); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("The image could not be read.")); };
     im.src = url;
   });
 }
@@ -665,11 +673,11 @@ function download(name, text, type = "application/json") {
 async function backupNow() {
   download(fileBase() + ".cyberhub", teamFileJSON());
   await markBackedUp("download");
-  toast("Your team file has been downloaded. Upload it to your team's Google Drive folder.");
+  toast("Team file downloaded. Upload the file to your team's Google Drive folder.");
 }
 function parseTeamFile(text) {
-  let x; try { x = JSON.parse(text); } catch { throw new Error("This file isn't a Report Builder team file."); }
-  if (x.format !== FILE_FORMAT) throw new Error(x.format === "cyberhub-findings" ? "This is a findings file. You can import it in the SSP tab, on the POA&M step." : "This file isn't a Report Builder team file.");
+  let x; try { x = JSON.parse(text); } catch { throw new Error("This file is not a Report Builder team file."); }
+  if (x.format !== FILE_FORMAT) throw new Error(x.format === "cyberhub-findings" ? "This is a findings file. Import the file in the SSP tab, on the POA&M step." : "This file is not a Report Builder team file.");
   return { doc: normalize(x.doc), images: x.images || {}, savedAt: x.savedAt || 0, savedBy: x.savedBy || "" };
 }
 async function loadTeamFile(f) {
@@ -688,8 +696,8 @@ async function setupBackup() {
       types: [{ description: "Report Builder team file", accept: { "application/json": [".cyberhub"] } }] });
     await kvSet("backupHandle", backupHandle).catch(() => {});
     backupState = "on"; await writeBackup(true);
-    toast("Automatic backup is on. Your backup file will update as you work.");
-  } catch (e) { if (e.name !== "AbortError") toast(e.name === "SecurityError" ? "Automatic backup won't work inside another page. Open glgoltz.github.io/report-builder in its own tab to set it up." : "Backup couldn't be set up: " + e.message, true); }
+    toast("Automatic backup is on. The backup file updates while you work.");
+  } catch (e) { if (e.name !== "AbortError") toast(e.name === "SecurityError" ? "Automatic backup does not work inside another page. Open glgoltz.github.io/report-builder in its own tab, then set up the backup there." : "The backup was not set up: " + e.message, true); }
   renderSaveBar();
 }
 async function resumeBackup() {
@@ -721,7 +729,7 @@ async function restoreBackupHandle() {
 const LOGO_MAX = 40000;   // the diagram's limit: its share link carries the logo
 window.rbDiagram = {
   rack() { return rackNum(); },
-  gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here and it will show up on your diagram."); },
+  gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here. The diagram uses the same logo."); },
   // A team that hasn't drawn anything yet still gets its company name and logo on the diagram.
   load() { const d = doc.diagram ? JSON.parse(JSON.stringify(doc.diagram)) : { v: 2, devices: [], links: [], meta: {} };
     d.meta = { ...(d.meta || {}), company: doc.meta.company || "" }; if (doc.meta.logo) d.meta.logo = doc.meta.logo; else delete d.meta.logo; return d; },
@@ -797,7 +805,7 @@ function readLogo(file) { return readLogoX(file).then((r) => r.data); }
 // { data, changed }: changed says whether the margin or background was cleaned up, so the page can offer the original.
 function readLogoX(file, raw = false) {
   return new Promise((res, rej) => {
-    if (!file || !/^image\//.test(file.type)) return rej(new Error("That isn't an image."));
+    if (!file || !/^image\//.test(file.type)) return rej(new Error("That file is not an image."));
     const url = URL.createObjectURL(file), im = new Image();
     im.onload = () => {
       URL.revokeObjectURL(url);
@@ -811,9 +819,9 @@ function readLogoX(file, raw = false) {
         let d = c.toDataURL("image/webp", q); if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/png");
         if (d.length <= LOGO_MAX) return res({ data: d, changed });
       }
-      rej(new Error("This logo has too much detail to shrink down. Try a simpler PNG."));
+      rej(new Error("This logo has too much detail for the diagram. Choose a simpler PNG."));
     };
-    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That image couldn't be read.")); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("The image could not be read.")); };
     im.src = url;
   });
 }
@@ -993,7 +1001,7 @@ function railLog() {
   const items = [h("h3", {}, "Start"),
     stepBtn("log", "cover", "Cover and agreement", "Company, roster, agreement", coverStatus()),
     h("h3", {}, "Cyber Hubs")];
-  for (const l of LABS) items.push(stepBtn("log", l.num, `${l.num} ${l.title}`, null, hubStatus(l), l.num));
+  for (const l of LABS) items.push(stepBtn("log", l.num, l.title, null, hubStatus(l), l.num));
   return items;
 }
 
@@ -1036,7 +1044,7 @@ function signBlock() {
   const a = doc.log.agreement; a.signatures = a.signatures || {};
   const names = members();
   const head = h("label", {}, "Signatures", h("span", { class: "req" }, " *"));
-  if (!names.length) return h("div", { class: "field" }, head, h("p", { class: "note" }, "Add your team to the roster above, and a signature line will show up here for each person."));
+  if (!names.length) return h("div", { class: "field" }, head, h("p", { class: "note" }, "Add your team to the roster above. Each member then has a signature line here."));
   const box = h("div", { class: "signs" });
   const draw = () => box.replaceChildren(...names.map((n) => {
     const s = a.signatures[n] || (a.signatures[n] = { sig: "", date: "" });
@@ -1044,7 +1052,7 @@ function signBlock() {
     return h("div", { class: "signrow" + (s.date ? " signed" : "") }, h("span", { class: "signname" }, n),
       s.date ? [h("span", { class: "sigmark" }, n), h("span", { class: "signdate" }, "Signed " + fmtDate(s.date)),
           h("button", { class: "small ghost", "aria-label": `Undo ${n}'s signature`, onclick: () => set(false) }, "Undo")]
-        : [h("button", { class: "small", "aria-label": `Sign as ${n}`, onclick: () => set(true) }, "Click to sign"), h("span", {}), h("span", {})]);
+        : [h("button", { class: "small", "aria-label": `Click to sign as ${n}`, onclick: () => set(true) }, "Click to sign"), h("span", {}), h("span", {})]);
   }));
   draw();
   return h("div", { class: "field" }, head, h("p", { class: "hintline", style: "margin:0 0 8px" }, "Each member signs next to their own name."), box);
@@ -1054,7 +1062,7 @@ function logoWell() {
   let last = null;   // the file just uploaded, so the team can keep it exactly as it was
   const use = async (f, raw) => {
     try { const r = await readLogoX(f, raw); doc.meta.logo = r.data; last = r.changed && !raw ? f : null; commit(); draw(); reloadDiagram();
-      if (last) toast("Your logo has been added. Extra space and the plain background were removed."); }
+      if (last) toast("Logo added. The extra space and plain background were removed."); }
     catch (e) { toast(e.message, true); }
   };
   const draw = () => box.replaceChildren(
@@ -1069,7 +1077,7 @@ function logoWell() {
 function logHub(l) {
   const d = hubData(l.num);
   const out = [h("h2", {}, `Cyber Hub ${l.num}: ${l.title}`),
-    h("p", { class: "sub" }, "Add an entry for each session your team works on this Cyber Hub.")];
+    h("p", { class: "sub" }, "Add one entry for each session your team spends on this Cyber Hub.")];
   out.push(h("h3", {}, "Sessions"),
     rowsTable(d.sessions, [["date", "Date", { type: "date", w: "150px" }], ["who", "Contributions", { area: true, placeholder: "Name: task" }]],
       { addLabel: "Add session", blank: () => ({ date: today(), who: "" }) }));
@@ -1090,9 +1098,9 @@ function logHub(l) {
       field("Scope", r, "scope", { wide: true, placeholder: "Agreed subnets and addresses" }),
       field("Session", r, "session", { placeholder: "Date and time window" }), field("Agreed by", r, "agreed", { placeholder: "One name per team" })));
   }
-  if (!NO_TICKETS.includes(l.num)) out.push(h("h3", {}, "Troubleshooting tickets"), h("p", { class: "sub" }, "Open a ticket for each problem you run into, and follow the method on Reference: Troubleshooting. Log every hypothesis you test, including the ones that turn out to be wrong."), problemList(d.problems, l.num));
+  if (!NO_TICKETS.includes(l.num)) out.push(h("h3", {}, "Troubleshooting tickets"), h("p", { class: "sub" }, "Open one ticket for each problem, and follow the method on Reference: Troubleshooting. Record every hypothesis you test, including the hypotheses you rule out."), problemList(d.problems, l.num));
   if (!d.shots) d.shots = [];
-  out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add any screenshots or notes that go beyond the required evidence."),
+  out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add screenshots and notes beyond the required evidence."),
     imageWell(d.shots, { prompt: "Add a screenshot", label: "Additional evidence" }), field("", d, "notes", { area: true, placeholder: "Notes" }));
   if (l.questions.length) {
     out.push(h("h3", {}, "Before you continue"), h("div", { class: "card" }, l.questions.map((q, i) => h("div", { class: "qa" },
@@ -1109,7 +1117,7 @@ function logHub(l) {
         h("p", { class: "kind" }, x.kind),
         h("p", {}, x.instr),
         x.checks.length ? h("ul", { class: "checks" }, x.checks.map(([k, v]) => h("li", {}, h("b", {}, k + ": "), v))) : null,
-        sep ? (sep[0] === "link" ? field("Slides link", dv, "link", { placeholder: "https://docs.google.com/presentation/…", hint: "Share your slides with your instructor as a Viewer first." }) : h("p", { class: "note" + (sep[0] === "none" ? " warn" : "") }, sep[1]))
+        sep ? (sep[0] === "link" ? field("Slides link", dv, "link", { placeholder: "https://docs.google.com/presentation/…", hint: "Before you submit, share the slides with your instructor as a Viewer." }) : h("p", { class: "note" + (sep[0] === "none" ? " warn" : "") }, sep[1]))
             : [imageWell(dv.images, { prompt: x.kind === "Photo" ? "Add the photo" : "Add the screenshot", label: x.title })])));
   }
   out.push(h("div", { class: "tools" }, h("button", { class: "primary", onclick: () => exportDoc("log-hub", l.num) }, `Export Cyber Hub ${l.num} as PDF`)));
@@ -1141,7 +1149,7 @@ function workLog(p, redraw) {
       field("Test", e, "test", { area: true, rows: 2, placeholder: "Command or check" }),
       field("Result", e, "result", { area: true, rows: 2, placeholder: "Output or observation" }))));
   return h("div", { class: "wlog" }, h("label", {}, "Work log"),
-    rows.length ? rows : h("p", { class: "hintline" }, "No entries yet. Add one for each hypothesis you test, and keep the ones you rule out."),
+    rows.length ? rows : h("p", { class: "hintline" }, "No entries yet. Add one entry for each hypothesis you test, and keep the entries you rule out."),
     h("button", { class: "small", onclick: () => { log.push({ date: today(), hypothesis: "", test: "", result: "", outcome: "Untested" }); commit(); redraw(); } }, "+ Add entry"));
 }
 function problemList(list, num) {
@@ -1236,12 +1244,12 @@ function restoreSection() {
     const done = restoreComplete(r);
     if (r.sign) {
       const st = h("p", { class: "hintline" }, "Checking…");
-      sealOk(r).then((ok) => { st.replaceWith(ok ? h("p", { class: "hintline" }, "The record hasn't changed since it was signed.")
-        : h("p", { class: "note warn" }, "The record changed after it was signed. Ask the instructor to check the rack and sign again.")); renderRail(); });
+      sealOk(r).then((ok) => { st.replaceWith(ok ? h("p", { class: "hintline" }, "The record has not changed since the instructor signed.")
+        : h("p", { class: "note warn" }, "The record changed after the instructor signed. Ask the instructor to check the rack and sign again.")); renderRail(); });
       signBox.replaceChildren(h("div", { class: "signed-by" }, h("span", { class: "seal", "aria-hidden": "true" }, "✓"),
           h("div", {}, h("b", {}, `Verified by ${r.sign.by}`), h("div", {}, `${fmtDate(r.sign.date)} · Sign-off code `, h("code", {}, r.sign.code)))),
         st, h("div", { class: "tools" }, h("button", { class: "small", onclick: () => checkDialog(r) }, "Check a sign-off (instructors)"),
-          h("button", { class: "small ghost", onclick: () => ask("Remove the sign-off?", [h("p", {}, "The instructor will need to check the rack and sign again.")],
+          h("button", { class: "small ghost", onclick: () => ask("Remove the sign-off?", [h("p", {}, "The instructor must then check the rack and sign again.")],
             [["Cancel"], ["Remove", () => { r.sign = null; commit(); refresh(); }, "danger"]]) }, "Remove sign-off")));
       return;
     }
@@ -1249,10 +1257,10 @@ function restoreSection() {
     const pw = h("input", { id: "so-pw", type: "password", autocomplete: "off", placeholder: "Instructor password" });
     const msg = h("p", { class: "hintline", role: "status" });
     const go = async () => {
-      if (!name.value.trim()) { msg.textContent = "Type the instructor's name."; name.focus(); return; }
+      if (!name.value.trim()) { msg.textContent = "Enter the instructor's name."; name.focus(); return; }
       msg.textContent = "Checking…";
-      let key = null; try { key = await signoffKey(pw.value); } catch { msg.textContent = "This browser can't sign. Open the Report Builder from its usual address in Chrome or Edge."; return; }
-      if (!key) { msg.textContent = "That password isn't right."; pw.value = ""; pw.focus(); return; }
+      let key = null; try { key = await signoffKey(pw.value); } catch { msg.textContent = "This browser can't create a sign-off. Open the Report Builder at its own address in Chrome or Edge."; return; }
+      if (!key) { msg.textContent = "Incorrect password."; pw.value = ""; pw.focus(); return; }
       const sign = { by: name.value.trim(), date: today() };
       const canon = restoreCanon(r, sign);
       sign.code = await makeCode(key, canon); sign.seal = await sha(canon);
@@ -1260,16 +1268,16 @@ function restoreSection() {
     };
     pw.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     signBox.replaceChildren(
-      done ? h("p", {}, "Your record is complete. Your instructor will check the rack and the drawer, then sign here.")
-           : h("p", { class: "note" }, "Complete every row first. Your instructor will check the rack and the drawer before signing."),
+      done ? h("p", {}, "The record is complete. The instructor checks the rack and the drawer, then signs here.")
+           : h("p", { class: "note" }, "Complete every row. The instructor then checks the rack and the drawer before signing."),
       h("div", { class: "grid2" }, h("div", { class: "field" }, h("label", { for: "so-name" }, "Instructor"), name), h("div", { class: "field" }, h("label", { for: "so-pw" }, "Password"), pw)),
       h("div", { class: "tools" }, h("button", { class: "primary", disabled: done ? null : "", onclick: go }, "Sign off")), msg);
   }
   drawSign();
   return [h("h3", {}, "Reset record"),
-    h("p", { class: "sub" }, "Check off each device once it's been reset and verified, and record your proof."), resetTable,
+    h("p", { class: "sub" }, "Mark each device complete after you reset and verify the device, and record your proof."), resetTable,
     h("h3", {}, "Utility drawer"),
-    h("p", { class: "sub" }, "Check off each item as it goes back in the drawer, and note anything that's missing or damaged."), drawerTable,
+    h("p", { class: "sub" }, "Mark each item present after you return the item to the drawer, and note any missing or damaged item."), drawerTable,
     h("h3", {}, "Instructor sign-off"), signBox];
 }
 function checkDialog(r) {
@@ -1278,10 +1286,10 @@ function checkDialog(r) {
   const run = async () => {
     out.textContent = "Checking…";
     const key = await signoffKey(pw.value).catch(() => null);
-    if (!key) { out.textContent = "That password isn't right."; return; }
+    if (!key) { out.textContent = "Incorrect password."; return; }
     const ok = (await makeCode(key, restoreCanon(r, r.sign))) === r.sign.code;
     out.className = ok ? "note" : "note warn";
-    out.textContent = ok ? `Genuine. ${r.sign.by} signed this record on ${fmtDate(r.sign.date)}, and nothing has changed since.` : "Not genuine. Either this code wasn't made with the instructor password, or the record was changed after it was signed.";
+    out.textContent = ok ? `Valid. ${r.sign.by} signed this record on ${fmtDate(r.sign.date)}, and the record has not changed.` : "Not valid. The code was not created with the instructor password, or the record changed after signing.";
   };
   pw.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
   ask("Check a sign-off", [h("p", {}, "For instructors only. Enter the instructor password to confirm that an instructor signed off on this exact record."), pw, out],
@@ -1374,7 +1382,7 @@ function fillScope() {
 function varScope() {
   const v = V();
   fillScope();
-  return [h("h2", {}, "Scope and rules of engagement"), h("p", { class: "sub" }, "List exactly what you were allowed to test. The three standard targets are already filled in. Check them against the rules of engagement you agreed to, and add anything else you were allowed to test."),
+  return [h("h2", {}, "Scope and rules of engagement"), h("p", { class: "sub" }, "List every target you had permission to test. The three standard targets are filled in. Compare them with your rules of engagement, and add any other target you had permission to test."),
     h("h3", {}, "In scope"),
     rowsTable(v.scope, [["target", "Target"], ["range", "Address or range", { cls: "mono", placeholder: "10.R.20.0/24" }], ["notes", "Notes"]], { addLabel: "Add target" }),
     h("h3", {}, "Out of scope"), field("", v, "outScope", { area: true, placeholder: "Excluded networks and systems" }),
@@ -1384,19 +1392,19 @@ function varScope() {
       field("Restrictions", v.roe, "restrictions", { wide: true, area: true, placeholder: "Prohibited activities" }))];
 }
 function varMethod() {
-  return [h("h2", {}, "Method"), h("p", { class: "sub" }, "List what you did, in order, so another assessor could repeat it. Include the exact options you used."),
+  return [h("h2", {}, "Method"), h("p", { class: "sub" }, "List each step in order, with the exact options you used, so another assessor could repeat the assessment."),
     rowsTable(V().method, [["step", "Step", { w: "20%" }], ["tool", "Tool and settings", { area: true, placeholder: "nmap -sn 10.3.20.0/24" }], ["purpose", "Purpose", { area: true }]], { addLabel: "Add step" })];
 }
 
 // ---- hosts and Nmap import
 function varHosts() {
   const v = V();
-  return [h("h2", {}, "Hosts found"), h("p", { class: "sub" }, "List every live host you found from inside and outside the network. Save each Nmap scan as XML by adding -oX to the command, for example nmap -sV -oX internal.xml 10.3.20.0/24, then import it here."),
+  return [h("h2", {}, "Hosts found"), h("p", { class: "sub" }, "List every live host you found, from inside and outside the network. To save an Nmap scan as XML, add -oX and a file name to the command, for example nmap -sV -oX internal.xml 10.3.20.0/24. Then import the file here."),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: importNmap }, "Import Nmap results")),
     rowsTable(v.hosts, [["ip", "Address", { cls: "mono", w: "130px" }], ["role", "Role"], ["ports", "Open ports", { cls: "mono" }],
       ["view", "View", { options: ["Internal", "External", "Both"], w: "110px" }], ["notes", "Notes", { area: true }]], { addLabel: "Add host", blank: () => ({ ip: "", role: "", ports: "", view: "Internal", notes: "" }) }),
     h("h3", {}, "Comparing the two views"),
-    field("", v, "compare", { area: true, rows: 4, placeholder: "Which services can anyone on the internet reach through the WAN address, and which only an insider on the Data VLAN? Which group should the client fix first, and why?" })];
+    field("", v, "compare", { area: true, rows: 4, placeholder: "Which services can anyone on the internet reach through the WAN address? Which services can only a device on the Data VLAN reach? Which group should the client fix first, and why?" })];
 }
 async function importNmap() {
   const f = await pickFile(".xml,text/xml"); if (!f) return;
@@ -1446,13 +1454,13 @@ function varTriage() {
   const v = V(); const showLog = state.showLog;
   const list = v.triage.filter((t) => showLog || t.threat !== "Log");
   const hidden = v.triage.length - list.length;
-  return [h("h2", {}, "Triage"), h("p", { class: "sub" }, "These are Greenbone's raw results, grouped by test. Nothing here goes in your report until you decide what to do with it. You can make it a finding, add it to an existing finding, or dismiss it with a reason. To get the report, go to Scans, then Reports in Greenbone, open your scan, and download it as XML."),
+  return [h("h2", {}, "Triage"), h("p", { class: "sub" }, "These are Greenbone's raw results, grouped by test. For each result, create a finding, add the result to an existing finding, or dismiss the result with a reason. Only findings appear in your report. To download the results, go to Scans > Reports in Greenbone, open your scan, and download the report as XML."),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: importGreenbone }, "Import Greenbone report"),
       hidden || showLog ? h("label", { class: "who", style: "margin-left:6px" }, h("input", { type: "checkbox", checked: showLog || null, style: "width:auto", onchange: (e) => { state.showLog = e.target.checked; renderAll(); } }), `Show informational (Log) results${hidden ? ` (${hidden})` : ""}`) : null),
     list.length ? h("div", { class: "flist" }, list.map((t) => h("button", { class: "frow" + (t.state === "new" ? "" : " dim"), "aria-current": String(state.sel === t.id), onclick: () => { state.sel = t.id; renderAll(); } },
       sevBadge(t.score || 0), h("span", { style: "min-width:0" }, h("span", { class: "t" }, t.name), h("span", { class: "m" }, `${t.hosts.join(", ")}${t.port ? " · " + t.port : ""}`)),
       h("span", { class: "pill " + (t.state === "new" ? "new" : "") }, t.state === "new" ? "To decide" : t.state === "dismissed" ? "Dismissed" : "In " + (V().findings.find((f) => f.id === t.finding) ? fid(V().findings.find((f) => f.id === t.finding)) : "a finding")))))
-      : h("p", { class: "empty" }, "No results yet. Import your Greenbone report, or skip this step and add your findings by hand.")];
+      : h("p", { class: "empty" }, "No results yet. Import your Greenbone report, or skip this step and add your findings manually.")];
 }
 function triagePanel(t) {
   const fs = V().findings;
@@ -1522,7 +1530,7 @@ function promote(t) {
   for (const hst of t.hosts) if (!V().hosts.some((x) => x.ip === hst)) V().hosts.push({ ip: hst, role: "", ports: (t.port || "").replace(/\/tcp$/, ""), view: "Internal", notes: "Added from Greenbone" });
   V().findings.push(f); t.state = "promoted"; t.finding = f.id;
   commit(); state.var = "findings"; state.sel = f.id; renderAll();
-  toast("Your finding has been created. Rewrite the title in plain language, score it, and add your own evidence.");
+  toast("Finding created. Rewrite the title in plain language, score the finding, and add your own evidence.");
 }
 function joinFinding(t, id) {
   const f = V().findings.find((x) => x.id === id); if (!f) return;
@@ -1537,7 +1545,7 @@ function blankFinding() {
 }
 function varFindings() {
   const v = V(), n = tally();
-  return [h("h2", {}, "Findings"), h("p", { class: "sub" }, "Add one card for each weakness. Findings are numbered by severity with the most serious first, so the numbers can change as you score them. Select a card to edit it."),
+  return [h("h2", {}, "Findings"), h("p", { class: "sub" }, "Add one card for each weakness, and select a card to edit the finding. Findings are numbered by severity, with the most serious first, so a number can change when you score a finding."),
     h("div", { class: "tally" }, [["crit", "Critical"], ["high", "High"], ["med", "Medium"], ["low", "Low"]].map(([c, t]) => h("span", {}, h("i", { style: `background:var(--${c})` }), `${n[c]} ${t}`)),
       h("span", { style: "color:var(--muted)" }, "False positives don't count")),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: () => { const f = blankFinding(); v.findings.push(f); state.sel = f.id; commit(); renderAll(); setTimeout(() => $("f-title")?.focus(), 30); } }, "Add finding"),
@@ -1548,7 +1556,7 @@ function varFindings() {
         sevBadge(scoreOf(f)), h("span", { style: "min-width:0" }, h("span", { class: "t" }, `${fid(f)} ${f.title || "Untitled finding"}`),
           h("span", { class: "m" }, p.length ? "Missing: " + p.join(", ") : `${f.hosts.join(", ")} · ${viewName(f.view)}`)),
         h("span", { class: "pill " + f.status }, statusName(f.status)));
-    })) : h("p", { class: "empty" }, "No findings yet. Add one here, or create them from your Greenbone results in Triage.")];
+    })) : h("p", { class: "empty" }, "No findings yet. Add a finding here, or create findings from your Greenbone results in Triage.")];
 }
 function findingPanel(f) {
   const s = scoreOf(f), hostIps = [...new Set([...V().hosts.map((x) => x.ip), ...f.hosts])].filter(Boolean);
@@ -1561,7 +1569,7 @@ function findingPanel(f) {
     h("div", { class: "field" }, h("label", {}, "Affected hosts"), hostIps.length ? h("div", { class: "chips" }, hostIps.map((ip) => {
       const host = V().hosts.find((x) => x.ip === ip);
       return h("button", { class: "chip", "aria-pressed": String(f.hosts.includes(ip)), onclick: () => { f.hosts = f.hosts.includes(ip) ? f.hosts.filter((x) => x !== ip) : [...f.hosts, ip]; commit(); renderAll(); } }, host?.role ? host.role + " " : "", h("code", {}, ip));
-    })) : h("p", { class: "hintline" }, "Add your hosts in Hosts found first.")),
+    })) : h("p", { class: "hintline" }, "First, add your hosts on the Hosts found step.")),
     h("div", { class: "grid2" }, field("Port and protocol", f, "port", { placeholder: "TCP 21" }),
       h("div", { class: "field" }, h("label", {}, "View"), seg(VIEWS, f.view, (x) => { f.view = x; commit(); renderAll(); }))),
     h("div", { class: "field" }, h("label", {}, "Severity (CVSS 3.1 base score)"), h("div", { class: "cvss" },
@@ -1570,14 +1578,14 @@ function findingPanel(f) {
       f.ref && (f.ref.score || f.ref.vector) ? h("div", { class: "gbref" },
         h("div", { class: "gbrow" }, h("span", {}, `Greenbone score: ${(+f.ref.score || 0).toFixed(1)}`),
           f.ref.vector && parseVector(f.ref.vector) ? h("button", { class: "small", onclick: () => { f.v = parseVector(f.ref.vector); commit(); renderAll(); } }, "Start from Greenbone's vector") : null),
-        h("p", { class: "hintline" }, "Score it for this client's network. Think about whether it can be reached from outside, and what's really at risk.")) : null)),
+        h("p", { class: "hintline" }, "Score the finding for this client's network. Consider whether an attacker can reach the service from outside, and what the client could lose.")) : null)),
     h("div", { class: "field" }, h("label", {}, "Validation"), seg(VALIDATION, f.status, (x) => { f.status = x; commit(); renderAll(); }),
-      f.status === "confirmed" && !f.confirm.trim() ? h("p", { class: "hintline", style: "color:var(--err)" }, "Explain how you confirmed it below, or it can't count as confirmed.") : h("p", { class: "hintline" }, "Check your three most serious findings by hand, without changing anything on the target.")),
+      f.status === "confirmed" && !f.confirm.trim() ? h("p", { class: "hintline", style: "color:var(--err)" }, "A confirmed finding needs an explanation of how you confirmed the weakness, below.") : h("p", { class: "hintline" }, "Check your three most serious findings manually, without changing any setting on the target.")),
     field("Description", f, "what", { area: true, req: true, placeholder: "Plain-language description" }),
     field("Impact", f, "why", { area: true, placeholder: "What an attacker could do to this client" }),
-    field("Evidence", f, "evidence", { area: true, req: true, hint: "Include the scanner result, command or output so your client can see it for themselves." }),
+    field("Evidence", f, "evidence", { area: true, req: true, hint: "Include the scanner result, command or output that shows the weakness to your client." }),
     h("div", { class: "field" }, h("label", {}, "Screenshots"), imageWell(f.images, { label: "Evidence screenshots" })),
-    field("Validation", f, "confirm", { area: true, placeholder: "How you checked it, or why you couldn't", oninput: refreshList }),
+    field("Validation", f, "confirm", { area: true, placeholder: "How you checked the finding, or why a check was not possible", oninput: refreshList }),
     field("Remediation", f, "fix", { area: true, req: true, placeholder: "Specific steps for this client" })];
 }
 function refreshList() { const l = document.querySelector(".work .flist"); if (!l || state.tab !== "var" || state.var !== "findings") return; const w = $("work"); const y = w.scrollTop; w.replaceChildren(...varFindings().flat()); w.scrollTop = y; renderRail(); }
@@ -1587,7 +1595,7 @@ function varRecs() {
   const v = V(); const fs = sortedFindings().filter((f) => f.status !== "false-positive");
   const covered = new Set(v.recs.flatMap((r) => r.findings)); const left = fs.filter((f) => !covered.has(f.id));
   const move = (i, d) => { const j = i + d; if (j < 0 || j >= v.recs.length) return; [v.recs[i], v.recs[j]] = [v.recs[j], v.recs[i]]; commit(); renderAll(); };
-  return [h("h2", {}, "Fix priority"), h("p", { class: "sub" }, "List the order you'd tell your client to fix things in. Group findings that share the same fix, and put the fixes that remove the most risk for the least effort first. Your client will build their POA&M from this list in Cyber Hub 13."),
+  return [h("h2", {}, "Fix priority"), h("p", { class: "sub" }, "List the fixes in the order you recommend. Group findings that share a fix, and start with the fixes that remove the most risk for the least effort. Your client uses this list to build their POA&M in Cyber Hub 13."),
     h("div", { class: "tools" }, left.length ? h("button", { class: "primary", onclick: () => { for (const f of left) v.recs.push({ id: newId("rec"), findings: [f.id], action: f.fix, effort: "Medium" }); commit(); renderAll(); } }, `Add ${left.length} finding${left.length === 1 ? "" : "s"} not yet covered`) : h("span", { class: "hintline" }, fs.length ? "Every finding is covered." : "Add findings first.")),
     v.recs.length ? h("div", { class: "flist" }, v.recs.map((r, i) => h("div", { class: "card", style: "margin:0" },
       h("div", { class: "tools", style: "justify-content:space-between" }, h("b", { style: "font:600 15px var(--mono);color:var(--navy)" }, "Priority " + (i + 1)),
@@ -1602,7 +1610,7 @@ function varRecs() {
 
 function varSummary() {
   const v = V(), n = tally(), top = v.recs.slice(0, 3);
-  return [h("h2", {}, "Executive summary"), h("p", { class: "sub" }, "Write three to five sentences for your client's leadership. Cover what you assessed, the overall risk, and what to fix first. Leave out tool names and port numbers."),
+  return [h("h2", {}, "Executive summary"), h("p", { class: "sub" }, "Write three to five sentences for your client's leadership. State what you assessed, the overall risk, and what to fix first. Leave out tool names and port numbers."),
     h("div", { class: "tally" }, [["crit", "Critical"], ["high", "High"], ["med", "Medium"], ["low", "Low"]].map(([c, t]) => h("span", {}, h("i", { style: `background:var(--${c})` }), `${n[c]} ${t}`))),
     field("", v, "summary", { area: true, rows: 6, req: true, aria: "Executive summary" }),
     h("h3", {}, "Top three priorities"), top.length ? h("ol", {}, top.map((r) => h("li", {}, r.action || h("span", { class: "hintline" }, "No action written yet")))) : h("p", { class: "hintline" }, "These come from Fix priority.")];
@@ -1627,9 +1635,9 @@ function varMissing() {
 }
 function varReview() {
   const m = varMissing();
-  return [h("h2", {}, "Review and export"), h("p", { class: "sub" }, "Export the PDF, submit it in Canvas, and give a copy to your client. Then send your client the findings file so they can import it into their POA&M."),
+  return [h("h2", {}, "Review and export"), h("p", { class: "sub" }, "Export the PDF, submit the PDF in Canvas, and give your client a copy. Then send your client the findings file, which they import into their POA&M."),
     m.length ? h("div", { class: "note warn" }, h("b", {}, "Still missing"), h("ul", { class: "missing-list" }, m.map(([k, t, id]) => h("li", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); state.var = k; state.sel = id || null; renderAll(); } }, t)))))
-      : h("p", { class: "note ok" }, "Everything the template asks for is filled in."),
+      : h("p", { class: "note ok" }, "Every section is complete."),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: () => exportDoc("var") }, "Export VAR as PDF"),
       h("button", { onclick: sendFindings }, "Send findings to the client"))];
 }
@@ -1640,7 +1648,7 @@ function sendFindings() {
       priority: v.recs.findIndex((r) => r.findings.includes(f.id)) + 1 || null })) };
   const name = ((doc.meta.company || "assessor") + "-findings-for-" + (v.cover.client || "client")).replace(/[^\w-]+/g, "-");
   download(name + ".cyberhub-findings", JSON.stringify(out, null, 1));
-  toast("Your findings file has been downloaded. Share it with your client along with the PDF.");
+  toast("Findings file downloaded. Send the file to your client with the PDF.");
 }
 
 // ------------------------------------------------------------------ SSP (Cyber Hub 13)
@@ -1683,16 +1691,16 @@ function sspIdent() {
   const i = S().ident;
   if (!i.name && doc.meta.company) i.name = `${doc.meta.company} network${doc.log.cover.rack ? ", Rack " + doc.log.cover.rack : ""}`;
   if (!i.location && doc.log.cover.rack) i.location = "CIS lab, Rack " + doc.log.cover.rack;
-  return [h("h2", {}, "System identification"), h("p", { class: "sub" }, "Only describe what's actually configured on your rack. An auditor should be able to check every sentence in this plan."),
+  return [h("h2", {}, "System identification"), h("p", { class: "sub" }, "Describe only what is configured on your rack. An auditor should be able to check every sentence in this plan."),
     h("div", { class: "card grid2" },
       field("System name", i, "name", { req: true }), field("Location", i, "location", { req: true }),
       field("Purpose", i, "purpose", { wide: true, area: true, req: true, placeholder: "Business function, one or two sentences" }),
       field("Operational status", i, "status", { options: ["Operational", "Under development", "Under major change"] }),
       field("Users", i, "users", { wide: true, area: true, req: true, placeholder: "Staff, guests, public" }),
-      field("Internet connection", i, "internet", { wide: true, area: true, req: true, placeholder: "Uplink, provider and isolation from the real internet" }))];
+      field("Internet connection", i, "internet", { wide: true, area: true, req: true, placeholder: "Uplink, ISP and isolation from the real internet" }))];
 }
 function sspDesc() {
-  return [h("h2", {}, "System description"), h("p", { class: "sub" }, "In two or three paragraphs, describe the main parts of your network, what each one is for, and how traffic moves between them. Name your VLANs and which device routes each one."),
+  return [h("h2", {}, "System description"), h("p", { class: "sub" }, "In two or three paragraphs, describe the main parts of your network, the purpose of each part, and how traffic moves between them. Name each VLAN and the device that routes its traffic."),
     field("", S(), "description", { area: true, rows: 12, aria: "System description" })];
 }
 function sspDiagram() {
@@ -1701,13 +1709,13 @@ function sspDiagram() {
   const draw = () => box.replaceChildren(
     s.diagram && images[s.diagram] ? h("figure", { class: "card", style: "margin:0 0 10px" }, h("img", { src: images[s.diagram], alt: "Network diagram", style: "max-width:100%;display:block" })) : h("p", { class: "empty" }, "No diagram yet."),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: async () => {
-        const png = await diagramPNG(); if (!png) return toast("Your diagram is empty. Fill it in on the Diagram tab first, then come back.", true);
+        const png = await diagramPNG(); if (!png) return toast("Your diagram is empty. First, record your network on the Diagram tab.", true);
         const id = newId("img"); images[id] = png; try { await imgPut(id, png); } catch { saveFailed = true; }
-        s.diagram = id; commit(); draw(); renderRail(); toast("Your current diagram has been added. Update it again any time you make changes."); } }, s.diagram ? "Update to my current diagram" : "Add my diagram"),
+        s.diagram = id; commit(); draw(); renderRail(); toast("Diagram added. If you change the diagram later, update this copy."); } }, s.diagram ? "Update to my current diagram" : "Add my diagram"),
       h("button", { onclick: async () => { const f = await pickFile("image/png,image/*"); if (!f) return; try { s.diagram = await addImageFull(f); commit(); draw(); renderRail(); } catch (e) { toast(e.message, true); } } }, "Upload an image instead"),
       s.diagram ? h("button", { class: "ghost", onclick: () => { s.diagram = ""; commit(); draw(); renderRail(); } }, "Remove") : null));
   draw();
-  return [h("h2", {}, "Network diagram"), h("p", { class: "sub" }, "Add my diagram takes a picture of your diagram as it is right now. Before you add it, make sure every device has its address and hostname, and every switch port shows its VLANs."), box];
+  return [h("h2", {}, "Network diagram"), h("p", { class: "sub" }, "Add my diagram copies your diagram as an image. Before you add the diagram, confirm that every device has its address and hostname, and that every switch port shows its VLANs."), box];
 }
 // The diagram needs more pixels than a screenshot to stay readable when printed.
 async function addImageFull(file) {
@@ -1725,21 +1733,21 @@ function sspInventory() {
       rows.length ? h("button", { onclick: () => { const have = new Set(s.inventory.map((r) => r.device)); const seen = new Set(); let n = 0;
         for (const r of rows) { if (have.has(r.device) || seen.has(r.device)) continue; seen.add(r.device); s.inventory.push({ device: r.device, model: "", role: "", address: r.address, os: "" }); n++; }
         commit(); renderAll(); toast(n ? `Added ${n} device${n === 1 ? "" : "s"} from your diagram. Fill in the model, role and OS for each one.` : "Every device in your diagram is already listed."); } }, "Start from my diagram") : null,
-      h("span", { class: "hintline" }, rows.length ? "This uses the addresses from your diagram." : "Fill in your diagram first, then come back.")),
+      h("span", { class: "hintline" }, rows.length ? "This uses the addresses from your diagram." : "First, record your network on the Diagram tab.")),
     rowsTable(s.inventory, [["device", "Device"], ["model", "Model"], ["role", "Role", { area: true }], ["address", "Address", { cls: "mono" }], ["os", "OS or firmware"]], { addLabel: "Add device" }),
     h("h3", {}, "Addressing table"),
-    h("p", { class: "sub" }, s.addressingFrom ? `From your Diagram tab, ${s.addressingFrom}. It isn't edited here: fix the diagram, then update.` : "Copied from your Diagram tab, so the plan and the diagram can't disagree."),
+    h("p", { class: "sub" }, s.addressingFrom ? `From your Diagram tab, ${s.addressingFrom}. To change an address, edit the diagram, then update this table.` : "Copied from your Diagram tab, so the plan and the diagram can't disagree."),
     h("div", { class: "tools" }, h("button", { onclick: () => { if (!rows.length) return toast("Your Diagram tab has no addresses yet. Fill it in first.", true); s.addressing = rows; s.addressingFrom = fmtTime(Date.now()); commit(); renderAll(); } }, s.addressing.length ? "Update from diagram" : "Copy from my diagram")),
     s.addressing.length ? h("div", { class: "tbox", tabindex: "0", role: "region", "aria-label": "Addressing table" }, h("table", { class: "edit" }, h("thead", {}, h("tr", {}, ["Device", "Hostname", "Interface", "VLAN", "IP address", "Mask", "Gateway"].map((t) => h("th", {}, t)))),
       h("tbody", {}, s.addressing.map((r) => h("tr", {}, [r.device, r.hostname, r.iface, r.vlan, r.address, r.mask, r.gateway].map((x, i) => h("td", { class: i >= 4 ? "mono" : "" }, h("span", { class: "fixed" }, x || ""))))))) ) : null];
 }
 function sspPorts() {
-  return [h("h2", {}, "Ports, protocols and services"), h("p", { class: "sub" }, "List every service that's listening on your network. If a service doesn't have a reason to be there, address it under CM-7 Least functionality."),
+  return [h("h2", {}, "Ports, protocols and services"), h("p", { class: "sub" }, "List every service that listens on your network. If a service has no business need, explain your response under CM-7 Least functionality."),
     rowsTable(S().ports, [["host", "Host", { cls: "mono" }], ["port", "Port and protocol", { placeholder: "TCP 80" }], ["service", "Service"], ["who", "Exposure", { area: true }], ["why", "Business need", { area: true }]], { addLabel: "Add service" })];
 }
 function sspControls() {
   const s = S();
-  return [h("h2", {}, "Security controls"), h("p", { class: "sub" }, "These control IDs come from NIST SP 800-53, the catalog used for federal systems. For each one, describe how your rack meets it, then give its status."),
+  return [h("h2", {}, "Security controls"), h("p", { class: "sub" }, "These control IDs come from NIST SP 800-53, the catalog used for federal systems. For each control, describe how your rack meets the requirement, then choose a status."),
     CONTROLS.map(([id, name, req, guide]) => {
       if (!s.controls[id]) s.controls[id] = { how: "", status: "" };
       const c = s.controls[id];
@@ -1749,7 +1757,7 @@ function sspControls() {
     })];
 }
 function sspRisks() {
-  return [h("h2", {}, "Accepted risks"), h("p", { class: "sub" }, "List the weaknesses you're choosing to keep, why you're keeping them, and what limits the damage. Keep the example row and add at least two of your own."),
+  return [h("h2", {}, "Accepted risks"), h("p", { class: "sub" }, "List each weakness you accept, the reason, and the measures that limit the damage. Keep the example row, and add at least two of your own."),
     rowsTable(S().risks, [["risk", "Risk", { area: true }], ["why", "Justification", { area: true }], ["limits", "Mitigating factors", { area: true }], ["by", "Accepted by"], ["date", "Date", { type: "date", w: "140px" }]],
       { addLabel: "Add risk", blank: () => ({ id: newId("r"), risk: "", why: "", limits: "", by: "", date: "" }) })];
 }
@@ -1757,14 +1765,14 @@ function sspPoam() {
   const s = S();
   const cols = [["pid", "ID", { w: "60px" }], ["weakness", "Weakness", { area: true }], ["source", "Source"], ["severity", "Severity", { options: ["", "Critical", "High", "Medium", "Low"] }],
     ["rec", "Assessor recommendation", { fixed: true, cls: "ref-col" }], ["response", "Response", { options: RESPONSES, label: "Response" }],
-    ["fix", "Planned action", { area: true, placeholder: "Your fix, or why you're accepting the risk" }], ["owner", "Owner"], ["date", "Target date", { type: "date" }], ["status", "Status", { options: ["Open", "Closed"] }], ["verified", "Verification", { area: true }]];
-  return [h("h2", {}, "Plan of Action and Milestones (POA&M)"), h("p", { class: "sub" }, "Add a row for every finding in the VAR you received and every weakness on your answer key. For each one, choose a response and write your own plan. The assessors' recommendation is there for reference, not to copy. Any risk you accept also goes in Accepted risks, and any row you close should say how the fix was verified."),
+    ["fix", "Planned action", { area: true, placeholder: "Your fix, or your reason to accept the risk" }], ["owner", "Owner"], ["date", "Target date", { type: "date" }], ["status", "Status", { options: ["Open", "Closed"] }], ["verified", "Verification", { area: true }]];
+  return [h("h2", {}, "Plan of Action and Milestones (POA&M)"), h("p", { class: "sub" }, "Add one row for every finding in the VAR you received and every weakness on your answer key. For each row, choose a response and write your own plan. Use the assessors' recommendation as a reference. If you accept a risk, also add the risk to Accepted risks. When you close a row, state how you verified the fix."),
     h("div", { class: "tools" }, h("button", { class: "primary", onclick: importFindings }, "Import the VAR findings"), h("span", { class: "hintline" }, "This uses the findings file the assessing team sent you.")),
     rowsTable(s.poam, cols, { label: "POA&M", addLabel: "Add row", blank: () => ({ pid: "P-" + String(s.poam.length + 1).padStart(2, "0"), weakness: "", source: "", severity: "", rec: "", response: "", fix: "", owner: "", date: "", status: "Open", verified: "" }) })];
 }
 async function importFindings() {
   const f = await pickFile(".cyberhub-findings,application/json"); if (!f) return;
-  let x; try { x = JSON.parse(await f.text()); } catch { return toast("That file couldn't be read.", true); }
+  let x; try { x = JSON.parse(await f.text()); } catch { return toast("The file could not be read.", true); }
   if (x.format !== "cyberhub-findings") return toast("This isn't a findings file. Ask the assessing team to send you the file from Send findings to the client.", true);
   await snapshot("Before importing VAR findings");
   const s = S(); let n = 0;
@@ -1793,12 +1801,12 @@ function sspApproval() {
       names.length ? h("div", { class: "grid2" },
         field("System owner", a, "owner", { req: true, options: [["", "Choose a team member"], ...names.map((n) => [n, n])], onchange: () => { if (a.signature && a.signature !== a.owner) { a.signature = ""; a.date = ""; } commit(); renderAll(); } }),
         field("Role", a, "role", { placeholder: "Team lead" }))
-        : h("p", { class: "note" }, "Add your team to the roster on the Team Log cover first."),
+        : h("p", { class: "note" }, "First, add your team to the roster on the Team Log cover."),
       h("div", { class: "field" }, h("label", {}, "Signature", h("span", { class: "req" }, " *")),
         signed ? h("div", { class: "signrow signed" }, h("span", { class: "signname" }, a.owner), h("span", { class: "sigmark" }, a.signature),
             h("span", { class: "signdate" }, "Signed " + fmtDate(a.date)), h("button", { class: "small ghost", "aria-label": "Undo the owner's signature", onclick: () => sign(false) }, "Undo"))
           : h("div", { class: "signrow" }, h("span", { class: "signname" }, a.owner || "No owner chosen"),
-            h("button", { class: "small", disabled: a.owner ? null : "", "aria-label": a.owner ? `Sign as ${a.owner}` : "Sign", onclick: () => sign(true) }, "Click to sign"), h("span", {}), h("span", {}))))];
+            h("button", { class: "small", disabled: a.owner ? null : "", "aria-label": a.owner ? `Click to sign as ${a.owner}` : "Click to sign", onclick: () => sign(true) }, "Click to sign"), h("span", {}), h("span", {}))))];
 }
 function sspMissing() {
   const m = [];
@@ -1961,7 +1969,7 @@ async function exportDoc(kind, arg) {
     });
   };
   const tip = h("p", { class: "hintline" }, "In the print window, set Destination to Save as PDF, then turn off Headers and footers under More settings.");
-  if (missing.length) ask("Some parts are still empty", [h("p", {}, "You can export anyway. These will show as \"Not filled in\":"), h("ul", { class: "missing-list" }, missing.slice(0, 12).map((m) => h("li", {}, m)), missing.length > 12 ? h("li", {}, `and ${missing.length - 12} more`) : null), tip], [["Go back"], ["Export anyway", go, "primary"]]);
+  if (missing.length) ask("Some parts are still empty", [h("p", {}, "You can export anyway. The empty parts show as \"Not filled in\":"), h("ul", { class: "missing-list" }, missing.slice(0, 12).map((m) => h("li", {}, m)), missing.length > 12 ? h("li", {}, `and ${missing.length - 12} more`) : null), tip], [["Go back"], ["Export anyway", go, "primary"]]);
   else ask("Export as PDF", [h("p", {}, "Your browser's print window opens next."), tip], [["Cancel"], ["Continue", go, "primary"]]);
 }
 
@@ -2009,8 +2017,8 @@ function renderAll() {
 function renderSaveBar() {
   const bar = $("savebar"), s = $("saved"), b = $("backup");
   bar.classList.toggle("bad", saveFailed);
-  if (!db) s.textContent = "This browser can't save your work. Use Save team file so you don't lose anything.";
-  else if (saveFailed) s.textContent = "Your work couldn't be saved in this browser. Back up now so you don't lose anything.";
+  if (!db) s.textContent = "This browser can't save your work. Save a team file before you close the page.";
+  else if (saveFailed) s.textContent = "Your work was not saved in this browser. Back up now, before you close the page.";
   else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser as you type.";
   const age = Date.now() - (lastBackup || sessionStart), edited = !!doc.meta.updated && dirtySinceBackup;
   if (backupState === "on") {
@@ -2018,7 +2026,7 @@ function renderSaveBar() {
   } else if (backupState === "paused") {
     b.replaceChildren(h("span", { class: "bkwarn" }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
   } else if (edited && (!lastBackup || age > 20 * 60e3)) {
-    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file so you don't lose anything.` : "You haven't backed up yet. Save a team file to keep your work safe.";
+    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file.` : "This work has no backup. Save a team file.";
     b.replaceChildren(h("span", { class: "bkwarn" + (age > 60 * 60e3 ? " red" : "") }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
   } else {
     b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"), lastBackup ? h("button", { class: "small", onclick: backupNow }, "Back up now") : null);
@@ -2043,7 +2051,7 @@ $("b-export").addEventListener("click", () => {
   if (state.tab === "var") return exportDoc("var");
   if (state.tab === "ssp") return exportDoc("ssp");
   const l = LABS.find((x) => x.num === state.log);
-  ask("Export the Team Log", [h("p", {}, "Each Cyber Hub page asks you to submit that Cyber Hub's section. For the final submission, you'll export the whole log.")],
+  ask("Export the Team Log", [h("p", {}, "For a lab, export that Cyber Hub's section. For the final submission, export the whole log.")],
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
 });
 $("b-save").addEventListener("click", backupNow);
@@ -2052,8 +2060,8 @@ $("b-open").addEventListener("click", async () => {
   let x; try { x = parseTeamFile(await f.text()); } catch (e) { return toast(e.message, true); }
   const newer = doc.meta.updated > x.savedAt + 60e3 && imageRefs(doc).size + JSON.stringify(doc.log).length > 2000;
   ask("Open this team file?", [h("p", {}, `${f.name}, saved ${x.savedAt ? fmtTime(x.savedAt) : "at an unknown time"}${x.savedBy ? " by " + x.savedBy : ""}.`),
-    newer ? h("p", { class: "note warn" }, `This browser has work from ${fmtTime(doc.meta.updated)}, which is newer than this file. Opening the file will replace it, but a copy will stay in History.`) : h("p", {}, "Opening a team file replaces the work in this browser. A copy of your current work will stay in History.")],
-    [["Cancel"], ["Add it to mine instead", () => mergeFile(x)], ["Open it", () => loadTeamFile(x).then(() => toast("Team file opened.")), "primary"]]);
+    newer ? h("p", { class: "note warn" }, `This browser has work from ${fmtTime(doc.meta.updated)}, which is newer than this file. The file replaces the newer work. A copy of the newer work stays in History.`) : h("p", {}, "The file replaces the work in this browser. A copy of your current work stays in History.")],
+    [["Cancel"], ["Add to my work instead", () => mergeFile(x)], ["Open file", () => loadTeamFile(x).then(() => toast("Team file opened.")), "primary"]]);
 });
 $("b-merge").addEventListener("click", async () => {
   const f = await pickFile(".cyberhub,application/json"); if (!f) return;
@@ -2062,33 +2070,33 @@ $("b-merge").addEventListener("click", async () => {
 $("b-history").addEventListener("click", showHistory);
 $("b-setup").addEventListener("click", () => {
   const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
-  if (framed) return ask("Open the app on its own page", [h("p", {}, "Automatic backup won't work inside another page, such as a preview. Open the Report Builder at its own address and set it up there:"), h("p", {}, h("code", {}, "https://glgoltz.github.io/report-builder/"))], [["OK", null, "primary"]]);
-  if (!canAutoBackup()) return ask("Automatic backup isn't available here", [h("p", {}, "This browser can't save a backup file on its own. Automatic backup works in Chrome and Edge on Windows, Mac and Chromebook laptops. It doesn't work on phones, tablets, Firefox, Safari or Brave."), h("p", {}, "Use Back up now in the save bar at the end of each session, and upload the file to your team's Google Drive folder.")], [["OK", null, "primary"]]);
-  ask("Set up automatic backup", [h("p", {}, "Choose where to keep your backup file. It will update every few minutes while you work, and again when you leave the page."),
-    h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder and the backup will sync on its own. Otherwise, choose Documents and upload the file to Drive at the end of each session.")],
+  if (framed) return ask("Open the app on its own page", [h("p", {}, "Automatic backup does not work inside another page, such as a preview. Set up the backup at the Report Builder's own address:"), h("p", {}, h("code", {}, "https://glgoltz.github.io/report-builder/"))], [["OK", null, "primary"]]);
+  if (!canAutoBackup()) return ask("Automatic backup is not available", [h("p", {}, "Automatic backup works in Chrome and Edge on Windows, Mac and Chromebook laptops. Phones, tablets, Firefox, Safari and Brave do not support automatic backup."), h("p", {}, "At the end of each session, select Back up now at the top of the page. Then upload the file to your team's Google Drive folder.")], [["OK", null, "primary"]]);
+  ask("Set up automatic backup", [h("p", {}, "Choose where to keep your backup file. The Report Builder updates the file every few minutes while you work, and again when you leave the page."),
+    h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder, and Drive uploads each backup for you. Otherwise, choose Documents, and upload the file to Drive at the end of each session.")],
     [["Cancel"], ["Choose the file", setupBackup, "primary"]]);
 });
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
-const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "1";
+const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "2";
 // The Canvas style guide's callout box: colored left rule, tinted background, colored title.
 const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, h("p", { class: "ct" }, title), ...kids);
 function welcomeBody() {
   const sec = (t, ...kids) => h("div", { class: "wsec" }, h("h3", {}, t), ...kids);
   return [
-    h("p", { class: "wlead" }, "This is where your team keeps its whole project: the Team Log, your network diagram, and the two reports you'll write for a client. You fill in the forms, and the Report Builder formats every PDF you submit."),
-    sec("Why it works this way", h("p", {}, "Security teams don't format reports by hand. Assessors fill in their findings in a reporting platform, compliance teams work through each control, and the software produces the final document. You'll work the same way.")),
-    sec("What's in each tab", h("ul", {},
-      h("li", {}, h("b", {}, "Team Log: "), "your cover page, signed team agreement, and a section for each Cyber Hub with your sessions, commands, troubleshooting tickets, answers and evidence. It's your team's record, not just something you hand in."),
-      h("li", {}, h("b", {}, "Diagram: "), "a drawing of the network you've built. Each Cyber Hub page tells you when to update it, and it's included in every export."),
-      h("li", {}, h("b", {}, "VAR: "), "the vulnerability assessment report you'll write about another team's rack in Cyber Hub 12."),
-      h("li", {}, h("b", {}, "SSP: "), "the system security plan you'll write for your own rack in Cyber Hub 13."))),
+    h("p", { class: "wlead" }, "The Report Builder holds your team's project records: the Team Log, the network diagram, the vulnerability assessment report (VAR) and the system security plan (SSP). You fill in the forms, and the Report Builder formats every PDF you submit."),
+    sec("Reporting platforms in industry", h("p", {}, "Security assessors and compliance teams enter their work in a reporting platform, and the software produces the final document. The Report Builder follows the same process.")),
+    sec("Tabs", h("ul", {},
+      h("li", {}, h("b", {}, "Team Log: "), "your cover page, your signed team agreement, and a section for each Cyber Hub. Each section holds your sessions, configuration changes, troubleshooting tickets, answers and evidence."),
+      h("li", {}, h("b", {}, "Diagram: "), "a drawing of the network on your rack. Each lab page tells you what to add, and every export includes the diagram."),
+      h("li", {}, h("b", {}, "VAR: "), "the report you write in Cyber Hub 12 about another team's network."),
+      h("li", {}, h("b", {}, "SSP: "), "the plan you write in Cyber Hub 13 for your own network."))),
     callout("caution", "Saving your work", h("ul", {},
-      h("li", {}, "Your work saves as you type, but only in this browser on this laptop."),
-      h("li", {}, h("b", {}, "Back up at the end of every session: "), "Choose Save and export, then Save team file, and upload the file to your team's Google Drive folder. That file is your real copy."),
-      h("li", {}, "If you're starting a session on a different laptop, use Open team file to open your newest team file."),
-      h("li", {}, "In Chrome or Edge, you can use Set up automatic backup to keep a backup file up to date for you. If you see a red warning at the top, you haven't backed up."),
-      h("li", {}, "One person types for the team each session. Teammates can draft on their own laptops, and the typist can bring their work in with Add from a teammate's file."))),
-    callout("danger", "Handle it like real client work", h("p", {}, "Your VAR describes how to break into another team's network. Share it only with that team's members, never with \"anyone with the link\".")),
+      h("li", {}, "The Report Builder saves your work as you type, but only in this browser on this laptop."),
+      h("li", {}, h("b", {}, "Back up at the end of every session: "), "select ", h("b", {}, "Save and export > Save team file"), ", and upload the file to your team's Google Drive folder. The team file is your official copy."),
+      h("li", {}, h("b", {}, "On a different laptop: "), "at the start of the session, open the newest team file with ", h("b", {}, "Save and export > Open team file"), "."),
+      h("li", {}, h("b", {}, "In Chrome or Edge: "), "select ", h("b", {}, "Save and export > Set up automatic backup"), " to keep a backup file up to date. A red warning at the top of the page means that your latest work has no backup."),
+      h("li", {}, h("b", {}, "Several laptops: "), "one person keeps the team file. Teammates draft on their own laptops and send that person their files, which ", h("b", {}, "Save and export > Add from a teammate's file"), " adds to the team file."))),
+    callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor. Do not use an \"Anyone with the link\" setting.")),
   ];
 }
 function showWelcome(first) {
@@ -2101,10 +2109,10 @@ $("b-help").addEventListener("click", () => showWelcome(false));
 // ---- history
 async function showHistory() {
   let list = []; try { list = (await historyList()).sort((a, b) => b.at - a.at); } catch {}
-  if (!list.length) return ask("History", [h("p", {}, "No saved versions yet. A new version is saved every few minutes while you work.")], [["OK", null, "primary"]]);
-  ask("History", [h("p", {}, "Restoring a version replaces your current work. Your current work is saved in History first, so you can always go back to it."),
+  if (!list.length) return ask("History", [h("p", {}, "No saved versions yet. The Report Builder saves a new version every few minutes while you work.")], [["OK", null, "primary"]]);
+  ask("History", [h("p", {}, "A restored version replaces your current work. History keeps a copy of your current work first."),
     h("ul", { class: "hist" }, list.slice(0, 120).map((x) => h("li", {}, h("span", {}, h("b", {}, fmtTime(x.at)), " · ", x.label, x.by ? " · " + x.by : ""),
-      h("button", { class: "small", onclick: async () => { closeModal(); await snapshot("Before restoring"); try { doc = normalize(JSON.parse(x.json)); commit(); await save(); renderAll(); toast("Restored the version from " + fmtTime(x.at) + "."); } catch { toast("That version couldn't be restored.", true); } } }, "Restore"))))],
+      h("button", { class: "small", onclick: async () => { closeModal(); await snapshot("Before restoring"); try { doc = normalize(JSON.parse(x.json)); commit(); await save(); renderAll(); toast("Restored the version from " + fmtTime(x.at) + "."); } catch { toast("That version was not restored.", true); } } }, "Restore"))))],
   [["Close"]]);
 }
 

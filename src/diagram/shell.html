@@ -20,16 +20,19 @@
   <input type="file" id="logofile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
  </div>
 </header>
-<div class="savebar"><span id="saved" role="status"></span><span class="sep">·</span><span>Your diagram is included in every Cyber Hub export. Update it whenever a page asks you to.</span></div>
+<div class="savebar"><span id="saved" role="status"></span><span class="sep">·</span><span>Every Cyber Hub export includes the diagram.</span></div>
 <main class="main">
  <section class="stage" id="stage">
-  <div class="viewtabs" role="tablist" aria-label="View">
-   <button role="tab" id="t-canvas" aria-selected="true">Diagram</button>
-   <button role="tab" id="t-table" aria-selected="false">Addressing table</button>
+  <div class="viewrow">
+   <div class="viewtabs" role="tablist" aria-label="View">
+    <button role="tab" id="t-canvas" aria-selected="true">Diagram</button>
+    <button role="tab" id="t-table" aria-selected="false">Addressing table</button>
+   </div>
+   <button id="b-motion">Pause animation</button>
   </div>
   <div id="v-canvas">
    <p class="scrollhint">Scroll sideways to see the whole diagram.</p>
-   <svg id="svg" viewBox="0 0 1600 800" role="application" aria-label="Network diagram. Select a device to edit it."></svg>
+   <svg id="svg" class="live" viewBox="0 0 1600 800" role="application" aria-label="Network diagram. Select a device to edit it."></svg>
   </div>
   <div id="v-table" class="tableview" hidden></div>
  </section>

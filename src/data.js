@@ -18,22 +18,22 @@ const RESETS = [
 
 // Deliverables that are their own document, keyed "hub-n".
 const SEPARATE = {
-  "00-1": ["cover", "Your cover page and team agreement are at the front of this log. They're included when you export Cyber Hub 00."],
-  "11-2": ["none", "Do not put your answer key in the Report Builder or anywhere the other team might see it. Submit it privately to your instructor."],
-  "12-5": ["var", "Your VAR is a separate document. Write it in the VAR tab, submit it on its own, and give your client a copy."],
-  "13-2": ["ssp", "Your SSP is a separate document. Write it in the SSP tab and submit it on its own."],
+  "00-1": ["cover", "Your cover page and team agreement are at the front of this log. The Cyber Hub 00 export includes both."],
+  "11-2": ["none", "Do not put your answer key in the Report Builder, or anywhere the other team could see the key. Submit the key privately to your instructor."],
+  "12-5": ["var", "Your VAR is a separate document. Write the VAR in the VAR tab, submit the PDF separately, and give your client a copy."],
+  "13-2": ["ssp", "Your SSP is a separate document. Write the SSP in the SSP tab and submit the PDF separately."],
   "14-1": ["link", "Slides link."],
-  "15-3": ["restore", "Your restoration record and the instructor's sign-off are above. They're included when you export Cyber Hub 15."],
+  "15-3": ["restore", "Your restoration record and the instructor's sign-off are above. The Cyber Hub 15 export includes both."],
 };
 
 const CHECKPOINT_05 = [
   ["Your own address", "In the Data pool"], ["Ping the Data gateway", "Replies"], ["Ping the Management gateway", "Replies"],
-  ["Ping the firewall's internal address", "Replies"], ["Open the firewall's login page", "Loads"],
-  ["Ping the provider's gateway, then 203.0.113.10", "Replies"],
+  ["Ping the firewall's lan address", "Replies"], ["Open the firewall's login page", "Loads"],
+  ["Ping the ISP's gateway, then 203.0.113.10", "Replies"],
 ];
 
 const CONTROLS = [
-  ["AC-4", "Information flow enforcement", "Traffic between networks is allowed only where the company needs it.", "Name the firewall policies and what each allows. Explain why the DMZ can't start connections to the internal network."],
+  ["AC-4", "Information flow enforcement", "Traffic between networks is allowed only where the company needs it.", "Name the firewall policies and what each allows. Explain why the DMZ can't start connections to the internal networks."],
   ["AC-17", "Remote access", "Devices are managed only from approved networks, over approved methods.", "Where can each device be managed from? Mention the Management VLAN and the out-of-band port."],
   ["IA-5", "Authenticator management", "Accounts are protected by passwords that are controlled and changed when needed.", "Which accounts exist on each device, and how are passwords handled?"],
   ["SC-7", "Boundary protection", "Public-facing systems are separated from internal systems.", "Describe the DMZ, the guest network and the port forwards (VIPs)."],
