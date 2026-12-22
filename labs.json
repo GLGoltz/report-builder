@@ -68,7 +68,7 @@
      ],
      [
       "VLAN 1",
-      "No address listed"
+      "No address of type Default"
      ],
      [
       "Window",
@@ -222,7 +222,7 @@
      ],
      [
       "Blocked",
-      "10.R.100.1 doesn't respond"
+      "10.R.100.1 does not respond"
      ]
     ]
    }
