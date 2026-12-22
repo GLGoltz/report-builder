@@ -3,8 +3,8 @@
   "num": "00",
   "title": "Launch Your Company",
   "questions": [
-   "Why does every cable come off the server before it leaves its rails?",
-   "Which part of your team agreement will matter most the first time your network is down near the end of a lab, and why?"
+   "Why do you disconnect every cable from a server before you remove it from the rack?",
+   "A team member misses a lab without telling anyone. Which parts of your team agreement apply, and what does your team do next?"
   ],
   "deliverables": [
    {
@@ -37,7 +37,7 @@
     "checks": [
      [
       "Lifted",
-      "The server is off the rails, held by two people, one on each side"
+      "The server is off the rails, with one person on each side and a spotter"
      ]
     ]
    }
@@ -47,8 +47,8 @@
   "num": "01",
   "title": "Switch Provisioning",
   "questions": [
-   "The rack loses power before you copy the running configuration to the startup configuration. What does the switch come back with, and why?",
-   "A VLAN mistake in Cyber Hub 04 cuts off every in-band path to the switch. Which two ways in still work, and why does the mistake not affect them?"
+   "The rack loses power before you save the running configuration. Which settings does the switch have when it starts again, and why?",
+   "In Cyber Hub 04, a VLAN mistake blocks every in-band connection to the switch. Which two connections can you still use to manage the switch, and why does the mistake not affect them?"
   ],
   "deliverables": [
    {
@@ -103,8 +103,8 @@
   "num": "02",
   "title": "Perimeter Firewall",
   "questions": [
-   "A packet from the internet arrives on wan1 for your Data VLAN. Which route gets it there, and why does the DMZ need no route of its own?",
-   "Your firewall's clock is an hour off. What goes wrong when you compare its logs with another device's during an investigation?"
+   "A packet arrives on wan1 for a device on your Data VLAN. Which route does the firewall use to forward the packet, and why does the DMZ not need a static route?",
+   "You are investigating a breach. The core switch logs a suspicious login at 2:15. The firewall logs the same connection at 3:15, because its clock is one hour ahead. How could this difference mislead your investigation?"
   ],
   "deliverables": [
    {
@@ -147,10 +147,10 @@
    },
    {
     "n": "3",
-    "title": "Provider services",
+    "title": "ISP services",
     "role": "Firewall",
     "kind": "Screenshot",
-    "instr": "Show the firewall pinging your provider's gateway and the lab name server, then its NTP status.",
+    "instr": "Show the firewall pinging your ISP's gateway and the lab name server, then its NTP status.",
     "checks": [
      [
       "Gateway",
@@ -172,7 +172,8 @@
   "num": "03",
   "title": "Firewall Policies and Guest Wi-Fi",
   "questions": [
-   "Upstream_Services and DMZ_to_Repo each allow one destination and a few services. Which of your devices will use them, and what would they lose without them?"
+   "Which of your devices use the Upstream_Services and DMZ_to_Repo policies, and what would stop working without each policy?",
+   "Data_Net uses a /24 mask, and Web_Server uses a /32 mask. Which addresses does each object match, and what would change if Web_Server used /24?"
   ],
   "deliverables": [
    {
@@ -232,9 +233,9 @@
   "num": "04",
   "title": "Core Switching and VLANs",
   "questions": [
-   "The plan leaves VLAN 1 unused and puts unused ports in VLAN 999. What could happen if a stray cable were plugged into an unconfigured port otherwise?",
-   "Which VLANs get no SVI, and why?",
-   "Which next hop did you use for the default route, and why that address?"
+   "This design does not use VLAN 1, and every spare port belongs to VLAN 999. What could happen if someone connected a device to a spare port that was still in VLAN 1?",
+   "Why does the switch not have an SVI in the DMZ or Parking VLAN?",
+   "The firewall also has an address on wan1. Why can the switch not use the wan1 address as its next hop?"
   ],
   "deliverables": [
    {
@@ -242,7 +243,7 @@
     "title": "Management services",
     "role": "Core switch",
     "kind": "Screenshot",
-    "instr": "Show the switch's management services, with which are on and off.",
+    "instr": "Show the switch's management services page, with the status of each service.",
     "checks": [
      [
       "Enabled",
@@ -280,7 +281,7 @@
      ],
      [
       "No extras",
-      "No SVI on a VLAN the switch shouldn't route"
+      "No SVI on VLAN 1, DMZ or Parking"
      ]
     ]
    }
