@@ -305,15 +305,15 @@
     "checks": [
      [
       "Trunk",
-      "XG3 with the correct untagged and tagged VLANs"
+      "The untagged and tagged VLANs match your approved port plan"
      ],
      [
       "Access",
-      "Every other port matches your approved port plan"
+      "The VLAN on each access port matches your approved port plan"
      ],
      [
-      "Parking",
-      "XG6 to XG8 in VLAN 999 and shut down"
+      "Unused ports",
+      "The settings prevent a connected device from reaching any network"
      ]
     ]
    },
@@ -322,14 +322,14 @@
     "title": "Connectivity checkpoint",
     "role": "Laptop",
     "kind": "Screenshot",
-    "instr": "Show your laptop's address in a terminal beside the firewall login page, loaded from the Data VLAN.",
+    "instr": "Show two windows side by side: a terminal with your team laptop's IP address, and a browser with the firewall login page.",
     "checks": [
      [
-      "Address",
-      "From the Data pool"
+      "Terminal",
+      "The laptop's IP address is from the Data pool"
      ],
      [
-      "Page",
+      "Browser",
       "The firewall login page at https://10.R.100.1"
      ]
     ]
