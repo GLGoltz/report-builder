@@ -552,7 +552,6 @@ function blankDoc() {
       { id: "hv", kind: "hypervisor", name: "Hypervisor", ...ep() },
       vm("vmweb", "Web server"), vm("vmftp", "FTP server"), vm("vmscan", "Scanner"),
       { id: "nas", kind: "nas", name: "NAS", ...ep() },
-      { id: "admin", kind: "laptop", name: "Admin laptop", ...ep() },
       { id: "pi", kind: "pi", name: "Vulnerable Pi", ...ep() },
       { id: "lap", kind: "laptop", name: "Team laptop", ...ep() },
     ],
@@ -564,7 +563,7 @@ const dev = (id) => doc.devices.find((d) => d.id === id);
 const vmsOf = (id) => doc.devices.filter((d) => d.kind === "vm" && d.host === id);
 const ISP_PORTS = ["Uplink", "Internet Wi-Fi"];
 // The one network port on each single-port device, named as the device names it
-const NIC = { hv: "NIC 1", nas: "LAN 1", pi: "eth0", admin: "Ethernet", lap: "Ethernet", isplap: "Wi-Fi", guest: "Wi-Fi" };
+const NIC = { hv: "NIC 1", nas: "LAN 1", pi: "eth0", lap: "Ethernet", isplap: "Wi-Fi", guest: "Wi-Fi" };
 const portsFor = (d) => d.kind === "switch" ? SW_PORTS : d.kind === "firewall" ? FW_IFS : d.kind === "isp" ? ISP_PORTS : [];
 const nicOf = (d) => NIC[d.id] || "NIC";
 
@@ -800,13 +799,14 @@ function valueLines(d) {
 const VM_H = 42, PORT_W = 60, PORT_H = 54, PITCH = 66, OOB_GAP = 16, TAB_W = 64, TAB_H = 22;
 // Everything sits on one grid: five columns 240 wide with 40 between them, inside a 40 margin. The provider and
 // firewall span two columns, the two laptops beside them sit in the fourth, the key, hints and legend in the fifth,
-// the switch spans all five, and each host takes one column, so every gap in the drawing is the same.
+// the switch spans all five, and the four hosts below share its width, so every gap in the drawing is the same.
 const M = 86, MR = 40, COL = 240, GAP = 40, CPITCH = COL + GAP, CW = 5 * COL + 4 * GAP;
 const colX = (i) => M + i * CPITCH;
 const SW_W = CW, SW_TEXT_W = SW_W - (20 + 12 * PITCH + OOB_GAP + PORT_W + 26);
 const LAP_W = 200, LAP_H = 124;   // a laptop screen, 16:10, centered in its column
-const HOST_W = COL, HOST_PITCH = CPITCH, FW_W = 2 * COL + GAP;
-const HOSTS = ["hv", "nas", "admin", "pi", "lap"];
+// The four hosts share the full width of the switch, so their columns are wider than the grid's five.
+const HOSTS = ["hv", "nas", "pi", "lap"];
+const HOST_PITCH = (CW + GAP) / HOSTS.length, HOST_W = HOST_PITCH - GAP, FW_W = 2 * COL + GAP;
 function boxSize(d) {
   const lines = valueLines(d).length;
   if (d.kind === "switch") return { w: SW_W, h: Math.max(130, 46 + lines * 19) };
@@ -869,7 +869,7 @@ function layout() {
   const besides = (id, ref) => { const d = dev(id); d.x = colX(3) + (COL - LAP_W) / 2; d.y = ref.y + (boxSize(ref).h - boxSize(d).h) / 2; };
   besides("isplap", isp); besides("guest", fw);
   put("sw", colX(0), fw.y + roomOf(fw) + ROW_GAP);
-  HOSTS.forEach((id, i) => put(id, colX(i) + (dev(id)?.kind === "laptop" ? (COL - LAP_W) / 2 : 0), 0));
+  HOSTS.forEach((id, i) => put(id, M + i * HOST_PITCH + (dev(id)?.kind === "laptop" ? (HOST_W - LAP_W) / 2 : 0), 0));
   routeAll();
 }
 
@@ -1700,7 +1700,7 @@ const PLAN = {
   "sw|VLAN 10": ["10.R.10.254", 24], "sw|VLAN 20": ["10.R.20.254", 24], "sw|VLAN 30": ["10.R.30.254", 24],
   "sw|VLAN 100": ["10.R.100.254", 24],
   hv: ["10.R.10.10", 24, "10.R.10.254"], vmweb: ["10.R.40.10", 24, "10.R.40.1"], vmftp: ["10.R.40.11", 24, "10.R.40.1"],
-  vmscan: ["10.R.10.20", 24, "10.R.10.254"], nas: ["10.R.30.10", 24, "10.R.30.254"], admin: ["10.R.10.5", 24, "10.R.10.254"],
+  vmscan: ["10.R.10.20", 24, "10.R.10.254"], nas: ["10.R.30.10", 24, "10.R.30.254"],
   pi: { dhcp: "10.R.20.100 to .199" }, lap: { dhcp: "10.R.20.100 to .199" },
   isplap: { dhcp: "198.51.100.0/24" }, guest: { dhcp: "10.R.50.0/24" },
 };
@@ -1717,7 +1717,7 @@ function planFor(key, r) {
 // Gateways are left for the team to work out, and a VLAN interface gets its address when the team creates the interface.
 // The rack number used is kept in doc.meta.planRack, so an address the team clears stays cleared, and a corrected rack
 // number updates only the entries that still match the old plan.
-const FIXED = [["isp|Uplink", () => dev("isp")], ...FW_IFS.map((n, i) => ["fw|" + n, () => dev("fw").interfaces[i]]), ["sw|OOB", () => dev("sw").oob], ...["hv", "vmweb", "vmftp", "vmscan", "nas", "admin", "pi", "lap", "isplap", "guest"].map((id) => [id, () => dev(id)])];
+const FIXED = [["isp|Uplink", () => dev("isp")], ...FW_IFS.map((n, i) => ["fw|" + n, () => dev("fw").interfaces[i]]), ["sw|OOB", () => dev("sw").oob], ...["hv", "vmweb", "vmftp", "vmscan", "nas", "pi", "lap", "isplap", "guest"].map((id) => [id, () => dev(id)])];
 const sameAsPlan = (o, p) => !!p && (p.dhcp ? !!o.dhcp && !o.address : o.address === p.ip && String(o.mask) === p.prefix);
 const putPlan = (o, p) => { if (p.dhcp) o.dhcp = true; else { o.address = p.ip; o.mask = p.prefix; } };
 function fillPlan() {
@@ -1773,7 +1773,7 @@ function addressRows() {
     const row = R[R.length - 1];
     if (!row.plan) { row.plan = { none: true, text: "Not in the plan" }; if (rackNo() && e && e.address) row.diff.ip = "No VLAN interface"; }
   }
-  for (const id of ["hv", "vmweb", "vmftp", "vmscan", "nas", "admin", "pi", "lap", "isplap", "guest"]) {
+  for (const id of ["hv", "vmweb", "vmftp", "vmscan", "nas", "pi", "lap", "isplap", "guest"]) {
     const d = dev(id);
     add(d, d.kind === "vm" ? "net0" : nicOf(d), d.kind === "vm" ? d.vlanTag : "", d, d.gateway, id);
   }

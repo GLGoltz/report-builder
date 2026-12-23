@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
   await f().click('#t-table'); await p.waitForTimeout(200); const tbl = await f().evaluate(() => document.body.innerText);
   ok('gateways are not listed in the table', !/gateway 10\./i.test(tbl)); await p.screenshot({ path: '/tmp/rb/pl-table.png' });
   await f().click('#t-canvas'); await p.waitForTimeout(300); await p.screenshot({ path: '/tmp/rb/pl-dg.png' });
-  await p.evaluate(() => { const n = doc.diagram.devices.find((y) => y.id === 'nas'); n.address = ''; n.mask = ''; doc.diagram.devices.find((y) => y.id === 'pi').address = '10.4.20.99'; doc.diagram.links.push({ id: 'l1', a: { device: 'sw', port: 'XG5' }, b: { device: 'admin', port: '' } }); commit(); state.tab = 'log'; renderAll(); });
+  await p.evaluate(() => { const n = doc.diagram.devices.find((y) => y.id === 'nas'); n.address = ''; n.mask = ''; doc.diagram.devices.find((y) => y.id === 'pi').address = '10.4.20.99'; doc.diagram.links.push({ id: 'l1', a: { device: 'sw', port: 'XG10' }, b: { device: 'lap', port: '' } }); commit(); state.tab = 'log'; renderAll(); });
   await open(); ok('a cleared address stays cleared', !A(await d(), 'nas').address);
   await rack('5'); await open(); x = await d();
   ok('a corrected rack number updates untouched addresses only', A(x, 'hv').address.startsWith('10.5.') && !A(x, 'nas').address && A(x, 'pi').address === '10.4.20.99', x);

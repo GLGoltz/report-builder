@@ -27,13 +27,12 @@ const full = () => {
     { id: "vmftp", kind: "vm", host: "hv", hostname: "nw-ftp01", address: `10.${R}.40.11`, mask: "24", gateway: `10.${R}.40.1`, vlanTag: "40" },
     { id: "vmscan", kind: "vm", host: "hv", hostname: "nw-scanner", address: `10.${R}.10.20`, mask: "24", gateway: `10.${R}.10.254`, vlanTag: "" },
     { id: "nas", kind: "nas", hostname: "nw-nas-ds220", address: `10.${R}.30.10`, mask: "24", gateway: `10.${R}.30.254` },
-    { id: "admin", kind: "laptop", hostname: "nw-admin-lt01", address: `10.${R}.10.5`, mask: "24", gateway: `10.${R}.10.254` },
     { id: "pi", kind: "pi", hostname: "vuln-pi", dhcp: true },
     { id: "lap", kind: "laptop", hostname: "nw-team-lt03", dhcp: true },
   ], links: [
     L("l1", P("isp", "Uplink"), P("fw", "wan1")), L("l2", P("isp", "Internet Wi-Fi"), P("isplap", "")),
     L("l3", P("fw", "lan"), P("sw", "XG1")), L("l4", P("fw", "dmz"), P("sw", "XG2")), L("l5", P("fw", "guest Wi-Fi"), P("guest", "")),
-    L("l6", P("sw", "XG3"), P("hv", "")), L("l7", P("sw", "XG4"), P("nas", "")), L("l8", P("sw", "XG5"), P("admin", "")),
+    L("l6", P("sw", "XG3"), P("hv", "")), L("l7", P("sw", "XG4"), P("nas", "")),
     L("l9", P("sw", "XG9"), P("pi", "")), L("l10", P("sw", "XG10"), P("lap", "")), L("l11", P("sw", "OOB"), P("lap", "")),
   ] };
 };
