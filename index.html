@@ -203,7 +203,7 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .doc .cov dl{display:grid;grid-template-columns:1.6in 1fr;gap:6pt 12pt;font-size:10.5pt;margin:0;border-top:2pt solid var(--hair);padding-top:14pt}
 .doc .cov dt{color:var(--navy);font-weight:700} .doc .cov dd{margin:0;color:var(--body)}
 .doc .cov .conf{margin-top:auto;font-size:9pt;color:var(--muted);border-top:1pt solid var(--hair);padding-top:8pt}
-.doc .runhead{font-weight:700;font-size:8.5pt;letter-spacing:.12em;color:var(--accent);font-family:var(--mono);text-transform:uppercase;margin:0 0 4pt}
+
 .doc h1.s{font-size:15pt;line-height:1.3;color:var(--ink);margin:22pt 0 10pt;padding-bottom:4pt;border-bottom:2pt solid var(--accent);break-after:avoid}
 .doc h2.s{font-size:12pt;color:var(--head);margin:14pt 0 6pt;break-after:avoid}
 .doc h3.s{font-size:11pt;color:var(--navy);margin:12pt 0 4pt;break-after:avoid}
@@ -450,7 +450,7 @@ table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(
 .wsec h3{font:700 20px/1.25 var(--dl)}
 /* PDFs: the same headings, tables and evidence cards */
 .doc h1.s,.doc h2.s{font-family:var(--dl)}.doc h1.s{font-size:18pt;border-bottom:1.5pt solid var(--amber)}.doc h2.s{font-size:14pt}
-.doc .cov .band{background:var(--amber)}.doc .cov .kick,.doc .runhead{color:var(--amber-t);font-family:var(--dl)}
+.doc .cov .band{background:var(--amber)}.doc .cov .kick{color:var(--amber-t);font-family:var(--dl)}
 .doc thead th{background:#f4f4f2;border-bottom:1.5pt solid var(--line)}.doc .card .ch{background:#f4f4f2}
 @media (max-width:820px){.work{padding:0}.rail{width:auto;padding:8px}.step{border-left:0;border-bottom:3px solid transparent}.step[aria-current=true]{border-bottom-color:var(--amber)}}
 .step small{font-weight:400;color:#5f6368}
@@ -579,6 +579,11 @@ button.solid{background:#b63132;border-color:#b63132;color:#fff}button.solid:hov
 #m-body .tools button{display:inline-flex;align-items:center;gap:8px}#m-body label b{font-weight:700}
 @media (max-width:820px){.railreset{width:auto;white-space:nowrap;margin:0 8px}}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}.menu-list button:focus-visible{outline:none!important}
+/* Header of an export without a cover page */
+.doc .runtop{display:flex;align-items:center;gap:14pt;margin:0 0 12pt}.doc .runtop img{max-height:.75in;max-width:2.3in;flex:none}
+.doc .runtop p{margin:0}.doc .rt-co{flex:1;min-width:0;font:700 17pt/1.2 var(--dl);color:#1c1c1c}
+.doc .rt-meta{flex:none;text-align:right;font-size:9pt;line-height:1.5;color:#5c5c58}.doc .rt-meta b{font-size:10.5pt;color:var(--acc-t)}
+.doc .runtop+h1.s{margin-top:0}
 </style></head><body>
 <header class="bar">
  <div class="brand" id="brand"></div>
@@ -1058,8 +1063,8 @@ window.rbDiagram = {
 };
 const dframe = () => $("dframe")?.contentWindow;
 function reloadDiagram() { try { dframe()?.rbReload?.(); } catch {} }
-async function diagramPNG() {
-  try { const w = dframe(); if (!w?.rbPNG || !w.rbHasContent?.()) return ""; return await w.rbPNG(); } catch { return ""; }
+async function diagramPNG(withLogo) {
+  try { const w = dframe(); if (!w?.rbPNG || !w.rbHasContent?.()) return ""; return await w.rbPNG(withLogo); } catch { return ""; }
 }
 function readDiagram() { try { const d = dframe()?.rbDoc?.(); if (d) return d; } catch {} return doc.diagram; }
 // Logo makers export a square with a wide plain margin, so the mark ends up tiny on every report. Before
@@ -2279,9 +2284,15 @@ function sspHTML() {
 
 // ---- the network diagram, drawn by the Diagram tab
 let diagramImg = "";
+// The top of an export that has no cover page: logo and company name at the left, what the document is at the right
+function runTop(kind) {
+  const c = doc.log.cover, co = doc.meta.company, facts = [c.rack && "Rack " + c.rack, c.semester].filter(Boolean).join(" · ");
+  return `<header class="runtop">${doc.meta.logo ? `<img src="${doc.meta.logo}" alt="">` : ""}<p class="rt-co">${esc(co || (doc.meta.logo ? "" : "Cyber Hub 1.0"))}</p>
+    <p class="rt-meta"><b>${esc(kind)}</b>${facts ? `<br>${esc(facts)}` : ""}<br>Exported ${esc(new Date().toLocaleDateString([], { month: "long", day: "numeric", year: "numeric" }))}</p></header>`;
+}
 function diagramHTML(note) {
   return `<h1 class="s" style="break-before:page">Network diagram</h1>` + (diagramImg
-    ? `<figure><img src="${diagramImg}" alt="Network diagram"><figcaption>${esc(note)}</figcaption></figure>`
+    ? `<figure><img src="${diagramImg}" alt="Network diagram">${note ? `<figcaption>${esc(note)}</figcaption>` : ""}</figure>`
     : `<p class="blank">The diagram is empty. Fill it in on the Diagram tab.</p>`);
 }
 
@@ -2290,11 +2301,11 @@ async function exportDoc(kind, arg) {
   diagramImg = await diagramPNG();
   if (doc.log.hubs["15"]?.extra?.restore?.sign) await sealOk(restoreData());
   let html, missing = [], title;
-  const co = doc.meta.company || "Team";
+  const co = doc.meta.company ? doc.meta.company + " " : "";   // starts each file name
   if (kind === "log-hub") {
     const l = LABS.find((x) => x.num === arg);
-    title = `${co} Team Log, Cyber Hub ${l.num}`;
-    html = (l.num === "00" ? logCoverHTML() : `<p class="runhead">${esc(co)} · Team Log</p>`) + hubHTML(l).replace('style="break-before:page"', "")
+    title = `${co}Team Log, Cyber Hub ${l.num}`;
+    html = (l.num === "00" ? logCoverHTML() : runTop("Team Log")) + hubHTML(l).replace('style="break-before:page"', "")
       + diagramHTML(`The diagram as of this export, Cyber Hub ${l.num}.`);
     if (!diagramImg && l.num !== "00") missing.push("Your network diagram (Diagram tab)");
     const d = doc.log.hubs[l.num];
@@ -2302,16 +2313,16 @@ async function exportDoc(kind, arg) {
     l.questions.forEach((q, i) => { if (!(d?.answers[i] || "").trim()) missing.push("An answer to: " + q.slice(0, 70) + (q.length > 70 ? "…" : "")); });
     l.deliverables.forEach((x) => { if (!SEPARATE[`${l.num}-${x.n}`] && !(d?.deliv[x.n]?.images || []).length) missing.push(`Evidence ${x.n}: ${x.title}`); });
   } else if (kind === "log") {
-    title = `${co} Team Log`;
+    title = `${co}Team Log`;
     html = logCoverHTML() + diagramHTML("The diagram as of this export.") + LABS.map(hubHTML).join("");
     LABS.forEach((l) => { const st = hubStatus(l); if (st !== "done") missing.push(`Cyber Hub ${l.num} is ${st ? "incomplete" : "empty"}`); });
-  } else if (kind === "var") { title = `${co} VAR for ${V().cover.client || "client"}`; html = varHTML(); missing = varMissing().map((x) => x[1]); }
+  } else if (kind === "var") { title = `${co}VAR for ${V().cover.client || "client"}`; html = varHTML(); missing = varMissing().map((x) => x[1]); }
   else if (kind === "diagram") {
-    title = `${co} network diagram`;
-    html = `<p class="runhead">${esc(co)}</p>` + diagramHTML("Exported " + new Date().toLocaleDateString()).replace(' style="break-before:page"', "");
+    title = co ? `${co}network diagram` : "Network diagram";
+    html = runTop("Network Diagram") + diagramHTML("").replace(' style="break-before:page"', "");
     if (!diagramImg) missing.push("The diagram itself");
   }
-  else { title = `${co} System Security Plan`; html = sspHTML(); missing = sspMissing().map((x) => x[1]); }
+  else { title = `${co}System Security Plan`; html = sspHTML(); missing = sspMissing().map((x) => x[1]); }
   const go = () => {
     $("print").innerHTML = `<div class="doc">${html}</div>`;
     const old = document.title; document.title = title;
@@ -2449,7 +2460,7 @@ $("b-export").addEventListener("click", () => {
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
 });
 $("b-png").addEventListener("click", async () => {
-  const src = await diagramPNG(); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
+  const src = await diagramPNG(true); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
   const a = h("a", { href: src, download: ((doc.meta.company || "network").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "network") + "-diagram-" + today() + ".png" });
   document.body.append(a); a.click(); a.remove(); toast("PNG downloaded.");
 });

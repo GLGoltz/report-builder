@@ -203,6 +203,8 @@ Explanations go in the line under a heading, kept to one sentence where possible
 
 ## Logo and colors (Dec 23, 2026)
 
+Every export has the logo at the top: on the cover page, above a single Cyber Hub or diagram PDF (`runTop`), and beside the title of the diagram PNG.
+
 Status dots use the logo color too (`html.logo-colors`); with standard colors they stay purple, orange and green.
 
 The team's logo and company name lead the top bar on every tab. The accent colors come from the logo (`src/shared.js`,

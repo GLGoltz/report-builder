@@ -122,7 +122,7 @@ $("b-export").addEventListener("click", () => {
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
 });
 $("b-png").addEventListener("click", async () => {
-  const src = await diagramPNG(); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
+  const src = await diagramPNG(true); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
   const a = h("a", { href: src, download: ((doc.meta.company || "network").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "network") + "-diagram-" + today() + ".png" });
   document.body.append(a); a.click(); a.remove(); toast("PNG downloaded.");
 });

@@ -1406,17 +1406,21 @@ async function share() {
 }
 
 // ------------------------------------------------------------------ export
-async function renderPng() {
+// The downloaded PNG has the logo beside the title. The PDFs already show the logo at the top of the page, so they skip it here.
+async function renderPng(withLogo) {
   layout();
-  const pad = 20, W = VB.w + pad * 2, HD = 70, H = VB.h + HD + pad;
+  let lg = null;
+  if (withLogo && doc.meta.logo) { try { const i = new Image(); i.src = doc.meta.logo; await i.decode(); const k = Math.min(200 / i.naturalWidth, 72 / i.naturalHeight); lg = { w: i.naturalWidth * k, h: i.naturalHeight * k }; } catch {} }
+  const pad = 20, W = VB.w + pad * 2, HD = lg ? 104 : 70, tx = lg ? 30 + lg.w + 20 : 30, ty = lg ? 48 : 34, H = VB.h + HD + pad;
   const out = document.createElementNS(NS, "svg");
   out.setAttribute("xmlns", NS); out.setAttribute("width", W); out.setAttribute("height", H); out.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const css = [...document.styleSheets].flatMap((s) => { try { return [...s.cssRules]; } catch { return []; } })
     .map((r) => r.cssText).filter((t) => /^\.(d-|port\.)/.test(t)).join("\n").replace(/var\(--navy\)/g, "#0f172a");
   el("style", {}, out).textContent = css;
   el("rect", { width: W, height: H, fill: "#ffffff" }, out);
-  text(out, 30, 34, "d-title", (doc.meta.company || "Company") + " network diagram");
-  text(out, 30, 54, "d-sub", "Updated " + new Date(doc.meta.updated || Date.now()).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
+  if (lg) el("image", { href: doc.meta.logo, x: 30, y: 52 - lg.h / 2, width: lg.w, height: lg.h }, out);
+  text(out, tx, ty, "d-title", (doc.meta.company || "Company") + " network diagram");
+  text(out, tx, ty + 20, "d-sub", "Updated " + new Date(doc.meta.updated || Date.now()).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
   const g = el("g", { transform: `translate(${pad},${HD})` }, out);
   drawInto(g, false);
   const src = new XMLSerializer().serializeToString(out);
@@ -1431,12 +1435,12 @@ async function renderPng() {
 }
 async function exportPng() {
   try {
-    const c = await renderPng(); const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    const c = await renderPng(true); const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     download(blob, fileBase() + ".png"); toast("PNG downloaded.");
   } catch { toast("The PNG was not created. Select Export PDF of this tab instead."); }
 }
 // Used by the Report Builder: the diagram as an image for the PDFs and the SSP, the share link, and a reload.
-window.rbPNG = async () => { const c = await renderPng(); return c.toDataURL("image/png"); };
+window.rbPNG = async (withLogo) => { const c = await renderPng(withLogo); return c.toDataURL("image/png"); };
 window.rbShareURL = shareURL;
 window.rbFlow = (a, ap, b, bp) => linkFlow({ a: { device: a, port: ap }, b: { device: b, port: bp } });   // for test/motion.js
 window.rbDoc = () => forHost();

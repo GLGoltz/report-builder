@@ -253,8 +253,8 @@ window.rbDiagram = {
 };
 const dframe = () => $("dframe")?.contentWindow;
 function reloadDiagram() { try { dframe()?.rbReload?.(); } catch {} }
-async function diagramPNG() {
-  try { const w = dframe(); if (!w?.rbPNG || !w.rbHasContent?.()) return ""; return await w.rbPNG(); } catch { return ""; }
+async function diagramPNG(withLogo) {
+  try { const w = dframe(); if (!w?.rbPNG || !w.rbHasContent?.()) return ""; return await w.rbPNG(withLogo); } catch { return ""; }
 }
 function readDiagram() { try { const d = dframe()?.rbDoc?.(); if (d) return d; } catch {} return doc.diagram; }
 // Logo makers export a square with a wide plain margin, so the mark ends up tiny on every report. Before

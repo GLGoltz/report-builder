@@ -104,9 +104,15 @@ function sspHTML() {
 
 // ---- the network diagram, drawn by the Diagram tab
 let diagramImg = "";
+// The top of an export that has no cover page: logo and company name at the left, what the document is at the right
+function runTop(kind) {
+  const c = doc.log.cover, co = doc.meta.company, facts = [c.rack && "Rack " + c.rack, c.semester].filter(Boolean).join(" · ");
+  return `<header class="runtop">${doc.meta.logo ? `<img src="${doc.meta.logo}" alt="">` : ""}<p class="rt-co">${esc(co || (doc.meta.logo ? "" : "Cyber Hub 1.0"))}</p>
+    <p class="rt-meta"><b>${esc(kind)}</b>${facts ? `<br>${esc(facts)}` : ""}<br>Exported ${esc(new Date().toLocaleDateString([], { month: "long", day: "numeric", year: "numeric" }))}</p></header>`;
+}
 function diagramHTML(note) {
   return `<h1 class="s" style="break-before:page">Network diagram</h1>` + (diagramImg
-    ? `<figure><img src="${diagramImg}" alt="Network diagram"><figcaption>${esc(note)}</figcaption></figure>`
+    ? `<figure><img src="${diagramImg}" alt="Network diagram">${note ? `<figcaption>${esc(note)}</figcaption>` : ""}</figure>`
     : `<p class="blank">The diagram is empty. Fill it in on the Diagram tab.</p>`);
 }
 
@@ -115,11 +121,11 @@ async function exportDoc(kind, arg) {
   diagramImg = await diagramPNG();
   if (doc.log.hubs["15"]?.extra?.restore?.sign) await sealOk(restoreData());
   let html, missing = [], title;
-  const co = doc.meta.company || "Team";
+  const co = doc.meta.company ? doc.meta.company + " " : "";   // starts each file name
   if (kind === "log-hub") {
     const l = LABS.find((x) => x.num === arg);
-    title = `${co} Team Log, Cyber Hub ${l.num}`;
-    html = (l.num === "00" ? logCoverHTML() : `<p class="runhead">${esc(co)} · Team Log</p>`) + hubHTML(l).replace('style="break-before:page"', "")
+    title = `${co}Team Log, Cyber Hub ${l.num}`;
+    html = (l.num === "00" ? logCoverHTML() : runTop("Team Log")) + hubHTML(l).replace('style="break-before:page"', "")
       + diagramHTML(`The diagram as of this export, Cyber Hub ${l.num}.`);
     if (!diagramImg && l.num !== "00") missing.push("Your network diagram (Diagram tab)");
     const d = doc.log.hubs[l.num];
@@ -127,16 +133,16 @@ async function exportDoc(kind, arg) {
     l.questions.forEach((q, i) => { if (!(d?.answers[i] || "").trim()) missing.push("An answer to: " + q.slice(0, 70) + (q.length > 70 ? "…" : "")); });
     l.deliverables.forEach((x) => { if (!SEPARATE[`${l.num}-${x.n}`] && !(d?.deliv[x.n]?.images || []).length) missing.push(`Evidence ${x.n}: ${x.title}`); });
   } else if (kind === "log") {
-    title = `${co} Team Log`;
+    title = `${co}Team Log`;
     html = logCoverHTML() + diagramHTML("The diagram as of this export.") + LABS.map(hubHTML).join("");
     LABS.forEach((l) => { const st = hubStatus(l); if (st !== "done") missing.push(`Cyber Hub ${l.num} is ${st ? "incomplete" : "empty"}`); });
-  } else if (kind === "var") { title = `${co} VAR for ${V().cover.client || "client"}`; html = varHTML(); missing = varMissing().map((x) => x[1]); }
+  } else if (kind === "var") { title = `${co}VAR for ${V().cover.client || "client"}`; html = varHTML(); missing = varMissing().map((x) => x[1]); }
   else if (kind === "diagram") {
-    title = `${co} network diagram`;
-    html = `<p class="runhead">${esc(co)}</p>` + diagramHTML("Exported " + new Date().toLocaleDateString()).replace(' style="break-before:page"', "");
+    title = co ? `${co}network diagram` : "Network diagram";
+    html = runTop("Network Diagram") + diagramHTML("").replace(' style="break-before:page"', "");
     if (!diagramImg) missing.push("The diagram itself");
   }
-  else { title = `${co} System Security Plan`; html = sspHTML(); missing = sspMissing().map((x) => x[1]); }
+  else { title = `${co}System Security Plan`; html = sspHTML(); missing = sspMissing().map((x) => x[1]); }
   const go = () => {
     $("print").innerHTML = `<div class="doc">${html}</div>`;
     const old = document.title; document.title = title;
