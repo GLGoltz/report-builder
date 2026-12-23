@@ -31,9 +31,13 @@ function renderRail() {
 function renderWork() {
   const w = $("work");
   const parts = [].concat(state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp()).flat(Infinity).filter(Boolean);
-  // One white page on the grey background with the page title above it, the way Canvas shows a lab page.
-  const title = parts[0]?.tagName === "H2" ? parts.shift() : null, page = h("div", { class: "sheet" }, ...parts);
-  w.replaceChildren(h("div", { class: "pagewrap" + (page.querySelector("table.edit th:nth-child(6)") ? " wide" : "") }, title, page));
+  // The page opens like every box in the design language: an amber rule across the top, a label, then the title. The band
+  // is part of the white page, in the same tint as the open section in the list, so the title belongs to what is below it.
+  const title = parts[0]?.tagName === "H2" ? parts.shift() : null, facts = parts[0]?.id === "tiles" ? parts.shift() : null;
+  let label = { log: "Team Log", var: "Vulnerability Assessment Report", ssp: "System Security Plan" }[state.tab];
+  const hub = title?.textContent.match(/^(Cyber Hub \d+): (.+)$/); if (hub) { label = hub[1]; title.textContent = hub[2]; }
+  const page = h("div", { class: "sheet" }, title ? h("header", { class: "pagehead" }, boxLabel(label), title, facts) : null, ...parts);
+  w.replaceChildren(h("div", { class: "pagewrap" }, page));
   if (state.tab === "log") page.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
 }
 function renderPanel() {

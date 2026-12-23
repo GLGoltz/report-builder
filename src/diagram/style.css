@@ -263,4 +263,7 @@ button.primary{background:#ffbe3d;border-color:#b67800;color:#1c1c1c}button.prim
 table.keys{margin:0 0 14px}
 table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-bottom:1px solid #d5d5d2}
 .f>span input,.f>span select,.pfx input{font-weight:400}
-.panel h2,.list h2,.modal h2,.tableview h2{color:#a86e00;text-transform:uppercase;letter-spacing:.01em;font-size:28px;line-height:1.1}
+/* Panel and pop-up headers: an amber rule and band across the top, the same as the page header */
+.panel h2,.list h2,.modal h2,.tableview h2{color:#1c1c1c;font-size:28px;line-height:1.12}
+.panel{padding-top:0}.panel h2,.modal h2{background:#fff6e0;border-top:4px solid #b67800;border-bottom:1px solid #ecd9ae}
+.panel h2{margin:0 -20px 16px;padding:12px 20px}.modal .card{border:0;padding:0 22px 20px}.modal h2{margin:0 -22px 16px;padding:12px 22px}
