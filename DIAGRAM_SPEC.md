@@ -68,11 +68,11 @@ One JSON document, with a `v` (schema version) field. Everything is optional so 
     `policies[]` (`name`, `from`, `to`, `source`, `dest`, `services[]`, `nat`, `log`), guest Wi-Fi as an interface
     with `ssid`.
   - **Provider** (the instructor rack, which plays the internet provider): `address`, `mask` for its side of the
-    rack's uplink. Ports `Uplink` (to wan1) and `Internet Wi-Fi` (to the Internet laptop, drawn dashed like the guest Wi-Fi). Older saves that used `LAN`,
+    rack's uplink. Ports `Uplink` (to wan1) and `Internet Wi-Fi` (to the Internet laptop, drawn as a wave like the guest Wi-Fi). Older saves that used `LAN`,
     `LAN 1` and `LAN 2` are mapped to these on load, as is the earlier `Internet`.
 - **links[]**: `id`, `a` and `b`, each `{device, port}`. `port` is a switch port name, a firewall interface name, or
   blank for a single-port endpoint. A VM has no link; it rides the hypervisor's link. The guest laptop's link to the
-  firewall is wireless (drawn dashed).
+  firewall is wireless (drawn as a wave that travels away from the laptop).
 - **meta**: `company`, `updated`, and optional `logo`: a small data URL (PNG, JPEG or WebP, at most 40,000 characters),
   shrunk on upload to about 300 by 160 pixels so the share link stays short. Drawn in the diagram's top-right corner and in
   Export PNG. With no logo, that corner shows an "Upload logo" placeholder on screen only (exports leave it empty);
@@ -91,14 +91,15 @@ format hint for something that isn't an address. A format hint is not an answer.
   fixed devices. The switch is drawn with its ports XG1 to XG12 and OOB, each showing the mode and VLANs entered; the
   firewall shows its interfaces as tabs on its edges. Cables plug into the recorded port and are routed at right
   angles. To record a cable, drag from a port, an interface tab or the dot on top of a device to the other end.
-  Click a device or cable to edit it in the side panel, which is always shown. With nothing selected it says how to
-  get started. Esc clears the selection. The drawing scales to fit the space beside the panel.
+  Click a device or cable to edit it in the side panel, which slides in when something is selected and out again on Esc, Close or a click on an empty area.
+  A click on a switch port or a firewall interface opens that port alone, with a button up to the whole device.
+  The drawing fits the space beside the panel. Scroll, pinch, + and - zoom; a drag on an empty area moves a zoomed drawing.
 - **Grid layout.** The drawing sits on a five-column grid (240-unit columns, 40-unit gaps, 40-unit margins): the
   provider and firewall span two columns, the Internet and guest laptops sit in the fourth, the logo, key and VLAN
   list in the fifth, the switch spans all five, and each host takes one column. Rows are 64 units apart. The SVG
   scales to fit the space left on screen (width and height), so there's nothing to scroll down to 420px of height.
   Phones keep a sideways scroll instead, so the text stays readable.
-- **Reset diagram** button in the toolbar clears every setting and cable (undoable).
+- The tools beside the tabs are icons: undo, redo, zoom, pause, help, and a trash can (Reset) that clears every setting and cable (undoable).
 - **One cable per port.** A port, or a device with a single network port, holds one cable: recording a new one
   replaces the old (undoable).
 - **Cables** run at right angles around every box (an orthogonal path search), end in a plug seated in the port,
@@ -114,12 +115,12 @@ format hint for something that isn't an address. A format hint is not an answer.
 - **Target screens:** laptops and tablets. Phones are not a target.
 - **Undo and redo**, at least 50 steps.
 - **Save.** Autosave to `localStorage` on every change, wrapped in try/catch. Show "Saved in this browser" with the time.
-- **Share link.** "Copy share link" encodes the whole document into the URL fragment (JSON, compressed with
+- **Share link.** File > Copy diagram share link encodes the whole document into the URL fragment (JSON, compressed with
   `CompressionStream('deflate-raw')` when available, then base64url). Opening a link loads that diagram; if the
   browser already holds a different one, ask which to keep. The link is the durable save and what goes on the Team
   Log cover page. Say so in the interface.
 - **File.** Download and open a `.json` file as a second backup.
-- **Export PNG** of the diagram at 2x, with the company name and date, for the Team Log and the SSP. Also a print
+- **File > Export diagram as PNG** exports the diagram at 2x, with the company name and date, for the Team Log and the SSP. Also a print
   style sheet.
 - **Empty state.** A new diagram shows the named devices and three lines of instruction. Nothing else.
 

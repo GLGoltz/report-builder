@@ -48,9 +48,16 @@ function renderPanel() {
   if (!content) { p.hidden = true; return; }
   const y = p.scrollTop; p.hidden = false; p.replaceChildren(...[].concat(content).flat(Infinity).filter(Boolean)); p.scrollTop = y;
 }
+// The team's logo and name lead every tab, in the space the app's name takes until there is a logo.
+function renderBrand() {
+  const go = () => { state.tab = "log"; state.log = "cover"; state.sel = null; renderAll(); $("work").scrollTop = 0; }, b = $("brand"), { logo, company } = doc.meta;
+  const key = logo + "|" + company; if (b.dataset.key === key) return; b.dataset.key = key;
+  b.replaceChildren(...[logo ? h("button", { class: "brandlogo", title: "Go to the cover page", "aria-label": `${company || "Company"} logo. Go to the cover page.`, onclick: go }, h("img", { src: logo, alt: "" })) : null,
+    h("div", { class: "brandtx" }, h("b", {}, logo && company ? company : "Report Builder"), h("small", {}, logo && company ? "Report Builder" : company || "Cyber Hub"))].filter(Boolean));
+}
 function renderAll() {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === state.tab));
-  $("brand-co").textContent = doc.meta.company || "Cyber Hub";
+  renderBrand(); applyAccent(doc.meta.logo, doc.meta.stdColors);
   const dg = state.tab === "diagram", f = $("dframe");
   document.querySelector(".main").classList.toggle("diagram", dg);
   $("rail").hidden = dg; $("work").hidden = dg;
@@ -64,21 +71,18 @@ function renderAll() {
 // ---- save bar
 function renderSaveBar() {
   const bar = $("savebar"), s = $("saved"), b = $("backup");
-  bar.classList.toggle("bad", saveFailed);
-  if (!db) s.textContent = "This browser can't save your work. Save a team file before you close the page.";
-  else if (saveFailed) s.textContent = "Your work was not saved in this browser. Back up now, before you close the page.";
-  else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser as you type.";
+  bar.classList.toggle("bad", saveFailed || !db);
+  if (!db) s.textContent = "This browser cannot save your work. Save a team file.";
+  else if (saveFailed) s.textContent = "Your work was not saved. Back up now.";
+  else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser";
   const age = Date.now() - (lastBackup || sessionStart), edited = !!doc.meta.updated && dirtySinceBackup;
-  if (backupState === "on") {
-    b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Automatic backup on, last written ${ago(lastBackup)}` : "Automatic backup on"));
-  } else if (backupState === "paused") {
-    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
-  } else if (edited && (!lastBackup || age > 20 * 60e3)) {
-    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file.` : "This work has no backup. Save a team file.";
-    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
-  } else {
-    b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"), lastBackup ? h("button", { class: "small", onclick: backupNow }, "Back up now") : null);
-  }
+  const act = $("bkact"), ok = (s) => b.replaceChildren(h("span", { class: "bk ok" }, h("i"), s)), warn = (s) => b.replaceChildren(h("span", { class: "bk red" }, h("i"), s));
+  // Only the button carries the red. The words beside it say why.
+  const red = (label, fn) => act.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, h("button", { onclick: fn }, label)));
+  if (backupState === "on") { ok(lastBackup ? `Automatic backup, ${ago(lastBackup)}` : "Automatic backup on"); act.replaceChildren(); }
+  else if (backupState === "paused") { warn("Automatic backup is paused"); red("Resume backups", resumeBackup); }
+  else if (edited && (!lastBackup || age > 20 * 60e3)) { warn(lastBackup ? `Last backup ${ago(lastBackup)}` : "This work has no backup"); red("Back up now", backupNow); }
+  else { ok(lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"); act.replaceChildren(...(lastBackup ? [h("button", { onclick: backupNow }, "Back up now")] : [])); }
 }
 setInterval(renderSaveBar, 60e3);
 setInterval(() => writeBackup(false), BACKUP_EVERY);
@@ -101,6 +105,17 @@ $("b-export").addEventListener("click", () => {
   const l = LABS.find((x) => x.num === state.log);
   ask("Export the Team Log", [h("p", {}, "For a lab, export that Cyber Hub's section. For the final submission, export the whole log.")],
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
+});
+$("b-png").addEventListener("click", async () => {
+  const src = await diagramPNG(); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
+  const a = h("a", { href: src, download: ((doc.meta.company || "network").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "network") + "-diagram-" + today() + ".png" });
+  document.body.append(a); a.click(); a.remove(); toast("PNG downloaded.");
+});
+$("b-share").addEventListener("click", async () => {
+  let url = ""; try { url = await dframe().rbShareURL(); } catch {}
+  if (!url) return toast("The share link was not created. Reload the page, then try again.", true);
+  try { await navigator.clipboard.writeText(url); toast("Share link copied. Anyone with this link can view this version of your diagram."); }
+  catch { ask("Diagram share link", [h("p", {}, "Select the link and copy it."), h("textarea", { readonly: true, onfocus: (e) => e.target.select() }, url)], [["Close"]]); }
 });
 $("b-save").addEventListener("click", backupNow);
 $("b-open").addEventListener("click", async () => {
@@ -139,8 +154,8 @@ function welcomeBody() {
         li(b("VAR: "), "your report about another team's network, in Cyber Hub 12"),
         li(b("SSP: "), "the security plan for your own network, in Cyber Hub 13"))),
       callout("caution", "Saving your work", h("p", {}, "Your work is saved only in this browser on this laptop."), h("ul", {},
-        li(b("End of every session: "), "select ", b("Save and export > Save team file"), ", and upload the file to your team's Drive folder."),
-        li(b("On another laptop: "), "select ", b("Save and export > Open team file"), "."),
+        li(b("End of every session: "), "select ", b("File > Save team file"), ", and upload the file to your team's Drive folder."),
+        li(b("On another laptop: "), "select ", b("File > Open team file"), "."),
         li(b("In Chrome or Edge: "), "select ", b("Set up automatic backup"), " in the same menu.")))),
     callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor.")),
   ];

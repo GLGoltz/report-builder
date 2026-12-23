@@ -264,7 +264,7 @@ function findingPanel(f) {
   const metric = ([k, t, o]) => h("div", { class: "metric" }, h("span", {}, t), h("div", { class: "opts", role: "group", "aria-label": t },
     o.map(([val, l]) => h("button", { "aria-pressed": String(f.v[k] === val), onclick: () => { f.v[k] = val; commit(); renderAll(); } }, l))));
   return [h("h2", {}, `Finding ${fid(f)}`, h("span", {},
-      h("button", { class: "small ghost", onclick: () => ask("Delete this finding?", [h("p", {}, f.title || "Untitled finding")], [["Cancel"], ["Delete", async () => { await snapshot("Before deleting a finding"); V().findings = V().findings.filter((x) => x !== f); V().recs.forEach((r) => (r.findings = r.findings.filter((x) => x !== f.id))); V().triage.forEach((t) => { if (t.finding === f.id) { t.finding = null; t.state = "new"; } }); state.sel = null; commit(); renderAll(); }, "danger"]]) }, "Delete"),
+      h("button", { class: "small trash", title: "Delete this finding", "aria-label": "Delete this finding", onclick: () => ask("Delete this finding?", [h("p", {}, f.title || "Untitled finding")], [["Cancel"], ["Delete", async () => { await snapshot("Before deleting a finding"); V().findings = V().findings.filter((x) => x !== f); V().recs.forEach((r) => (r.findings = r.findings.filter((x) => x !== f.id))); V().triage.forEach((t) => { if (t.finding === f.id) { t.finding = null; t.state = "new"; } }); state.sel = null; commit(); renderAll(); }, "danger"]]) }, ico("trash")),
       h("button", { class: "small ghost", onclick: () => { state.sel = null; renderAll(); } }, "Close"))),
     field("Title", f, "title", { id: "f-title", req: true, placeholder: "Short title", hint: "Name the weakness, not the scanner's alert. For example, \"Anonymous FTP login allowed\".", oninput: refreshList }),
     h("div", { class: "field" }, h("label", {}, "Affected hosts"), hostIps.length ? h("div", { class: "chips" }, hostIps.map((ip) => {
@@ -302,7 +302,7 @@ function varRecs() {
       h("div", { class: "tools", style: "justify-content:space-between" }, h("b", { style: "font:600 15px var(--mono);color:var(--navy)" }, "Priority " + (i + 1)),
         h("span", {}, h("button", { class: "small", disabled: i === 0 || null, "aria-label": "Move up", onclick: () => move(i, -1) }, "↑"), " ",
           h("button", { class: "small", disabled: i === v.recs.length - 1 || null, "aria-label": "Move down", onclick: () => move(i, 1) }, "↓"), " ",
-          h("button", { class: "small ghost", onclick: () => { v.recs.splice(i, 1); commit(); renderAll(); } }, "Remove"))),
+          h("button", { class: "small trash", title: "Remove this recommendation", "aria-label": `Remove recommendation ${i + 1}`, onclick: () => { v.recs.splice(i, 1); commit(); renderAll(); } }, ico("trash")))),
       h("div", { class: "field" }, h("label", {}, "Findings it fixes"), h("div", { class: "chips" }, fs.map((f) => h("button", { class: "chip", "aria-pressed": String(r.findings.includes(f.id)),
         onclick: () => { r.findings = r.findings.includes(f.id) ? r.findings.filter((x) => x !== f.id) : [...r.findings, f.id]; commit(); renderAll(); } }, fid(f), " ", h("span", { style: "font-weight:400" }, (f.title || "").slice(0, 40)))))),
       h("div", { class: "grid2" }, field("Remediation", r, "action", { area: true, wide: false }), field("Effort", r, "effort", { options: EFFORT })))))

@@ -232,6 +232,7 @@ const LOGO_MAX = 40000;   // the diagram's limit: its share link carries the log
 window.rbDiagram = {
   rack() { return rackNum(); },
   backup() { backupNow(); },
+  stdColors() { return !!doc.meta.stdColors; },
   gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here. The diagram uses the same logo."); },
   // A team that hasn't drawn anything yet still gets its company name and logo on the diagram.
   load() { const d = doc.diagram ? JSON.parse(JSON.stringify(doc.diagram)) : { v: 2, devices: [], links: [], meta: {} };
@@ -420,7 +421,7 @@ function rowsTable(rows, cols, o = {}) {
   const draw = () => {
     body.replaceChildren(...rows.map((r, i) => h("tr", {},
       cols.map(([k, , co = {}]) => h("td", { class: co.cls || "" }, co.fixed ? h("span", { class: "fixed" }, r[k]) : cellInput(r, k, co))),
-      h("td", { class: "rowacts" }, o.fixedRows ? null : h("button", { class: "small ghost", title: "Remove this row", "aria-label": "Remove row", onclick: () => { rows.splice(i, 1); commit(); draw(); o.onchange && o.onchange(); } }, "✕")))));
+      h("td", { class: "rowacts" }, o.fixedRows ? null : h("button", { class: "small trash", title: "Remove this row", "aria-label": "Remove row", onclick: () => { rows.splice(i, 1); commit(); draw(); o.onchange && o.onchange(); } }, ico("trash"))))));
   };
   draw();
   const add = o.fixedRows ? null : h("button", { class: "small", onclick: () => { rows.push(o.blank ? o.blank() : Object.fromEntries(cols.map(([k]) => [k, ""]))); commit(); draw(); const last = body.lastElementChild?.querySelector("input,textarea,select"); last && last.focus(); o.onchange && o.onchange(); } }, "+ " + (o.addLabel || "Add row"));
@@ -438,6 +439,7 @@ function cellInput(r, k, co) {
   t.value = r[k] ?? ""; if (co.area) autosize(t); return t;
 }
 
+const ico = (name) => { const s = h("span", { class: "icw" }); s.innerHTML = uiIcon(name); return s; };
 // The label at the top of a box, as on the lab pages: condensed capitals, with an icon only on callouts and screenshots.
 const ICONS = {
   Tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
@@ -459,7 +461,7 @@ function imageWell(list, o = {}) {
   const draw = () => {
     wrap.replaceChildren(boxLabel(o.kind || "Screenshots"),
       ...list.map((id, i) => h("figure", { class: "thumb" }, images[id] ? h("img", { src: images[id], alt: "" }) : h("span", { class: "missing" }, "Image missing"),
-        h("button", { class: "small ghost x", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, "✕"))),
+        h("button", { class: "small trash x", title: "Remove image", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, ico("trash")))),
       h("button", { class: "small addimg", onclick: () => pick() }, list.length ? "+ Add" : (o.prompt || "Add a screenshot")), h("span", { class: "wellhint" }, "or drop or paste it here"));
   };
   const take = async (files) => {

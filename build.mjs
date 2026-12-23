@@ -3,6 +3,7 @@
 //   node build.mjs    writes index.html
 //
 // src/shell.html   page layout
+// src/shared.js    icons and the accent colors from the logo, used by both pages
 // src/style.css    styles, including the printed documents
 // src/diagram/     the Network Diagram, built into diagram.html and shown in the Diagram tab
 // src/*.js         data, core (storage, files, helpers), log, signoff (Cyber Hub 15 record), var, ssp, report (printing), main (shell)
@@ -15,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(HERE, p), "utf8");
 const labs = JSON.stringify(JSON.parse(read("labs.json")));
-const js = ["data", "core", "log", "signoff", "var", "ssp", "report", "main"].map((f) => read(`src/${f}.js`)).join("\n")
+const js = ["shared", "data", "core", "log", "signoff", "var", "ssp", "report", "main"].map((f) => read(`src/${f}.js`)).join("\n")
   .replace("/*LABS*/[]", () => labs);
 // The favicon (favicon.svg) is inlined, so the page needs no other file.
 const icon = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(read("favicon.svg").trim())}">`;
@@ -24,6 +25,6 @@ const html = withIcon(read("src/shell.html")).replace("{{CSS}}", () => read("src
 writeFileSync(join(HERE, "index.html"), html);
 console.log("index.html", html.length, "bytes");
 // The Diagram tab: its own page, shown in a frame so its code stays separate. See DIAGRAM_SPEC.md.
-const dhtml = withIcon(read("src/diagram/shell.html")).replace("{{CSS}}", () => read("src/diagram/style.css")).replace("{{JS}}", () => read("src/diagram/app.js"));
+const dhtml = withIcon(read("src/diagram/shell.html")).replace("{{CSS}}", () => read("src/diagram/style.css")).replace("{{JS}}", () => read("src/shared.js") + "\n" + read("src/diagram/app.js"));
 writeFileSync(join(HERE, "diagram.html"), dhtml);
 console.log("diagram.html", dhtml.length, "bytes");

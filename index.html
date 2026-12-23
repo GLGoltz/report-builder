@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber Hub: Report Builder</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231c1c1c%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffbe3d%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>/* Report Builder. Same shell and palette as the Network Diagram app: top bar, section rail, work area, editor panel. Light only. */
-:root{--navy:#161616;--navy2:#1f1f1f;--accent:#1c1c1c;--accent2:#3a3a38;--teal:#1c1c1c;--teal-light:#ffbe3d;--tint:#eeeeeb;--tintline:#8a8a86;--ink:#161616;--body:#3a3a38;--muted:#5c5c58;--border:#d4d4d0;--hair:#e6e6e3;--page:#f5f5f3;--card:#fff;--soft:#ececea;
- --sel:#b67800;--ok:#15803d;--okbg:#f0fdf4;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2;
+<title>Cyber Hub: Report Builder</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231c1c1c%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffbe3d%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>:root{--acc:#b67800;--acc-t:#815b04;--acc-fill:#ffbe3d;--acc-fill-h:#ffcd66;--acc-on:#1c1c1c;--acc-soft:#fff3d9;--band:#fff6e0;--bandline:#ecd9ae}   /* a logo replaces these: src/shared.js */
+/* Report Builder. Same shell and palette as the Network Diagram app: top bar, section rail, work area, editor panel. Light only. */
+:root{--navy:#161616;--navy2:#1f1f1f;--accent:#1c1c1c;--accent2:#3a3a38;--teal:#1c1c1c;--teal-light:var(--acc-fill);--tint:#eeeeeb;--tintline:#8a8a86;--ink:#161616;--body:#3a3a38;--muted:#5c5c58;--border:#d4d4d0;--hair:#e6e6e3;--page:#f5f5f3;--card:#fff;--soft:#ececea;
+ --sel:var(--acc);--ok:#15803d;--okbg:#f0fdf4;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2;
  --crit:#7f1d1d;--high:#b91c1c;--med:#b45309;--low:#5c5c58;--none:#5c5c58;
  --mono:Consolas,Menlo,Monaco,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
 [hidden]{display:none!important}
@@ -103,7 +104,7 @@ table.edit td.pattern .fixed{font-family:var(--mono);color:var(--muted);font-siz
 .deliv{border:1px solid var(--border);border-radius:0;margin:0 0 12px;overflow:hidden;background:#fff}
 .deliv header{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px}
 .deliv header b{font-size:13.5px}
-.evn{display:block;margin-bottom:2px;color:#ffbe3d;font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.evn{display:block;margin-bottom:2px;color:var(--acc-t);font:400 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .deliv .in p.kind{margin:0 0 4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .deliv header > span{font-size:11px;border:1px solid #5c5c58;color:#d4d4d0;border-radius:0;padding:1px 7px;font-weight:600}
 .deliv .in{padding:14px 18px 16px}
@@ -340,7 +341,7 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
   --gs-bg:#f5f5f3;--gs-surface:#ffffff;--gs-raised:#ececea;
   --gs-ink:#161616;--gs-text:#3a3a38;--gs-muted:#5c5c58;--gs-line:#d4d4d0;--gs-hair:#e6e6e3;
   --gs-accent:#1c1c1c;--gs-accent-hover:#3a3a38;--gs-accent-tint:#eeeeeb;--gs-on-accent:#ffffff;
-  --gs-mast:#ffffff;--gs-mast-text:#161616;--gs-mast-sub:#5c5c58;--gs-mast-label:#815b04;--gs-mast-line:#b67800;
+  --gs-mast:#ffffff;--gs-mast-text:#161616;--gs-mast-sub:#5c5c58;--gs-mast-label:var(--acc-t);--gs-mast-line:var(--acc);
   --gs-head:#ececea;--gs-head-text:#161616;--gs-head-label:#8048b6;
   --gs-th:#ececea;--gs-th-text:#161616;
   --gs-note:#161616;--gs-note-tint:#f0f0ee;--gs-note-bar:#5c5c58;
@@ -367,7 +368,7 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .pcard-h .ghost{color:var(--gs-accent)}
 .pcard-h .ghost:hover{background:var(--gs-surface)}
 .pcard.resolved .pcard-h{background:var(--gs-ok-tint);color:var(--gs-ok)}
-.doc{--head:#1c1c1c;--check:#815b04}
+.doc{--head:#1c1c1c;--check:var(--acc-t)}
 .doc thead th{background:#ececea;color:#161616;border-bottom:1.5pt solid #161616}
 .doc .card .ch{background:#ececea;color:#161616;border-bottom:.75pt solid #d4d4d0}
 .doc .card .ch .tag{border-color:#d4d4d0;color:#3a3a38;background:#fff}
@@ -390,7 +391,7 @@ table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px 
 /* ------------------------------------------------------------------ design language, Canvas mode
    One white page on #ededeb. Condensed section headings over a 2px amber rule. Ink controls, navy links, purple for
    evidence, amber for questions, square corners. Same values as the course pages (design-system skill). */
-:root{--dl:"Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;--amber:#b67800;--amber-t:#815b04;--ev:#8048b6;--line:#d5d5d2;--form:#8a8a86;--fill:#f6f6f4}
+:root{--dl:"Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;--amber:var(--acc);--amber-t:var(--acc-t);--ev:#8048b6;--line:#d5d5d2;--form:#8a8a86;--fill:#f6f6f4}
 html:root{--gs-ink:#1c1c1c;--gs-text:#3a3a38;--gs-muted:#5f6368;--gs-line:#d5d5d2;--gs-hair:#e6e6e3;--gs-bg:#ededeb;--gs-raised:#eeeeeb;--gs-head:#ffffff;--gs-th:#f4f4f2}
 body{font-size:15px;line-height:1.55;background:#ededeb}
 button{min-height:44px;padding:8px 14px;border-color:var(--form);color:#1c1c1c;font-weight:600;transition:background .12s}
@@ -457,7 +458,7 @@ table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(
 .brand small{max-width:300px}
 .work h2 + .card,.work h2 + h3{margin-top:18px}
 /* PDFs print on white. Cards in a PDF keep their own spacing, and evidence keeps its purple border. */
-.doc h1.s{border-bottom:1.5pt solid #b67800!important}
+.doc h1.s{border-bottom:1.5pt solid var(--acc)!important}
 .doc .card{padding:0;border:.75pt solid #8a8a86}.doc .card:has(.evn){border:1.5pt solid #8048b6}.doc .card:has(.evn) .ch{background:#fff;border-bottom:0}.doc .card .ch .tag{border-color:#8a8a86;color:#3a3a38}.doc .card:has(.evn) .ch .tag{border-color:#8048b6;color:#5e2d7d}
 .doc tbody tr:nth-child(even) td{background:#fff}.doc table.form th{background:#f4f4f2!important}
 @media print{html,body{background:#fff!important}}
@@ -465,10 +466,10 @@ table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(
 /* ---- Color: amber = app name, the open tab, main buttons and questions; purple = evidence and not started;
    orange = open or in progress; green = finished; red = danger. */
 .brand b{color:var(--amber-t)}
-button.primary{background:#ffbe3d;border-color:var(--amber);color:#1c1c1c}button.primary:hover{background:#ffcd66;border-color:var(--amber)}
+button.primary{background:var(--acc-fill);border-color:var(--acc);color:var(--acc-on)}button.primary:hover{background:var(--acc-fill-h);border-color:var(--amber)}
 .seg{border:0;gap:4px}.seg button{border:0;border-bottom:3px solid transparent;color:#5f6368;padding:8px 14px}.seg button:hover{background:transparent;border-bottom-color:#c9c9c5}
 .seg button[aria-selected=true],.seg button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:var(--amber)}
-.seg3 button[aria-pressed=true]{background:#fff3d9;border-color:var(--amber);color:#1c1c1c}
+.seg3 button[aria-pressed=true]{background:var(--acc-soft);border-color:var(--amber);color:#1c1c1c}
 .rail h3,.menu-list .mh{color:var(--amber-t)}
 .step{grid-template-columns:22px minmax(0,1fr) auto}.step .n:empty+span{grid-column:1/3}.step[aria-current=true]{background:var(--band)}
 .dotw{display:inline-flex;align-items:center}.dot{width:12px;height:12px;border-radius:50%;border:2px solid #9d69d2;flex:none;display:inline-block}
@@ -520,9 +521,9 @@ table.edit .fixed{padding:9px}
 .work .sheet > :first-child{margin-top:0}.work h3 + .card.ask{margin-top:0}
 .work .pcard-h b.boxlabel{color:#9c4700}.work .pcard.resolved .pcard-h b.boxlabel{color:#007132}
 /* PDFs: evidence and ticket cards as on the pages */
-.doc .card .ch{background:#fff;border-bottom:0;padding:8pt 10pt 4pt}.doc h2.s{border-bottom:1pt solid #b67800;padding-bottom:3pt}.doc .card:has(.evn) .ch .tag{background:#f9f5ff;border-color:#d9c6e6;color:#5a3c7a}
+.doc .card .ch{background:#fff;border-bottom:0;padding:8pt 10pt 4pt}.doc h2.s{border-bottom:1pt solid var(--acc);padding-bottom:3pt}.doc .card:has(.evn) .ch .tag{background:#f9f5ff;border-color:#d9c6e6;color:#5a3c7a}
 /* Chosen options and the open finding are amber, the same as the open section */
-.opts button[aria-pressed=true]{background:#fff3d9;color:#1c1c1c;box-shadow:inset 0 0 0 1px var(--amber)}.frow[aria-current=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.opts button[aria-pressed=true]{background:var(--acc-soft);color:#1c1c1c;box-shadow:inset 0 0 0 1px var(--amber)}.frow[aria-current=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
 .metric{grid-template-columns:1fr;gap:4px;margin:10px 0}.metric span{font-weight:700;color:#1c1c1c}.cvss{background:#f4f4f2;border:0;padding:16px}.panel .grid2:has(.seg3){grid-template-columns:2fr 3fr}
 /* The introduction fits one screen: two columns, short text */
 .modal .card.wide{max-width:900px;max-height:94vh;padding:20px 24px}.wcols{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch}.wcols .callout{margin:0}
@@ -531,7 +532,6 @@ table.edit .fixed{padding:9px}
 .modal .card.wide{padding:16px 24px}.modal .wide .callout{padding:10px 16px}.modal .wide .callout .ct{margin:2px 0 4px}.modal .wide .m-acts{margin-top:12px}
 .tally span:not(:has(i)){border:0;padding:3px 0;flex-basis:100%}
 /* Page header: the page's own label and title, attached to the top of the page. Side panels, pop-ups and PDF sections open the same way. */
-:root{--band:#fff6e0;--bandline:#ecd9ae}
 .pagehead{background:var(--band);border-top:4px solid var(--amber);border-bottom:1px solid var(--bandline);margin:-32px -32px 32px!important;padding:20px 32px 22px}
 .pagehead .boxlabel{color:var(--amber-t);margin:0 0 4px}
 .pagehead h2,.panel h2,.modal h2{font:700 36px/1.12 var(--dl);color:#1c1c1c;margin:0;padding:0}
@@ -541,13 +541,30 @@ table.edit .fixed{padding:9px}
 .panel{padding-top:0}.panel h2,.modal h2{font-size:28px;background:var(--band);border-top:4px solid var(--amber);border-bottom:1px solid var(--bandline)}
 .panel h2{margin:0 -18px 18px;padding:12px 18px}.modal .card{border:0;padding:0 24px 20px}.modal h2,.modal .card.wide h2{margin:0 -24px 16px;padding:12px 24px}.modal .card.wide h2{margin-bottom:12px;padding:8px 24px}.modal .card.wide{padding:0 24px 14px}
 .brand b{color:var(--amber-t);font-size:26px}
-.doc h1.s{background:var(--band);border-top:3pt solid #b67800;border-bottom:0!important;padding:8pt 10pt;color:#1c1c1c;font-size:20pt}
+.doc h1.s{background:var(--band);border-top:3pt solid var(--acc);border-bottom:0!important;padding:8pt 10pt;color:#1c1c1c;font-size:20pt}
 @media (max-width:820px){.pagehead{margin:-20px -16px 24px!important;padding:14px 16px 16px}.pagehead h2{font-size:28px}}
 /* On a wide page the grading checklist and the screenshot sit side by side */
 @container (min-width:860px){.deliv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}.deliv .in > :not(.grading):not(.grading + .well){grid-column:1/-1}.deliv .in > .grading,.deliv .in > .grading + .well{margin:0}.well{align-content:flex-start}}
+
+/* ---- Top bar: the team's logo and name, the tabs, then the save status beside its button and the File menu */
+.bar{padding-top:8px;padding-bottom:8px;gap:8px 20px;min-height:72px}.brand{flex-direction:row;align-items:center;gap:12px;min-width:0}
+.brandtx{display:flex;flex-direction:column;min-width:0}.brand b{line-height:1.1;max-width:min(26vw,440px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand small{margin-top:1px}
+.brandlogo{border:0;background:none;padding:0;height:54px;min-height:0;display:flex;align-items:center;flex:none}.brandlogo:hover{background:none}.brandlogo img{display:block;height:54px;max-width:170px;object-fit:contain}
+.savest{display:grid;gap:1px;justify-items:end;font-size:13px;line-height:1.35;color:#5f6368;text-align:right}.savest.bad #saved{color:#b63132;font-weight:600}
+.bk{gap:7px}.bk.ok i{background:#20a04e}.bk.red{color:#1c1c1c;font-weight:600}.bk.red i{background:#b63132}.acts{gap:14px}
+.menu-list{min-width:260px}
+/* The trash can: the same red everywhere something is removed */
+.ico{display:block}.icw{display:inline-flex;align-items:center;pointer-events:none}
+.trash,button.small.trash{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 10px;color:#b63132;background:#fdf1f0;border-color:#d55853}
+.trash:hover,button.small.trash:hover{background:#b63132;border-color:#b63132;color:#fff}
+table.edit .rowacts .trash{width:100%;min-height:44px;border:0;padding:0}.pcard-h .trash{margin-left:10px}
+.work .tools > button.small:not(.trash):not(.primary),.work button.small.add{color:var(--acc-t);border-color:var(--acc)}
+.swatches{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.swatches i{width:28px;height:28px;border:1px solid var(--line)}.swatches .hintline{margin:0 8px 0 4px}
+@media (max-width:1180px){#saved{display:none}.savest.bad #saved{display:block}.brand b{max-width:180px;font-size:21px}.bar{gap:8px 12px}.seg button{padding:8px 10px}}
+@media (max-width:820px){.savest{justify-items:start;text-align:left}}
 </style></head><body>
 <header class="bar">
- <div class="brand"><b>Report Builder</b><small id="brand-co">Cyber Hub</small></div>
+ <div class="brand" id="brand"></div>
  <div class="seg" role="tablist" aria-label="Document">
   <button role="tab" id="tab-log" data-tab="log" aria-selected="true">Team Log</button>
   <button role="tab" id="tab-diagram" data-tab="diagram" aria-selected="false">Diagram</button>
@@ -555,11 +572,14 @@ table.edit .fixed{padding:9px}
   <button role="tab" id="tab-ssp" data-tab="ssp" aria-selected="false">SSP</button>
  </div>
  <div class="acts">
-  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="true" aria-expanded="false">Save and export <span aria-hidden="true">▾</span></button>
+  <div class="savest" id="savebar"><span id="saved" role="status"></span><span id="backup"></span></div><span id="bkact"></span>
+  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="true" aria-expanded="false">File <span aria-hidden="true">▾</span></button>
    <div class="menu-list" id="filemenu" hidden>
     <p class="mh">Export</p>
     <button id="b-export">Export PDF of this tab</button>
-    <p class="mh">Save your work</p>
+    <button id="b-png">Export diagram as PNG</button>
+    <button id="b-share">Copy diagram share link</button>
+    <p class="mh">Team file</p>
     <button id="b-save">Save team file</button>
     <button id="b-setup">Set up automatic backup</button>
     <button id="b-open">Open team file</button>
@@ -570,7 +590,6 @@ table.edit .fixed{padding:9px}
    </div></div>
  </div>
 </header>
-<div class="savebar" id="savebar"><span id="saved" role="status"></span><span id="backup"></span></div>
 <main class="main">
  <nav class="rail" id="rail" aria-label="Sections"></nav>
  <section class="work" id="work"></section>
@@ -579,7 +598,118 @@ table.edit .fixed{padding:9px}
 <div id="print" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="m-title"><h2 id="m-title"></h2><div id="m-body"></div><div class="m-acts" id="m-acts"></div></div></div>
-<script>// ------------------------------------------------------------------ course data
+<script>// Shared by the Report Builder and the Diagram tab: the icons, and the accent colors taken from the company logo.
+
+// ------------------------------------------------------------------ icons
+// 24-unit stroke icons with square joins. One icon means one action everywhere: the trash can always removes something.
+const UI_ICONS = {
+  undo: '<path d="M8 4 3 9l5 5"/><path d="M3 9h11a6 6 0 0 1 0 12h-4"/>',
+  redo: '<path d="m16 4 5 5-5 5"/><path d="M21 9H10a6 6 0 0 0 0 12h4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2.1M12 17v.6"/>',
+  zoomin: '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 8v6M8 11h6"/>',
+  zoomout: '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+  play: '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+  back: '<path d="M11 5l-7 7 7 7M4 12h16"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+};
+const uiIcon = (name) => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${UI_ICONS[name]}</svg>`;
+
+// ------------------------------------------------------------------ accent colors from the logo
+// The amber of the course pages is the default. A logo replaces it with the logo's main color for rules, labels and tints,
+// and with its second color, when it has one, for the main button. A black, grey or white logo gets a dark slate blue.
+// Status colors never change: red is danger, green is finished, purple is evidence.
+const ACC_DEFAULT = { "--acc": "#b67800", "--acc-t": "#815b04", "--acc-fill": "#ffbe3d", "--acc-fill-h": "#ffcd66", "--acc-on": "#1c1c1c", "--acc-soft": "#fff3d9", "--band": "#fff6e0", "--bandline": "#ecd9ae" };
+let ACC = ACC_DEFAULT;
+const colorMath = (() => {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+  const toLch = (r, g, b) => {
+    r = lin(r / 255); g = lin(g / 255); b = lin(b / 255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  };
+  const raw = (L, C, H) => {
+    const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  };
+  // The nearest color a screen can show: same lightness and hue, less chroma if needed.
+  const hex = (L, C, H) => {
+    let c = C, v = raw(L, c, H);
+    while (c > 0 && v.some((x) => x < -0.0005 || x > 1.0005)) { c -= 0.004; v = raw(L, Math.max(0, c), H); }
+    return "#" + v.map((x) => Math.round(255 * gam(Math.min(1, Math.max(0, x)))).toString(16).padStart(2, "0")).join("");
+  };
+  const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  return { toLch, hex, contrast };
+})();
+const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+// The logo's main colors as [L, C, H], strongest first: none for a black, grey or white logo, two at most.
+function logoColors(px) {
+  const bins = Array.from({ length: 36 }, () => 0), list = []; let seen = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 128) continue;
+    const [L, C, H] = colorMath.toLch(px[i], px[i + 1], px[i + 2]);
+    if (L > 0.95 && C < 0.03) continue;             // white is background, not a brand color
+    seen++;
+    if (C < 0.055 || L < 0.18) continue;
+    list.push([L, C, H]); bins[Math.floor(H / 10) % 36] += C;
+  }
+  if (!seen || list.length / seen < 0.04) return [];
+  const smooth = bins.map((_, i) => bins[(i + 35) % 36] + bins[i] * 2 + bins[(i + 1) % 36]);
+  const pick = (skip) => {
+    let best = -1; smooth.forEach((v, i) => { if (skip !== null && hueGap(i * 10 + 5, skip) < 45) return; if (best < 0 || v > smooth[best]) best = i; });
+    if (best < 0 || !smooth[best]) return null;
+    let w = 0, L = 0, C = 0, x = 0, y = 0;
+    for (const [l, c, hh] of list) if (hueGap(hh, best * 10 + 5) <= 20) { w += c; L += l * c; C += c * c; x += c * Math.cos(hh * Math.PI / 180); y += c * Math.sin(hh * Math.PI / 180); }
+    return { v: smooth[best], c: [L / w, C / w, (Math.atan2(y, x) * 180 / Math.PI + 360) % 360] };
+  };
+  const one = pick(null); if (!one) return [];
+  const two = pick(one.c[2]);
+  return two && two.v > one.v * 0.12 ? [one.c, two.c] : [one.c];
+}
+function accentFrom(colors) {
+  const { hex, contrast } = colorMath, mono = !colors.length;
+  let [a, b] = mono ? [[0.5, 0.085, 255], null] : colors;
+  // Red means danger here, so a red logo with a second color leads with that color.
+  if (b && hueGap(a[2], 27) < 16) [a, b] = [b, a];
+  const f = mono ? [0.34, 0.06, 255] : b || a, C = mono ? 0.085 : Math.max(0.09, Math.min(0.17, a[1])), H = a[2];
+  const band = hex(0.972, mono ? 0.012 : 0.026, H), soft = hex(0.95, mono ? 0.02 : 0.045, H);
+  const until = (L, c, h2, bg, want) => { let x = hex(L, c, h2); while (contrast(x, bg) < want && L > 0.2) { L -= 0.01; x = hex(L, c, h2); } return x; };
+  let L = Math.min(0.88, Math.max(0.36, f[0])); const fc = mono ? f[1] : Math.max(0.1, f[1]);
+  const red = hueGap(f[2], 27) < 16; if (red) L = Math.min(L, 0.4);   // a deep red, so it is not mistaken for the backup warning
+  let fill = hex(L, fc, f[2]), on = contrast(fill, "#1c1c1c") >= contrast(fill, "#ffffff") ? "#1c1c1c" : "#ffffff";
+  while (contrast(fill, on) < 4.6) { L += on === "#ffffff" ? -0.01 : 0.01; fill = hex(L, fc, f[2]); }
+  return { "--acc": until(Math.min(0.62, Math.max(0.4, a[0])), C, H, band, 3.1), "--acc-t": until(Math.min(0.5, Math.max(0.36, a[0])), C, H, soft, 4.9), "--acc-fill": fill, "--acc-fill-h": hex(on === "#ffffff" ? L - 0.05 : Math.min(0.93, L + 0.04), fc, f[2]), "--acc-on": on, "--acc-soft": soft, "--band": band, "--bandline": hex(0.88, mono ? 0.03 : 0.06, H) };
+}
+const accCache = new Map();
+let accKey = "";
+// Sets the page's accent colors for this logo. Calls done() only when the colors changed.
+async function applyAccent(logo, standard, done) {
+  const key = !logo || standard ? "" : logo;
+  if (key === accKey) return; accKey = key;
+  let v = ACC_DEFAULT;
+  if (key) {
+    if (!accCache.has(key)) {
+      try {
+        const img = new Image(); img.src = key; await img.decode();
+        const k = Math.min(1, 96 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+        accCache.set(key, accentFrom(logoColors(x.getImageData(0, 0, c.width, c.height).data)));
+      } catch { accCache.set(key, ACC_DEFAULT); }
+    }
+    v = accCache.get(key);
+  }
+  if (accKey !== key) return;                       // a newer logo arrived while this one was loading
+  ACC = v;
+  for (const n in v) document.documentElement.style.setProperty(n, v[n]);
+  done?.();
+}
+
+// ------------------------------------------------------------------ course data
 // Only what the course pages already show students. No answers, no expected values (spec section 2).
 // LABS is generated from the course pages by tools/labs.py and injected by build.mjs.
 const LABS = [{"num":"00","title":"Launch Your Company","questions":["Why do you disconnect every cable from a server before you remove it from the rack?","A team member misses a lab without telling anyone. Which parts of your team agreement apply, and what does your team do next?"],"deliverables":[{"n":"1","title":"Company profile","role":"Team","kind":"Document","instr":"In the Report Builder, export Cyber Hub 00 as a PDF. It holds your cover page and team agreement.","checks":[["Company","Name and original logo"],["Roster","Every team member"],["Agreement","Primary and backup channels and an absence policy, signed by every member"]]},{"n":"2","title":"Rack and stack","role":"Server","kind":"Photo","instr":"Take a photo of your team holding the server off its rails.","checks":[["Lifted","The server is off the rails, with one person on each side and a spotter"]]}]},{"num":"01","title":"Switch Provisioning","questions":["The rack loses power before you save the running configuration. Which settings does the switch have when it starts again, and why?","In Cyber Hub 04, a VLAN mistake blocks every in-band connection to the switch. Which two connections can you still use to manage the switch, and why doesn't the mistake affect them?"],"deliverables":[{"n":"1","title":"OOB interface summary","role":"Core switch","kind":"Screenshot","instr":"Show the switch's interface IP summary in the console window.","checks":[["Prompt","Shows the hostname rackR-core-sw"],["OOB address","192.168.1.254 / 255.255.255.0"],["VLAN 1","No address of type Default"],["Window","The whole console window is visible and uncropped"]]},{"n":"2","title":"Saved configuration","role":"Core switch","kind":"Screenshot","instr":"Show the startup configuration after saving.","checks":[["Hostname","Present in the startup configuration"],["OOB address","Present in the startup configuration"],["Window","The whole console window is visible and uncropped"]]}]},{"num":"02","title":"Perimeter Firewall","questions":["A packet arrives on wan1 for a device on your Data VLAN. Which route does the firewall use to forward the packet, and why doesn't the DMZ need a static route?","You are investigating a breach. The core switch logs a suspicious login at 2:15. The firewall logs the same connection at 3:15, because its clock is one hour ahead. How could this difference mislead your investigation?"],"deliverables":[{"n":"1","title":"Interface settings","role":"Firewall","kind":"Screenshot","instr":"Show the firewall's network interfaces list.","checks":[["Addresses","wan1, lan and dmz match the table in Part 4"],["Access","Administrative access matches the table"],["Hostname","Shows rackR-fw"]]},{"n":"2","title":"Static routes","role":"Firewall","kind":"Screenshot","instr":"Show the static route list or the routing table.","checks":[["Default route","0.0.0.0/0 through 10.R.200.1"],["Internal routes","Management, Data and Storage through 10.R.100.254"]]},{"n":"3","title":"ISP services","role":"Firewall","kind":"Screenshot","instr":"Show the firewall pinging your ISP's gateway and the lab name server, then its NTP status.","checks":[["Gateway","Replies from 10.R.200.1"],["DNS","ns.lab resolves to 203.0.113.10 and replies"],["Time","The NTP server 203.0.113.10 is synchronized"]]}]},{"num":"03","title":"Firewall Policies and Guest Wi-Fi","questions":["Which of your devices use the Upstream_Services and DMZ_to_Repo policies, and what would stop working without each policy?","Data_Net uses a /24 mask, and Web_Server uses a /32 mask. Which addresses does each object match, and what would change if Web_Server used /24?"],"deliverables":[{"n":"1","title":"Policies and virtual IPs","role":"Firewall","kind":"Screenshot","instr":"Show the firewall policy table and the virtual IP list.","checks":[["Policies","All seven policies with the services and NAT settings above"],["VIPs","All three mappings point into the DMZ"]]},{"n":"2","title":"Guest network lease","role":"Firewall","kind":"Screenshot","instr":"Show the guest interface's DHCP leases.","checks":[["SSID","[Company]-Guest"],["Lease","The guest laptop has an address in 10.R.50.0/24"]]},{"n":"3","title":"Guest isolation","role":"Laptop","kind":"Screenshot","instr":"On the guest network, show the laptop's address beside a failed attempt to reach the firewall.","checks":[["Address","In 10.R.50.0/24"],["Blocked","10.R.100.1 does not respond"]]}]},{"num":"04","title":"Core Switching and VLANs","questions":["This design doesn't use VLAN 1, and every spare port belongs to VLAN 999. What could happen if someone connected a device to a spare port that was still in VLAN 1?","Why doesn't the switch have an SVI in the DMZ or Parking VLAN?","The firewall also has an address on wan1. Why can't the switch use the wan1 address as its next hop?"],"deliverables":[{"n":"1","title":"Management services","role":"Core switch","kind":"Screenshot","instr":"Show the switch's management services page, with the status of each service.","checks":[["Enabled","SSH and HTTPS"],["Disabled","Telnet and HTTP"]]},{"n":"2","title":"VLAN table","role":"Core switch","kind":"Screenshot","instr":"Show the VLAN table.","checks":[["VLANs","Every VLAN in the plan, with matching IDs and names"]]},{"n":"3","title":"VLAN interfaces","role":"Core switch","kind":"Screenshot","instr":"Show the IPv4 interfaces list.","checks":[["SVIs","An SVI for each VLAN the switch routes, matching your addressing plan"],["No extras","No SVI on VLAN 1, DMZ or Parking"]]}]},{"num":"05","title":"Switch Ports and DHCP","questions":["Before you test: if the switch's default route were missing, which row would fail first, and why?","After you test: what does each passing row prove? Explain any result that didn't match your prediction."],"deliverables":[{"n":"1","title":"Port settings","role":"Core switch","kind":"Screenshot","instr":"Show the interface and VLAN membership settings.","checks":[["Trunk","XG3 with the right untagged and tagged VLANs"],["Access","Every other port matches the port map"],["Parking","XG6 to XG8 in VLAN 999 and shut down"]]},{"n":"2","title":"Connectivity checkpoint","role":"Laptop","kind":"Screenshot","instr":"Show your laptop's address in a terminal beside the firewall login page, loaded from the Data VLAN.","checks":[["Address","From the Data pool"],["Page","The firewall login page at https://10.R.100.1"]]}]},{"num":"06","title":"Network Storage","questions":["How many drives can fail before this pool loses data?","What does RAID 5 give up in exchange for that protection?","Your Data laptop can ping the NAS. Can it also open the NAS's login page, and should it be able to?"],"deliverables":[{"n":"1","title":"NAS discovery","role":"Core switch","kind":"Screenshot","instr":"Show the DHCP bindings page.","checks":[["Bindings","Your laptop and the NAS"]]},{"n":"2","title":"DSM Info Center","role":"NAS","kind":"Screenshot","instr":"Show DSM's Info Center.","checks":[["Address","The NAS's fixed address from your addressing plan"],["Version","The DSM version is visible"]]},{"n":"3","title":"NFS permissions","role":"NAS","kind":"Screenshot","instr":"Show the NFS service and the share's NFS permissions.","checks":[["Service","NFS enabled"],["Clients","Only the subnets that need the share"],["Squash","No mapping"]]},{"n":"4","title":"Storage reachability","role":"Laptop","kind":"Screenshot","instr":"Show a successful ping to the NAS.","checks":[["Source","A laptop on the Data or Management VLAN"],["Target","10.R.30.10"]]}]},{"num":"07","title":"Hypervisor and Shared Storage","questions":["XG3 is a trunk. Why does vmbr0 have to be VLAN-aware for your VMs to use it?"],"deliverables":[{"n":"1","title":"Proxmox console","role":"Hypervisor","kind":"Photo","instr":"Take a photo of the server monitor showing the Proxmox console.","checks":[["Address","The web interface address on the Management VLAN"],["Legible","The text is sharp and readable"]]},{"n":"2","title":"Bridge and storage","role":"Hypervisor","kind":"Screenshot","instr":"Show vmbr0's settings and the Datacenter storage list.","checks":[["Bridge","VLAN-aware is on"],["Storage","The NFS share is active"]]}]},{"num":"08","title":"DMZ Web Server","questions":["If you left the VM's VLAN tag blank, which network would it land on, and why?","For each test, which firewall policy or setting from Cyber Hub 03 makes it work?","The laptop on CyberHub-Internet opens your public name instead of the web server's address. Which address does that name resolve to, and why can't it be the web server's own?"],"deliverables":[{"n":"1","title":"Web server VM","role":"Hypervisor","kind":"Screenshot","instr":"Show the VM's hardware summary.","checks":[["Network","Tagged into the DMZ VLAN"],["Disk","On the NFS storage"]]},{"n":"2","title":"Page from the internet","role":"Laptop","kind":"Screenshot","instr":"Show your company homepage loaded on a laptop on CyberHub-Internet, with the laptop's address beside it.","checks":[["Address bar","http://www.rackR.lab"],["Content","Your company homepage with its logo"],["Outside","A terminal shows the laptop's 198.51.100.x address"]]},{"n":"3","title":"Page from the guest Wi-Fi","role":"Laptop","kind":"Screenshot","instr":"Show your company homepage loaded from a laptop on the guest Wi-Fi.","checks":[["Address bar","http://10.R.40.10"],["Network","The laptop is on [Company]-Guest"]]}]},{"num":"09","title":"Services and Traffic Analysis","questions":["Which settings from Cyber Hub 04 protect the switch's own logins from this kind of capture?"],"deliverables":[{"n":"1","title":"FTP server VM","role":"Hypervisor","kind":"Screenshot","instr":"Show the VM's hardware summary.","checks":[["Network","Tagged into the DMZ VLAN"],["Disk","On the NFS storage"]]},{"n":"2","title":"FTP installation","role":"FTP server","kind":"Screenshot","instr":"Show the install output and the service status.","checks":[["Install","Completes without errors"],["Status","Active"]]},{"n":"3","title":"Cleartext password","role":"Laptop","kind":"Screenshot","instr":"Show the Wireshark packet with the password.","checks":[["Packet","The password is visible in plain text"],["Server","10.R.40.11"]]}]},{"num":"10","title":"Scanner Appliance","questions":["Why give the scanner its own narrow, logged policy instead of widening an existing one?","Which finding on the FTP server matches what you captured in Cyber Hub 09?","Pick one other finding. Is it a real risk for your company, or something you would accept? Why?"],"deliverables":[{"n":"1","title":"Scanner appliance","role":"Hypervisor","kind":"Screenshot","instr":"Show the scanner VM's summary in Proxmox beside Greenbone's feed status.","checks":[["VM","rackR-scan running, disk on the NFS storage"],["Feed","The last sync date is shown"]]},{"n":"2","title":"Baseline scan","role":"Laptop","kind":"Screenshot","instr":"Show the results summary of the DMZ baseline scan.","checks":[["Targets","Both DMZ servers"],["Status","The scan is complete"]]}]},{"num":"11","title":"Build the Vulnerable Pi","questions":["Which of your planted weaknesses do you expect the other team to find first, and what will their scanner see that gives it away?","Real systems end up with weaknesses like these without anyone planting them. How could one of yours happen by accident?"],"deliverables":[{"n":"1","title":"Self-scan results","role":"Laptop","kind":"Screenshot","instr":"Show Greenbone's results for your Pi.","checks":[["Target","Your Pi's address on the Data VLAN"],["Findings","All four planted weaknesses appear"]]},{"n":"2","title":"Private answer key","role":"Instructor only","kind":"Document","instr":"Submit the answer key from Part 3 to the instructor only.","checks":[["Weaknesses","All four, each with how it was configured"],["Fixes","Exact steps to fix each one"]]}]},{"num":"12","title":"Vulnerability Assessment","questions":["The WAN scan found open ports even though ping is off. What does that say about hiding a device from ping?","Compare the two views. Which of the target's services can anyone on the internet reach, and which only an insider? Which would you fix first, and why?"],"deliverables":[{"n":"1","title":"Hosted appliance","role":"Laptop","kind":"Screenshot","instr":"Show your appliance's web interface, reached from your laptop on the target's Data VLAN.","checks":[["Address","The appliance's address on the target's Data VLAN"],["Feed","The feed date is visible"]]},{"n":"2","title":"Network map","role":"Laptop","kind":"Screenshot","instr":"Show the Nmap results.","checks":[["Internal","Live hosts on the target's Data and DMZ subnets"],["External","Open ports and services on the target's WAN address, scanned from CyberHub-Internet"]]},{"n":"3","title":"Scan results","role":"Laptop","kind":"Screenshot","instr":"Show Greenbone's results summary.","checks":[["Hosts","Every host in scope"],["Severity","Findings sorted by severity"]]},{"n":"4","title":"Assessment in your logs","role":"Firewall","kind":"Screenshot","instr":"Show the assessment in your firewall's forward traffic log.","checks":[["Appliance","Sessions from 10.R.20.50 to the DMZ"],["Assessors","Traffic from the assessors' laptop"],["External","Sessions from a 198.51.100.x address on Allow_Inbound_Services"]]},{"n":"5","title":"Vulnerability Assessment Report","role":"Target team","kind":"Document","instr":"Export the VAR as a PDF from the Report Builder and submit it before Cyber Hub 13. Then choose Send findings to the client. In Google Drive, share the PDF and the findings file with each member of the target team by name, with general access set to Restricted. They import the findings file into their POA&M.","checks":[["Delivered","Shared with the target team's members only"],["Scope","Hosts and subnets assessed, the external and internal views, and the rules of engagement"],["Findings","Each with severity, evidence and validation status"],["Fixes","In priority order"]]}]},{"num":"13","title":"Remediation and SSP","questions":["Why does closing the FTP finding take more than stopping the service?"],"deliverables":[{"n":"1","title":"Before and after scans","role":"Scanner","kind":"Screenshot","instr":"Show your scan results from Cyber Hubs 10 and 11 next to your new scan.","checks":[["Before","The findings from your earlier scans"],["After","The fixed findings are gone"]]},{"n":"2","title":"System Security Plan","role":"Your rack","kind":"Document","instr":"Export the SSP as a PDF from the Report Builder and submit it.","checks":[["Description","Matches your rack as built"],["POA&M","Every finding, with status"],["Accepted risks","Each with its reason"]]}]},{"num":"14","title":"Physical Security Briefing","questions":["Which of your defenses stop the device before it's plugged in, and which only notice it afterward?","Why can't a firewall policy on its own stop this kind of attack?"],"deliverables":[{"n":"1","title":"CISO briefing","role":"Live","kind":"Presentation","instr":"Give the briefing and submit the slides.","checks":[["Trust","Why the target trusts the tool"],["Attack chain","How the attack unfolds"],["Defenses","Detection and prevention, tied to your rack"]]}]},{"num":"15","title":"Lab Restoration","questions":["Which leftover item on a rack would be the biggest risk to the next team, and why?","How does your restoration record show the rack is clean to someone who wasn't there?"],"deliverables":[{"n":"1","title":"Switch reset","role":"Core switch","kind":"Screenshot","instr":"Show the switch at its default login prompt.","checks":[["Prompt","Default, with no hostname"]]},{"n":"2","title":"Firewall reset","role":"Firewall","kind":"Screenshot","instr":"Show the firewall's default login page.","checks":[["Page","The default login at https://192.168.1.99"]]},{"n":"3","title":"Restoration record","role":"Team","kind":"Document","instr":"Your reset record and drawer list, signed by the instructor, in the same Cyber Hub 15 export.","checks":[["Complete","Every device and drawer item ticked, with proof for each reset"],["Signed","Verified by the instructor, with a sign-off code"]]}]}];
@@ -879,6 +1009,7 @@ const LOGO_MAX = 40000;   // the diagram's limit: its share link carries the log
 window.rbDiagram = {
   rack() { return rackNum(); },
   backup() { backupNow(); },
+  stdColors() { return !!doc.meta.stdColors; },
   gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here. The diagram uses the same logo."); },
   // A team that hasn't drawn anything yet still gets its company name and logo on the diagram.
   load() { const d = doc.diagram ? JSON.parse(JSON.stringify(doc.diagram)) : { v: 2, devices: [], links: [], meta: {} };
@@ -1067,7 +1198,7 @@ function rowsTable(rows, cols, o = {}) {
   const draw = () => {
     body.replaceChildren(...rows.map((r, i) => h("tr", {},
       cols.map(([k, , co = {}]) => h("td", { class: co.cls || "" }, co.fixed ? h("span", { class: "fixed" }, r[k]) : cellInput(r, k, co))),
-      h("td", { class: "rowacts" }, o.fixedRows ? null : h("button", { class: "small ghost", title: "Remove this row", "aria-label": "Remove row", onclick: () => { rows.splice(i, 1); commit(); draw(); o.onchange && o.onchange(); } }, "✕")))));
+      h("td", { class: "rowacts" }, o.fixedRows ? null : h("button", { class: "small trash", title: "Remove this row", "aria-label": "Remove row", onclick: () => { rows.splice(i, 1); commit(); draw(); o.onchange && o.onchange(); } }, ico("trash"))))));
   };
   draw();
   const add = o.fixedRows ? null : h("button", { class: "small", onclick: () => { rows.push(o.blank ? o.blank() : Object.fromEntries(cols.map(([k]) => [k, ""]))); commit(); draw(); const last = body.lastElementChild?.querySelector("input,textarea,select"); last && last.focus(); o.onchange && o.onchange(); } }, "+ " + (o.addLabel || "Add row"));
@@ -1085,6 +1216,7 @@ function cellInput(r, k, co) {
   t.value = r[k] ?? ""; if (co.area) autosize(t); return t;
 }
 
+const ico = (name) => { const s = h("span", { class: "icw" }); s.innerHTML = uiIcon(name); return s; };
 // The label at the top of a box, as on the lab pages: condensed capitals, with an icon only on callouts and screenshots.
 const ICONS = {
   Tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
@@ -1106,7 +1238,7 @@ function imageWell(list, o = {}) {
   const draw = () => {
     wrap.replaceChildren(boxLabel(o.kind || "Screenshots"),
       ...list.map((id, i) => h("figure", { class: "thumb" }, images[id] ? h("img", { src: images[id], alt: "" }) : h("span", { class: "missing" }, "Image missing"),
-        h("button", { class: "small ghost x", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, "✕"))),
+        h("button", { class: "small trash x", title: "Remove image", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, ico("trash")))),
       h("button", { class: "small addimg", onclick: () => pick() }, list.length ? "+ Add" : (o.prompt || "Add a screenshot")), h("span", { class: "wellhint" }, "or drop or paste it here"));
   };
   const take = async (files) => {
@@ -1192,7 +1324,7 @@ function logCover() {
     h("h2", {}, "Cover and team agreement"),
     h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
-        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
+        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => (renderBrand()) }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
@@ -1231,16 +1363,20 @@ function logoWell() {
   const box = h("div", { class: "logowell" });
   let last = null;   // the file just uploaded, so the team can keep it exactly as it was
   const use = async (f, raw) => {
-    try { const r = await readLogoX(f, raw); doc.meta.logo = r.data; last = r.changed && !raw ? f : null; commit(); draw(); reloadDiagram();
+    try { const r = await readLogoX(f, raw); doc.meta.logo = r.data; last = r.changed && !raw ? f : null; commit(); draw(); reloadDiagram(); recolor();
       if (last) toast("Logo added. The extra space and plain background were removed."); }
     catch (e) { toast(e.message, true); }
   };
-  const draw = () => box.replaceChildren(
+  const recolor = () => { renderBrand(); applyAccent(doc.meta.logo, doc.meta.stdColors); };
+  const draw = () => box.replaceChildren(...[
     doc.meta.logo ? h("div", { class: "logoprev" }, h("img", { src: doc.meta.logo, alt: "Company logo" })) : h("span", { class: "hintline" }, "No logo yet."),
     h("div", { class: "tools" },
       h("button", { class: "small", onclick: async () => { const f = await pickFile("image/png,image/jpeg,image/webp"); if (f) use(f, false); } }, doc.meta.logo ? "Change logo" : "Upload logo"),
       last ? h("button", { class: "small ghost", onclick: () => use(last, true) }, "Keep the original instead") : null,
-      doc.meta.logo ? h("button", { class: "small ghost", onclick: () => { doc.meta.logo = ""; last = null; commit(); draw(); reloadDiagram(); } }, "Remove") : null));
+      doc.meta.logo ? h("button", { class: "small trash", title: "Remove the logo", "aria-label": "Remove the logo", onclick: () => { doc.meta.logo = ""; last = null; commit(); draw(); reloadDiagram(); recolor(); } }, ico("trash")) : null),
+    doc.meta.logo ? h("div", { class: "swatches" }, h("i", { style: "background:var(--acc)" }), h("i", { style: "background:var(--acc-fill)" }),
+      h("span", { class: "hintline" }, doc.meta.stdColors ? "The Report Builder uses its standard colors." : "The Report Builder's colors come from your logo."),
+      h("button", { class: "small", onclick: () => { doc.meta.stdColors = !doc.meta.stdColors; commit(); draw(); recolor(); reloadDiagram(); } }, doc.meta.stdColors ? "Use logo colors" : "Use standard colors")) : null].filter(Boolean));
   draw(); return box;
 }
 
@@ -1323,7 +1459,7 @@ function workLog(p, redraw) {
   const rows = log.map((e, j) => h("div", { class: "wl-entry o-" + (e.outcome || "Untested").replace(" ", "-").toLowerCase() },
     h("div", { class: "wl-h" }, h("b", { class: "boxlabel" }, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
       h("select", { "aria-label": `Entry ${j + 1} outcome`, onchange: (ev) => { e.outcome = ev.target.value; commit(); redraw(); } }, OUTCOMES.map((o) => h("option", { value: o, selected: (e.outcome || "Untested") === o ? "" : null }, o))),
-      !e.hypothesis && !e.test && !e.result ? h("button", { class: "small ghost", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, "Remove") : null),
+      !e.hypothesis && !e.test && !e.result ? h("button", { class: "small trash", title: "Remove empty entry", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, ico("trash")) : null),
     h("div", { class: "grid3" },
       field("Hypothesis", e, "hypothesis", { area: true, rows: 2, placeholder: "Probable cause" }),
       field("Test", e, "test", { area: true, rows: 2, placeholder: "Command or check" }),
@@ -1338,7 +1474,7 @@ function problemList(list, num) {
     ...list.map((p, i) => { if (!p.images) p.images = []; if (!p.status) p.status = "open"; ticketLog(p);
       return h("div", { class: "pcard" + (p.status === "resolved" ? " resolved" : "") },
         h("div", { class: "pcard-h" }, h("b", { class: "boxlabel" }, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
-          h("button", { class: "small ghost", onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, "Delete")),
+          h("button", { class: "small trash", title: "Delete this ticket", "aria-label": `Delete ticket ${ticketId(num, i)}`, onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, ico("trash"))),
         field("Issue", p, "broke", { area: true, wide: true, placeholder: "Symptom, location, start time" }),
         workLog(p, draw),
         h("div", { class: "grid2" },
@@ -1743,7 +1879,7 @@ function findingPanel(f) {
   const metric = ([k, t, o]) => h("div", { class: "metric" }, h("span", {}, t), h("div", { class: "opts", role: "group", "aria-label": t },
     o.map(([val, l]) => h("button", { "aria-pressed": String(f.v[k] === val), onclick: () => { f.v[k] = val; commit(); renderAll(); } }, l))));
   return [h("h2", {}, `Finding ${fid(f)}`, h("span", {},
-      h("button", { class: "small ghost", onclick: () => ask("Delete this finding?", [h("p", {}, f.title || "Untitled finding")], [["Cancel"], ["Delete", async () => { await snapshot("Before deleting a finding"); V().findings = V().findings.filter((x) => x !== f); V().recs.forEach((r) => (r.findings = r.findings.filter((x) => x !== f.id))); V().triage.forEach((t) => { if (t.finding === f.id) { t.finding = null; t.state = "new"; } }); state.sel = null; commit(); renderAll(); }, "danger"]]) }, "Delete"),
+      h("button", { class: "small trash", title: "Delete this finding", "aria-label": "Delete this finding", onclick: () => ask("Delete this finding?", [h("p", {}, f.title || "Untitled finding")], [["Cancel"], ["Delete", async () => { await snapshot("Before deleting a finding"); V().findings = V().findings.filter((x) => x !== f); V().recs.forEach((r) => (r.findings = r.findings.filter((x) => x !== f.id))); V().triage.forEach((t) => { if (t.finding === f.id) { t.finding = null; t.state = "new"; } }); state.sel = null; commit(); renderAll(); }, "danger"]]) }, ico("trash")),
       h("button", { class: "small ghost", onclick: () => { state.sel = null; renderAll(); } }, "Close"))),
     field("Title", f, "title", { id: "f-title", req: true, placeholder: "Short title", hint: "Name the weakness, not the scanner's alert. For example, \"Anonymous FTP login allowed\".", oninput: refreshList }),
     h("div", { class: "field" }, h("label", {}, "Affected hosts"), hostIps.length ? h("div", { class: "chips" }, hostIps.map((ip) => {
@@ -1781,7 +1917,7 @@ function varRecs() {
       h("div", { class: "tools", style: "justify-content:space-between" }, h("b", { style: "font:600 15px var(--mono);color:var(--navy)" }, "Priority " + (i + 1)),
         h("span", {}, h("button", { class: "small", disabled: i === 0 || null, "aria-label": "Move up", onclick: () => move(i, -1) }, "↑"), " ",
           h("button", { class: "small", disabled: i === v.recs.length - 1 || null, "aria-label": "Move down", onclick: () => move(i, 1) }, "↓"), " ",
-          h("button", { class: "small ghost", onclick: () => { v.recs.splice(i, 1); commit(); renderAll(); } }, "Remove"))),
+          h("button", { class: "small trash", title: "Remove this recommendation", "aria-label": `Remove recommendation ${i + 1}`, onclick: () => { v.recs.splice(i, 1); commit(); renderAll(); } }, ico("trash")))),
       h("div", { class: "field" }, h("label", {}, "Findings it fixes"), h("div", { class: "chips" }, fs.map((f) => h("button", { class: "chip", "aria-pressed": String(r.findings.includes(f.id)),
         onclick: () => { r.findings = r.findings.includes(f.id) ? r.findings.filter((x) => x !== f.id) : [...r.findings, f.id]; commit(); renderAll(); } }, fid(f), " ", h("span", { style: "font-weight:400" }, (f.title || "").slice(0, 40)))))),
       h("div", { class: "grid2" }, field("Remediation", r, "action", { area: true, wide: false }), field("Effort", r, "effort", { options: EFFORT })))))
@@ -2045,7 +2181,7 @@ function hubHTML(l) {
   if (d.extra.roe) { const r = d.extra.roe; s += `<h2 class="s">Rules of engagement</h2>${form([["Target team", r.target], ["Assessing team", r.assessing], ["Scope", r.scope], ["Session", r.session], ["Agreed by", r.agreed]])}`; }
   if (!NO_TICKETS.includes(l.num)) s += `<h2 class="s">Troubleshooting tickets</h2>` + (d.problems.length ? d.problems.map((x, i) => `<div class="card"><div class="ch"><b>Ticket ${ticketId(l.num, i)}</b><span class="tag">${x.status === "resolved" ? "Resolved" : "Open"}</span></div>${form([["Issue", x.broke]])}<p class="lbl">Work log</p>${tbl(["#", "Date", "Hypothesis", "Test", "Result", "Outcome"], ticketLog(x).map((e, j) => [String(j + 1), e.date, e.hypothesis, e.test, e.result, e.outcome || "Untested"]), "worklog")}${form([["Resolution", x.fixed], ["Verification", x.verify]])}${(x.images || []).map((id) => img(id, "")).join("")}</div>`).join("") : `<p class="blank">No tickets.</p>`);
   if ((d.shots || []).length || (d.notes || "").trim()) s += `<h2 class="s">Additional evidence</h2>${(d.notes || "").trim() ? `<p>${esc(d.notes)}</p>` : ""}${(d.shots || []).map((id) => img(id, "")).join("")}`;
-  if (l.questions.length) s += `<h2 class="s">Before you continue</h2>` + l.questions.map((q, i) => `<p><b><span style="color:#815b04">Q${i + 1}</span>&nbsp; ${esc(q)}</b></p><p>${T(d.answers[i])}</p>`).join("");
+  if (l.questions.length) s += `<h2 class="s">Before you continue</h2>` + l.questions.map((q, i) => `<p><b><span style="color:var(--acc-t)">Q${i + 1}</span>&nbsp; ${esc(q)}</b></p><p>${T(d.answers[i])}</p>`).join("");
   if (l.deliverables.length) s += `<h2 class="s">Evidence</h2>`;
   for (const x of l.deliverables) {
     const sep = SEPARATE[`${l.num}-${x.n}`], dv = d.deliv[x.n] || { images: [], note: "", link: "" };
@@ -2203,9 +2339,16 @@ function renderPanel() {
   if (!content) { p.hidden = true; return; }
   const y = p.scrollTop; p.hidden = false; p.replaceChildren(...[].concat(content).flat(Infinity).filter(Boolean)); p.scrollTop = y;
 }
+// The team's logo and name lead every tab, in the space the app's name takes until there is a logo.
+function renderBrand() {
+  const go = () => { state.tab = "log"; state.log = "cover"; state.sel = null; renderAll(); $("work").scrollTop = 0; }, b = $("brand"), { logo, company } = doc.meta;
+  const key = logo + "|" + company; if (b.dataset.key === key) return; b.dataset.key = key;
+  b.replaceChildren(...[logo ? h("button", { class: "brandlogo", title: "Go to the cover page", "aria-label": `${company || "Company"} logo. Go to the cover page.`, onclick: go }, h("img", { src: logo, alt: "" })) : null,
+    h("div", { class: "brandtx" }, h("b", {}, logo && company ? company : "Report Builder"), h("small", {}, logo && company ? "Report Builder" : company || "Cyber Hub"))].filter(Boolean));
+}
 function renderAll() {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === state.tab));
-  $("brand-co").textContent = doc.meta.company || "Cyber Hub";
+  renderBrand(); applyAccent(doc.meta.logo, doc.meta.stdColors);
   const dg = state.tab === "diagram", f = $("dframe");
   document.querySelector(".main").classList.toggle("diagram", dg);
   $("rail").hidden = dg; $("work").hidden = dg;
@@ -2219,21 +2362,18 @@ function renderAll() {
 // ---- save bar
 function renderSaveBar() {
   const bar = $("savebar"), s = $("saved"), b = $("backup");
-  bar.classList.toggle("bad", saveFailed);
-  if (!db) s.textContent = "This browser can't save your work. Save a team file before you close the page.";
-  else if (saveFailed) s.textContent = "Your work was not saved in this browser. Back up now, before you close the page.";
-  else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser as you type.";
+  bar.classList.toggle("bad", saveFailed || !db);
+  if (!db) s.textContent = "This browser cannot save your work. Save a team file.";
+  else if (saveFailed) s.textContent = "Your work was not saved. Back up now.";
+  else s.textContent = doc.meta.updated ? `Saved in this browser ${fmtTime(doc.meta.updated).replace(/^.*?, /, "at ")}` : "Saves in this browser";
   const age = Date.now() - (lastBackup || sessionStart), edited = !!doc.meta.updated && dirtySinceBackup;
-  if (backupState === "on") {
-    b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Automatic backup on, last written ${ago(lastBackup)}` : "Automatic backup on"));
-  } else if (backupState === "paused") {
-    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
-  } else if (edited && (!lastBackup || age > 20 * 60e3)) {
-    const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file.` : "This work has no backup. Save a team file.";
-    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
-  } else {
-    b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"), lastBackup ? h("button", { class: "small", onclick: backupNow }, "Back up now") : null);
-  }
+  const act = $("bkact"), ok = (s) => b.replaceChildren(h("span", { class: "bk ok" }, h("i"), s)), warn = (s) => b.replaceChildren(h("span", { class: "bk red" }, h("i"), s));
+  // Only the button carries the red. The words beside it say why.
+  const red = (label, fn) => act.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, h("button", { onclick: fn }, label)));
+  if (backupState === "on") { ok(lastBackup ? `Automatic backup, ${ago(lastBackup)}` : "Automatic backup on"); act.replaceChildren(); }
+  else if (backupState === "paused") { warn("Automatic backup is paused"); red("Resume backups", resumeBackup); }
+  else if (edited && (!lastBackup || age > 20 * 60e3)) { warn(lastBackup ? `Last backup ${ago(lastBackup)}` : "This work has no backup"); red("Back up now", backupNow); }
+  else { ok(lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"); act.replaceChildren(...(lastBackup ? [h("button", { onclick: backupNow }, "Back up now")] : [])); }
 }
 setInterval(renderSaveBar, 60e3);
 setInterval(() => writeBackup(false), BACKUP_EVERY);
@@ -2256,6 +2396,17 @@ $("b-export").addEventListener("click", () => {
   const l = LABS.find((x) => x.num === state.log);
   ask("Export the Team Log", [h("p", {}, "For a lab, export that Cyber Hub's section. For the final submission, export the whole log.")],
     [["Cancel"], ["Whole log", () => exportDoc("log")], l ? [`Cyber Hub ${l.num}`, () => exportDoc("log-hub", l.num), "primary"] : ["Cyber Hub 00", () => exportDoc("log-hub", "00"), "primary"]]);
+});
+$("b-png").addEventListener("click", async () => {
+  const src = await diagramPNG(); if (!src) return toast("The diagram is empty. Record a device or a cable first.", true);
+  const a = h("a", { href: src, download: ((doc.meta.company || "network").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "network") + "-diagram-" + today() + ".png" });
+  document.body.append(a); a.click(); a.remove(); toast("PNG downloaded.");
+});
+$("b-share").addEventListener("click", async () => {
+  let url = ""; try { url = await dframe().rbShareURL(); } catch {}
+  if (!url) return toast("The share link was not created. Reload the page, then try again.", true);
+  try { await navigator.clipboard.writeText(url); toast("Share link copied. Anyone with this link can view this version of your diagram."); }
+  catch { ask("Diagram share link", [h("p", {}, "Select the link and copy it."), h("textarea", { readonly: true, onfocus: (e) => e.target.select() }, url)], [["Close"]]); }
 });
 $("b-save").addEventListener("click", backupNow);
 $("b-open").addEventListener("click", async () => {
@@ -2294,8 +2445,8 @@ function welcomeBody() {
         li(b("VAR: "), "your report about another team's network, in Cyber Hub 12"),
         li(b("SSP: "), "the security plan for your own network, in Cyber Hub 13"))),
       callout("caution", "Saving your work", h("p", {}, "Your work is saved only in this browser on this laptop."), h("ul", {},
-        li(b("End of every session: "), "select ", b("Save and export > Save team file"), ", and upload the file to your team's Drive folder."),
-        li(b("On another laptop: "), "select ", b("Save and export > Open team file"), "."),
+        li(b("End of every session: "), "select ", b("File > Save team file"), ", and upload the file to your team's Drive folder."),
+        li(b("On another laptop: "), "select ", b("File > Open team file"), "."),
         li(b("In Chrome or Edge: "), "select ", b("Set up automatic backup"), " in the same menu.")))),
     callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor.")),
   ];

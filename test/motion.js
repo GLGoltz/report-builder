@@ -22,6 +22,19 @@ const { chromium } = require('playwright');
   const packets = await f.evaluate(() => ({ trunk: new Set([...document.querySelectorAll('[data-link=l2] .d-link.stripe')].map((e) => e.style.stroke)).size, down: document.querySelectorAll('[data-link=l3] .d-arr').length }));
   if (packets.trunk !== 3 || packets.down) errs.push('packets ' + JSON.stringify(packets)); else t('one color band per VLAN on the trunk, no arrows on a shut-down port');
   await f.click('#b-motion'); await p.waitForTimeout(150); await check('paused', false); await f.click('#b-motion'); await check('playing again', true);
+  // The Wi-Fi wave moves, holds still while paused, and turns grey when no policy lets guests start a connection.
+  await p.evaluate(() => { doc.diagram.links.push({ id: 'w1', a: { device: 'fw', port: 'guest Wi-Fi' }, b: { device: 'guest', port: '' } }, { id: 'w2', a: { device: 'isp', port: 'Internet Wi-Fi' }, b: { device: 'isplap', port: '' } }); commit(); }); await f.evaluate(() => window.rbReload());
+  const wv = async (id) => { const g = () => f.evaluate((x) => document.querySelector(`[data-link=${x}] .wifi`).getAttribute('d'), id); const a = await g(); await p.waitForTimeout(120); return a !== await g(); };
+  const w = [await wv('w2'), await wv('w1')]; await f.click('#b-motion'); w.push(await wv('w2')); await f.click('#b-motion');
+  if (w.join() !== 'true,false,false') errs.push('Wi-Fi wave ' + w); else t('the Wi-Fi wave moves, stops on pause, and stands still when blocked');
+  // One port, then up to the whole switch, then closed. Zoom keeps the point under the pointer.
+  const open = () => f.evaluate(() => [document.querySelector('.main').classList.contains('open'), document.querySelector('#panel h2 span').textContent, document.querySelectorAll('#panel select, #panel input').length]);
+  await f.click('[data-port=XG3] .d-pname'); const one = await open(); await f.click('.up'); const all = await open(); await f.focus('#svg').catch(() => {}); await p.keyboard.press('Escape'); await p.waitForTimeout(300); const none0 = (await open())[0];
+  if (one.join() !== 'true,XG3,4' || all[1] !== 'Core switch' || none0) errs.push('panel ' + JSON.stringify({ one, all, none0 })); else t('a port opens alone, leads up to the switch, and Esc closes the panel');
+  const nb = await f.locator('[data-dev=nas] .d-name').boundingBox(); await p.mouse.move(nb.x + 4, nb.y + 4); await p.mouse.wheel(0, -200); const na = await f.locator('[data-dev=nas] .d-name').boundingBox(); const pct = await f.textContent('#b-fit'); await f.click('#b-fit'); const fitted = await f.textContent('#b-fit');
+  if (!(na.width > nb.width * 1.1) || Math.abs(na.x - nb.x) > 12 || pct === '100%' || fitted !== '100%') errs.push('zoom ' + JSON.stringify({ nb, na, pct, fitted })); else t('scrolling zooms at the pointer, and the percentage fits the diagram again');
+  await p.evaluate(() => { const V = doc.diagram.devices.find((d) => d.kind === 'switch'); V.ports[0].pvid = '100'; commit(); }); await f.evaluate(() => window.rbReload()); await f.hover('[data-leg="100"]');
+  const lit = await f.evaluate(() => [...document.querySelectorAll('[data-dev].hl')].map((n) => n.dataset.dev).join()); if (lit !== 'fw') errs.push('VLAN 100 lights ' + lit); else t('pointing to a VLAN lights the device at the end of its cable'); await p.mouse.move(5, 5);
   const s = await f.evaluate(() => document.querySelector('#svg').textContent);
   if (/internal|Provider/.test(s) || !/lan 10\.4\.100\.1/.test(s) || !/ISP \(instructor rack\)/.test(s)) errs.push('old names: ' + s.slice(0, 200)); else t('older diagram opens with lan and ISP');
   await f.click('[data-dev=fw] .d-name'); const sel = await f.evaluate(() => [...document.querySelectorAll('#panel select')].map((x) => x.value));

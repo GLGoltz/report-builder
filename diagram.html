@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Network Diagram</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231c1c1c%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffbe3d%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>:root{--navy:#1c1c1c;--accent:#1c1c1c;--tint:#f6f6f4;--ink:#1c1c1c;--body:#3a3a38;--muted:#5f6368;--border:#c9c9c5;--hair:#e2e2df;--page:#f4f4f2;--card:#fff;--amber:#9c4700;--sel:#b67800;--err:#b63132;--link:#003366}
+<title>Network Diagram</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%231c1c1c%22%2F%3E%3Cpath%20d%3D%22M32%209%2051%2016v15c0%2012-8%2020-19%2024-11-4-19-12-19-24V16z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffbe3d%22%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2224.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2232.5%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2240.5%22%20r%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>:root{--acc:#b67800;--acc-t:#815b04;--acc-fill:#ffbe3d;--acc-fill-h:#ffcd66;--acc-on:#1c1c1c;--acc-soft:#fff3d9;--band:#fff6e0;--bandline:#ecd9ae}   /* a logo replaces these: src/shared.js */
+:root{--navy:#1c1c1c;--accent:#1c1c1c;--tint:#f6f6f4;--ink:#1c1c1c;--body:#3a3a38;--muted:#5f6368;--border:#c9c9c5;--hair:#e2e2df;--page:#f4f4f2;--card:#fff;--amber:#9c4700;--sel:var(--acc);--err:#b63132;--link:#003366}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -103,9 +104,8 @@ table.t input,table.t select{padding:4px 5px}
 .d-case{stroke:#fff;stroke-width:14;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
 .d-arr{fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:square;stroke-linejoin:miter}
 .d-arr.one{stroke-width:1.6}
-.d-arr.air{stroke:#1c1c1c;stroke-width:1.8}
 .d-link{stroke:#5f6368;stroke-width:10;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
-.d-link.wifi{stroke-width:2.25;stroke-dasharray:7 6}
+.d-link.wifi{stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 .d-plug{fill:#5f6368;stroke:#fff;stroke-width:1.5}
 .d-port{fill:#fff;stroke:#8a8a86;stroke-width:1}
 .port.on .d-port{fill:#fff;stroke:#1c1c1c;stroke-width:1.4}
@@ -132,7 +132,7 @@ table.t input,table.t select{padding:4px 5px}
 .port:hover .d-port{stroke:var(--sel);stroke-width:2}
 .port:hover .d-tab{fill:#f6f6f4;stroke:var(--sel)}
 .port.drop .d-port{stroke:var(--sel);stroke-width:2.5}
-.lk.sel .d-case{stroke:var(--sel)}.lk.near .d-case{stroke:#1c1c1c}.lk.sel .d-link.wifi,.lk.near .d-link.wifi{stroke-width:3.2}
+.lk.sel .d-case{stroke:var(--sel)}.lk.near .d-case{stroke:#1c1c1c}.lk.sel .d-link.wifi,.lk.near .d-link.wifi{stroke-width:4}
 .lk.sel .d-plug{fill:var(--sel)}
 .temp{stroke:var(--sel);stroke-width:2;stroke-dasharray:4 4;fill:none;pointer-events:none}
 .drop .d-box{stroke:var(--sel);stroke-width:3}
@@ -200,7 +200,7 @@ table.topo.conn td:nth-child(2),table.topo.conn td:nth-child(4),table.topo.conn 
 @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #svg.intro .dev{animation-name:fadein2}
 @keyframes fadein2{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#svg .dev,#svg .legend,#svg .lk{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#svg .dev,#svg .legend,#svg .lk,.lk.fresh .d-link{animation:none!important;transition:none!important}}
 /* Unplug buttons */
 .unplug{cursor:pointer}
 .unplug circle{fill:#fff;stroke:#8a8a86;stroke-width:1.2}
@@ -231,9 +231,7 @@ a{color:var(--link)}
 /* Traffic: arrows move from the side that starts the connection. Runs all the time unless paused. */
 .d-arr:not([transform]){offset-rotate:auto;pointer-events:none;animation:arr var(--dur) linear infinite;animation-delay:calc(var(--now,0s) + var(--lag,0s))}
 @keyframes arr{from{offset-distance:var(--from)}to{offset-distance:var(--to)}}
-#svg .d-link.wifi{animation:wifi .325s linear infinite;animation-delay:var(--now,0s)}
-@keyframes wifi{from{stroke-dashoffset:13}to{stroke-dashoffset:0}}
-#svg.still .d-arr,#svg.still .d-link.wifi{animation-play-state:paused}
+#svg.still .d-arr{animation-play-state:paused}
 .lk.down .d-link{stroke:#c9c9c5!important}
 
 /* Controls and panel, as in the rest of the Report Builder */
@@ -246,7 +244,7 @@ input,select{border-color:#8a8a86;min-height:40px}input[type=checkbox]{min-heigh
 #svg{border-color:#d5d5d2}
 .panel h2,.list h2,.modal h2,.tableview h2{font:700 24px/1.2 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;color:#1c1c1c;margin:0 0 8px}
 .panel .kind{font-size:15px;color:#3a3a38}.f>span{font-size:14px;font-weight:700;color:#1c1c1c}
-.sec{font:700 21px/1.3 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:0;text-transform:none;color:#1c1c1c;border-bottom:2px solid #b67800;padding-bottom:4px;margin:26px 0 10px}
+.sec{font:700 21px/1.3 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:0;text-transform:none;color:#1c1c1c;border-bottom:2px solid var(--acc);padding-bottom:4px;margin:26px 0 10px}
 .card-b{border-color:#8a8a86}.card-b h3{font-size:15px}
 table.t{font-size:14px}table.t th{font-size:14px;color:#1c1c1c;font-weight:700}
 table.topo{font-size:14px}table.topo thead th{background:#f4f4f2;font-size:14px;letter-spacing:0;text-transform:none;border-bottom:2px solid #d5d5d2}
@@ -254,31 +252,61 @@ table.topo.addr td:nth-child(2),table.topo.addr td:nth-child(n+4){color:#3a3a38}
 .tableview .plannote{border-left:0;border-top:2px solid #20a04e;background:#f6f6f4}.tableview .plannote.warn{border-top-color:#cf630c;background:#f6f6f4;color:#3a3a38}
 table.topo .differs{background:#fff;border:1px solid #cf630c;color:#9c4700}
 .rowx{width:44px}
-#svg:focus{outline:none}#svg:focus-visible{outline:2px solid #b67800;outline-offset:2px}
-.dev:focus,.vm:focus,.port:focus{outline:none}.dev:focus-visible .d-box,.vm:focus-visible .d-vm{stroke:#b67800;stroke-width:3}
+#svg:focus{outline:none}#svg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dev:focus,.vm:focus,.port:focus{outline:none}.dev:focus-visible .d-box,.vm:focus-visible .d-vm{stroke:var(--acc);stroke-width:3}
 
 /* Color: amber for titles, the open tab and the main button, as in the rest of the design language */
-button.primary{background:#ffbe3d;border-color:#b67800;color:#1c1c1c}button.primary:hover{background:#ffcd66}
-.viewtabs{border:0;gap:4px}.viewtabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:#5f6368}.viewtabs button:hover{background:transparent;border-bottom-color:#c9c9c5}.viewtabs button[aria-selected=true],.viewtabs button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:#b67800}
+button.primary{background:var(--acc-fill);border-color:var(--acc);color:var(--acc-on)}button.primary:hover{background:var(--acc-fill-h)}
+.viewtabs{border:0;gap:4px}.viewtabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:#5f6368}.viewtabs button:hover{background:transparent;border-bottom-color:#c9c9c5}.viewtabs button[aria-selected=true],.viewtabs button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:var(--acc)}
 .panel h2,.list h2,.modal h2,.tableview h2{font-size:26.4px;line-height:1.3}
 table.keys{margin:0 0 14px}
 table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-bottom:1px solid #d5d5d2}
 .f>span input,.f>span select,.pfx input{font-weight:400}
 /* Panel and pop-up headers: an amber rule and band across the top, the same as the page header */
 .panel h2,.list h2,.modal h2,.tableview h2{color:#1c1c1c;font-size:28px;line-height:1.12}
-.panel{padding-top:0}.panel h2,.modal h2{background:#fff6e0;border-top:4px solid #b67800;border-bottom:1px solid #ecd9ae}
+.panel{padding-top:0}.panel h2,.modal h2{background:var(--band);border-top:4px solid var(--acc);border-bottom:1px solid var(--bandline)}
 .panel h2{margin:0 -20px 16px;padding:12px 20px}.modal .card{border:0;padding:0 22px 20px}.modal h2{margin:0 -22px 16px;padding:12px 22px}
+
+/* ---- Tools beside the tabs: one icon for each action */
+.ico{display:block}.icw{display:inline-flex;align-items:center;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;flex:1}.tg{display:inline-flex}.tg:last-child{margin-left:auto;gap:8px}
+.tg:not(:last-child) button+button{margin-left:-1px}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0;background:#fff;color:#1c1c1c}
+.ib:hover:not(:disabled){background:var(--acc-soft);color:var(--acc-t);border-color:var(--acc);position:relative;z-index:1}
+.ib:disabled{opacity:1;color:#b9b9b4;border-color:#c9c9c5}#b-fit{min-width:66px;padding:8px 6px;font-size:14px;color:var(--acc-t)}#b-fit:disabled{opacity:1;color:#5f6368}
+.helpb{color:#026a9d;border-color:#008fd4}.helpb:hover:not(:disabled){background:#eaf5fb;color:#026a9d;border-color:#026a9d}
+/* The trash can: the same red everywhere something is removed */
+.trash,.ib.trash{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#b63132;background:#fdf1f0;border-color:#d55853}
+.trash:hover,.ib.trash:hover:not(:disabled){background:#b63132;border-color:#b63132;color:#fff}
+.rowx{width:44px;padding:0;min-height:40px!important}
+.viewrow{margin:0 0 12px;gap:20px}.stage{padding:12px 16px 16px}.viewtabs button{white-space:nowrap}
+/* The side panel slides in when something is selected */
+.main{overflow:hidden;position:relative}
+.panel{width:420px;margin-right:-420px;visibility:hidden;transition:margin-right .22s ease-out,visibility 0s .22s;box-shadow:none}
+.main.open .panel{margin-right:0;visibility:visible;transition:margin-right .22s ease-out}
+.panel h2{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}.panel h2 .ib{flex:none;background:transparent;border-color:transparent}
+.up{display:inline-flex;align-items:center;gap:8px;color:var(--acc-t);border-color:var(--acc);background:#fff;margin:0 0 4px}.up:hover{background:var(--acc-soft)}
+.cabrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button.small:not(.trash){color:var(--acc-t);border-color:var(--acc)}
+input.vl{border-left:6px solid var(--v)}
+.vp{display:inline-block;padding:1px 8px;margin-right:4px;color:#fff;font:700 13px/1.5 Consolas,Menlo,monospace}
+/* Drawing: zoom, the chosen port, and the cable that follows the pointer */
+#svg{cursor:default}#svg.zoomed{cursor:grab}#svg.panning,#svg.panning *{cursor:grabbing!important}
+@media (min-width:821px){#svg{touch-action:none}}
+.port.psel .d-port,.port.psel .d-tab{stroke:var(--sel)!important;stroke-width:3.5}
+.lk.ghost{pointer-events:none;opacity:.85}.port.drop .d-tab{stroke:var(--sel)!important;stroke-width:3}.dev.drop .d-box,.port.drop .d-port{fill:var(--acc-soft)}
+#svg.vfocus .k-firewall .port:not(.hl),#svg.vfocus .k-isp .port:not(.hl),#svg.vfocus .unplugs{opacity:.16}
+.embedded .bar{display:none!important}
+@media (prefers-reduced-motion:reduce){.panel,.main.open .panel{transition:none}}
+@media (max-width:900px){.main{overflow:visible}.panel{width:auto;margin:0;display:none}.main.open .panel{display:block}}
+@media (min-width:901px) and (max-width:1180px){.panel{width:340px;margin-right:-340px}.viewrow{gap:8px}.tools{gap:6px;flex-wrap:nowrap}.viewtabs button{padding:8px 9px}.ib{width:40px}#b-fit{min-width:54px}.tg:last-child{gap:6px}}
 </style></head><body>
 <header class="bar">
  <div class="brand"><b>Network Diagram</b><small>Cyber Hub</small></div>
  <label class="company"><span>Company</span><input id="company" placeholder="Your company name" autocomplete="off"></label>
  <div class="acts">
-  <button id="b-help">How to use</button>
-  <button id="b-undo" title="Undo (Ctrl+Z)">Undo</button>
-  <button id="b-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
   <button id="b-share" class="primary">Copy share link<span class="dot" hidden></span></button>
   <button id="b-png">Export PNG</button>
-  <button id="b-reset" class="danger">Reset diagram</button>
   <div class="menu"><button id="b-more" aria-haspopup="true" aria-expanded="false">More</button>
    <div class="menu-list" id="more" hidden>
     <button id="b-json">Download .json backup</button>
@@ -297,7 +325,12 @@ table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-
     <button role="tab" id="t-canvas" aria-selected="true">Diagram</button>
     <button role="tab" id="t-table" aria-selected="false">Addressing table</button>
    </div>
-   <button id="b-motion">Pause animation</button>
+   <div class="tools" role="toolbar" aria-label="Diagram tools">
+    <span class="tg"><button id="b-undo" class="ib" data-i="undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button><button id="b-redo" class="ib" data-i="redo" title="Redo (Ctrl+Y)" aria-label="Redo"></button></span>
+    <span class="tg" id="zoomtools"><button id="b-out" class="ib" data-i="zoomout" title="Zoom out (-)" aria-label="Zoom out"></button><button id="b-fit" title="Fit the whole diagram (0)">100%</button><button id="b-in" class="ib" data-i="zoomin" title="Zoom in (+)" aria-label="Zoom in"></button></span>
+    <span class="tg" id="motiontools"><button id="b-motion" class="ib"></button></span>
+    <span class="tg"><button id="b-help" class="ib helpb" data-i="help" title="How to use the diagram" aria-label="How to use the diagram"></button><button id="b-reset" class="ib trash" data-i="trash" title="Reset the diagram" aria-label="Reset the diagram"></button></span>
+   </div>
   </div>
   <div id="v-canvas">
    <p class="scrollhint">Scroll sideways to see the whole diagram.</p>
@@ -309,7 +342,118 @@ table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="m-title"><h2 id="m-title"></h2><div id="m-body"></div><div class="m-acts" id="m-acts"></div></div></div>
-<script>// Network Diagram: the Report Builder's Diagram tab (diagram.html, shown in a frame by index.html).
+<script>// Shared by the Report Builder and the Diagram tab: the icons, and the accent colors taken from the company logo.
+
+// ------------------------------------------------------------------ icons
+// 24-unit stroke icons with square joins. One icon means one action everywhere: the trash can always removes something.
+const UI_ICONS = {
+  undo: '<path d="M8 4 3 9l5 5"/><path d="M3 9h11a6 6 0 0 1 0 12h-4"/>',
+  redo: '<path d="m16 4 5 5-5 5"/><path d="M21 9H10a6 6 0 0 0 0 12h4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2.1M12 17v.6"/>',
+  zoomin: '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 8v6M8 11h6"/>',
+  zoomout: '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+  play: '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+  back: '<path d="M11 5l-7 7 7 7M4 12h16"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+};
+const uiIcon = (name) => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${UI_ICONS[name]}</svg>`;
+
+// ------------------------------------------------------------------ accent colors from the logo
+// The amber of the course pages is the default. A logo replaces it with the logo's main color for rules, labels and tints,
+// and with its second color, when it has one, for the main button. A black, grey or white logo gets a dark slate blue.
+// Status colors never change: red is danger, green is finished, purple is evidence.
+const ACC_DEFAULT = { "--acc": "#b67800", "--acc-t": "#815b04", "--acc-fill": "#ffbe3d", "--acc-fill-h": "#ffcd66", "--acc-on": "#1c1c1c", "--acc-soft": "#fff3d9", "--band": "#fff6e0", "--bandline": "#ecd9ae" };
+let ACC = ACC_DEFAULT;
+const colorMath = (() => {
+  const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+  const toLch = (r, g, b) => {
+    r = lin(r / 255); g = lin(g / 255); b = lin(b / 255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  };
+  const raw = (L, C, H) => {
+    const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  };
+  // The nearest color a screen can show: same lightness and hue, less chroma if needed.
+  const hex = (L, C, H) => {
+    let c = C, v = raw(L, c, H);
+    while (c > 0 && v.some((x) => x < -0.0005 || x > 1.0005)) { c -= 0.004; v = raw(L, Math.max(0, c), H); }
+    return "#" + v.map((x) => Math.round(255 * gam(Math.min(1, Math.max(0, x)))).toString(16).padStart(2, "0")).join("");
+  };
+  const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(h.slice(i, i + 2), 16) / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  return { toLch, hex, contrast };
+})();
+const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+// The logo's main colors as [L, C, H], strongest first: none for a black, grey or white logo, two at most.
+function logoColors(px) {
+  const bins = Array.from({ length: 36 }, () => 0), list = []; let seen = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 128) continue;
+    const [L, C, H] = colorMath.toLch(px[i], px[i + 1], px[i + 2]);
+    if (L > 0.95 && C < 0.03) continue;             // white is background, not a brand color
+    seen++;
+    if (C < 0.055 || L < 0.18) continue;
+    list.push([L, C, H]); bins[Math.floor(H / 10) % 36] += C;
+  }
+  if (!seen || list.length / seen < 0.04) return [];
+  const smooth = bins.map((_, i) => bins[(i + 35) % 36] + bins[i] * 2 + bins[(i + 1) % 36]);
+  const pick = (skip) => {
+    let best = -1; smooth.forEach((v, i) => { if (skip !== null && hueGap(i * 10 + 5, skip) < 45) return; if (best < 0 || v > smooth[best]) best = i; });
+    if (best < 0 || !smooth[best]) return null;
+    let w = 0, L = 0, C = 0, x = 0, y = 0;
+    for (const [l, c, hh] of list) if (hueGap(hh, best * 10 + 5) <= 20) { w += c; L += l * c; C += c * c; x += c * Math.cos(hh * Math.PI / 180); y += c * Math.sin(hh * Math.PI / 180); }
+    return { v: smooth[best], c: [L / w, C / w, (Math.atan2(y, x) * 180 / Math.PI + 360) % 360] };
+  };
+  const one = pick(null); if (!one) return [];
+  const two = pick(one.c[2]);
+  return two && two.v > one.v * 0.12 ? [one.c, two.c] : [one.c];
+}
+function accentFrom(colors) {
+  const { hex, contrast } = colorMath, mono = !colors.length;
+  let [a, b] = mono ? [[0.5, 0.085, 255], null] : colors;
+  // Red means danger here, so a red logo with a second color leads with that color.
+  if (b && hueGap(a[2], 27) < 16) [a, b] = [b, a];
+  const f = mono ? [0.34, 0.06, 255] : b || a, C = mono ? 0.085 : Math.max(0.09, Math.min(0.17, a[1])), H = a[2];
+  const band = hex(0.972, mono ? 0.012 : 0.026, H), soft = hex(0.95, mono ? 0.02 : 0.045, H);
+  const until = (L, c, h2, bg, want) => { let x = hex(L, c, h2); while (contrast(x, bg) < want && L > 0.2) { L -= 0.01; x = hex(L, c, h2); } return x; };
+  let L = Math.min(0.88, Math.max(0.36, f[0])); const fc = mono ? f[1] : Math.max(0.1, f[1]);
+  const red = hueGap(f[2], 27) < 16; if (red) L = Math.min(L, 0.4);   // a deep red, so it is not mistaken for the backup warning
+  let fill = hex(L, fc, f[2]), on = contrast(fill, "#1c1c1c") >= contrast(fill, "#ffffff") ? "#1c1c1c" : "#ffffff";
+  while (contrast(fill, on) < 4.6) { L += on === "#ffffff" ? -0.01 : 0.01; fill = hex(L, fc, f[2]); }
+  return { "--acc": until(Math.min(0.62, Math.max(0.4, a[0])), C, H, band, 3.1), "--acc-t": until(Math.min(0.5, Math.max(0.36, a[0])), C, H, soft, 4.9), "--acc-fill": fill, "--acc-fill-h": hex(on === "#ffffff" ? L - 0.05 : Math.min(0.93, L + 0.04), fc, f[2]), "--acc-on": on, "--acc-soft": soft, "--band": band, "--bandline": hex(0.88, mono ? 0.03 : 0.06, H) };
+}
+const accCache = new Map();
+let accKey = "";
+// Sets the page's accent colors for this logo. Calls done() only when the colors changed.
+async function applyAccent(logo, standard, done) {
+  const key = !logo || standard ? "" : logo;
+  if (key === accKey) return; accKey = key;
+  let v = ACC_DEFAULT;
+  if (key) {
+    if (!accCache.has(key)) {
+      try {
+        const img = new Image(); img.src = key; await img.decode();
+        const k = Math.min(1, 96 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+        accCache.set(key, accentFrom(logoColors(x.getImageData(0, 0, c.width, c.height).data)));
+      } catch { accCache.set(key, ACC_DEFAULT); }
+    }
+    v = accCache.get(key);
+  }
+  if (accKey !== key) return;                       // a newer logo arrived while this one was loading
+  ACC = v;
+  for (const n in v) document.documentElement.style.setProperty(n, v[n]);
+  done?.();
+}
+
+// Network Diagram: the Report Builder's Diagram tab (diagram.html, shown in a frame by index.html).
 //
 // Inside the Report Builder it loads and saves through window.parent.rbDiagram, so the diagram travels in the
 // team file with history and backups. Opened on its own with a share link, it is a viewer that saves nothing.
@@ -469,7 +613,8 @@ const hasContent = (o = doc) => o.links.length > 0 || o.devices.some((d) => d.ad
   d.interfaces?.some((i) => i.address) || d.oob?.address || d.ports?.some((p) => p.mode || p.shutdown) || d.policies?.length);
 
 // ------------------------------------------------------------------ selection
-let sel = null; // {type:'dev'|'link', id}
+let sel = null; // {type:'dev'|'link', id}; a device's port may be named too: {type:'dev', id:'sw', port:'XG1'}
+const isPort = (id, port) => sel?.type === "dev" && sel.id === id && sel.port === port;
 const findSel = () => sel && (sel.type === "dev" ? dev(sel.id) : doc.links.find((l) => l.id === sel.id));
 function select(s) { sel = s; renderSvg(); renderPanel(); }
 
@@ -664,7 +809,7 @@ function layout() {
 // to the hosts get their own horizontal lane, so they never overlap.
 let routes = new Map(); // link id -> {pts, ends:[anchor, anchor]}
 function anchor(d, port, other) {
-  const r = rectOf(d), [ox, oy] = center(other);
+  const r = rectOf(d), [ox, oy] = Array.isArray(other) ? other : center(other);
   if (d.kind === "switch") {
     const pr = portRect(d, port);
     if (pr) return oy < d.y ? { x: pr.cx, y: pr.y, side: "top", inner: d.y, port: true } : { x: pr.cx, y: pr.y + pr.h, side: "bottom", inner: d.y + r.h, port: true };
@@ -784,7 +929,7 @@ function routeAll() {
     else mid = astar(sa, sb, DIR[pa.side], B);
     routes.set(l.id, { pts: simplify([pa, ...mid, pb]), ends: [pa, pb] });
   }
-  svg.setAttribute("viewBox", `0 0 ${VB.w} ${VB.h}`);
+  applyZoom();
 }
 const SWX_END = () => M + CW + M;
 // The same right-angle path, moved q units to the right of its direction of travel.
@@ -853,12 +998,12 @@ function drawInto(root, ui) {
     // a button inside a button can't be reached properly by screen readers.
     const nests = d.kind === "hypervisor";
     const a11y = ui ? { tabindex: 0, role: "button", "aria-label": `${d.name}, ${KINDS[d.kind]}` } : {};
-    const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id ? " sel" : ""), "data-dev": d.id,
+    const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id && !sel.port ? " sel" : ""), "data-dev": d.id,
       transform: `translate(${d.x},${d.y})`, ...(nests ? {} : a11y) }, gd);
     el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, nests && ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
     const lines = valueLines(d);
     // One rule across the top, the same as every read-it box: the device's VLAN color, or amber when it has no single VLAN.
-    el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : "#b67800" }, g);
+    el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : ACC["--acc"] }, g);
     if (d.kind === "switch") {
       const tx = w - SW_TEXT_W + 6;
       el("line", { x1: tx - 14, y1: 14, x2: tx - 14, y2: h - 14, class: "d-div" }, g);
@@ -866,7 +1011,7 @@ function drawInto(root, ui) {
       lines.forEach((s, i) => text(g, tx, 52 + i * 19, "d-val", s, "start"));
       for (const p of d.ports) {
         const r = portRect(d, p.name), [mode, vl] = portMode(p), on = connected.has(d.id + "|" + p.name);
-        const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id } : {}) }, g);
+        const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : "") + (ui && isPort(d.id, p.name) ? " psel" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id } : {}) }, g);
         const pv = portVlans(p);
         el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, class: "d-port", style: pv.length === 1 ? `fill:${tint(vcolor(pv[0]))};stroke:${on ? vtext(pv[0]) : vcolor(pv[0])}` : null }, pg);
         if (pv.length) {
@@ -909,7 +1054,7 @@ function drawInto(root, ui) {
     const single = !portsFor(d).length, tabs = single ? [nicOf(d)] : portsFor(d);
     for (const name of tabs) {
       const t = tabRect(d, name), on = single ? doc.links.some((l) => l.a.device === d.id || l.b.device === d.id) : connected.has(d.id + "|" + name);
-      const tg = el("g", { class: "port" + (on ? " on" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id } : {}) }, g);
+      const tg = el("g", { class: "port" + (on ? " on" : "") + (ui && isPort(d.id, name) ? " psel" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id } : {}) }, g);
       const tl = on && doc.links.find((l) => [l.a, l.b].some((e) => e.device === d.id && (single || e.port === name))), tv = tl ? linkVlans(tl) : [];
       el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, class: "d-tab", style: tv.length === 1 ? `fill:${tint(vcolor(tv[0]))};stroke:${vtext(tv[0])}` : null }, tg);
       text(tg, t.x - d.x + t.w / 2, t.y - d.y + 15, "d-tabname", name, "middle");
@@ -921,13 +1066,13 @@ function drawInto(root, ui) {
     if (!r) continue;
     const path = pathOf(r.pts), wifi = isWifi(l);
     const lv = wifi ? [] : linkVlans(l);
-    const near = ui && sel?.type === "dev" && ([l.a.device, l.b.device].includes(sel.id) || [l.a.device, l.b.device].includes(dev(sel.id)?.host));
+    const near = ui && sel?.type === "dev" && (!sel.port || [l.a, l.b].some((e) => e.device === sel.id && e.port === sel.port)) && ([l.a.device, l.b.device].includes(sel.id) || [l.a.device, l.b.device].includes(dev(sel.id)?.host));
     const g = el("g", { class: "lk" + (ui && sel?.type === "link" && sel.id === l.id ? " sel" : "") + (ui && l.id === freshLink ? " fresh" : "") + (near ? " near" : ""),
       "data-link": l.id, ...(lv.length ? { "data-vl": lv.join(" ") } : {}) }, gl);
     const down = [l.a, l.b].some((e) => e.device === "sw" && dev("sw").ports.find((p) => p.name === e.port)?.shutdown);
     if (down) g.classList.add("down");
     // Every cable looks the same: its VLAN color, with one row of arrows for each direction that can start a connection.
-    const f = linkFlow(l), rev = [...r.pts].reverse(), two = f.ab && f.ba && !wifi;
+    const f = linkFlow(l), rev = [...r.pts].reverse(), two = f.ab && f.ba;
     const lanes = (two ? [shift(r.pts, 2.5), shift(rev, 2.5)] : [f.ba && !f.ab ? rev : r.pts]).map(pathOf);
     if (!wifi) el("path", { d: path, class: "d-case" }, g);
     if (lv.length === 1) el("path", { d: path, class: "d-link", style: `stroke:${vcolor(lv[0])}` }, g);
@@ -935,15 +1080,46 @@ function drawInto(root, ui) {
       // A trunk: a fixed band in the color of each VLAN, repeating along the cable. The arrows are the same as on any cable.
       const seg = 22, gap = seg * (lv.length - 1);
       lv.forEach((v, i) => el("path", { d: path, class: "d-link stripe", style: `stroke:${vcolor(v)};stroke-dasharray:${seg} ${gap};stroke-dashoffset:${-i * seg};stroke-linecap:butt` }, g));
-    } else el("path", { d: path, class: "d-link" + (wifi ? " wifi" : "") }, g);
-    if (!down && (f.ab || f.ba)) lanes.forEach((lane, i) => arrows(g, lane, wifi ? "air" : two ? "" : "one", ui, i * 0.5));
+    } else if (wifi) wave(g, dev(l.b.device).kind === "laptop" ? rev : r.pts, ui, !(f.ab || f.ba));
+    else el("path", { d: path, class: "d-link" }, g);
+    if (!wifi && !down && (f.ab || f.ba)) lanes.forEach((lane, i) => arrows(g, lane, two ? "" : "one", ui, i * 0.5));
     r.ends.forEach((a) => plug(g, a, wifi, lv));
     if (ui) el("path", { d: path, class: "hit" }, g);
   }
   if (ux.length) { const gu = el("g", { class: "unplugs" }, root); for (const a of ux) unplugBtn(gu, ...a); }
   // The key sits under the logo, on screen and in exports.
-  ["Solid: cable.  Dashed: Wi-Fi.", "Arrows: who starts a connection."].forEach((s, i) => text(root, colX(4), 172 + i * 19, "d-sub", s));
+  ["Straight: cable.  Wave: Wi-Fi.", "Arrows: who starts a connection."].forEach((s, i) => text(root, colX(4), 172 + i * 19, "d-sub", s));
   drawLegend(root, ui);
+}
+// Wi-Fi is drawn as a radio wave that travels from the device that starts the connection. The wave narrows at both ends to meet
+// the plugs. The path is redrawn on every frame while the animation runs, and stands still in exports.
+const WAVE = { len: 22, amp: 8, speed: 130 };   // units: wavelength, height, distance a second
+let waves = [];
+function wavePath(w, shiftBy) {
+  let d = "";
+  for (const s of w.at) {
+    const env = Math.min(1, s.q / 16, (w.total - s.q) / 16), y = Math.sin((s.q - shiftBy) / WAVE.len * 2 * Math.PI) * WAVE.amp * env;
+    d += (d ? "L" : "M") + (s.x + s.nx * y).toFixed(1) + "," + (s.y + s.ny * y).toFixed(1);
+  }
+  return d;
+}
+function wave(g, pts, ui, blocked) {
+  const track = document.createElementNS(NS, "path"); track.setAttribute("d", pathOf(pts));
+  const total = track.getTotalLength(), n = Math.max(2, Math.ceil(total / 1.6)), at = [];
+  for (let i = 0; i <= n; i++) {
+    const q = total * i / n, p = track.getPointAtLength(q), a = track.getPointAtLength(Math.max(0, q - 0.5)), b = track.getPointAtLength(Math.min(total, q + 0.5)), k = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    at.push({ q, x: p.x, y: p.y, nx: -(b.y - a.y) / k, ny: (b.x - a.x) / k });
+  }
+  const w = { at, total }; w.el = el("path", { d: wavePath(w, ui ? waveNow() : 0), class: "d-link wifi", style: `stroke:${blocked ? "#8a8a86" : ACC["--acc"]}` }, g);
+  if (ui && !blocked) waves.push(w);
+}
+let waveT = 0, waveAt = 0;                        // time the waves have run, so a pause holds them in place
+const waveNow = () => (waveT * WAVE.speed / 1000) % WAVE.len;
+function waveFrame(t) {
+  if (!still && waveAt) waveT += Math.min(100, t - waveAt);
+  waveAt = t;
+  if (!still && waves.length && view === "canvas") for (const w of waves) w.el.setAttribute("d", wavePath(w, waveNow()));
+  requestAnimationFrame(waveFrame);
 }
 const SPEED = 40, STEP = 26;   // units a second, and units between arrows
 // Arrows along one lane. On screen each arrow moves one gap and starts again; in an export they stand still.
@@ -951,7 +1127,7 @@ function arrows(g, d, kind, ui, lag = 0) {
   const track = document.createElementNS(NS, "path"); track.setAttribute("d", d);
   const len = track.getTotalLength(), n = Math.max(1, Math.round(len / STEP)), gap = len / n;
   for (let i = 0; i < n; i++) {
-    const at = { d: kind === "air" ? "M-3,-4L2,0L-3,4" : kind === "one" ? "M-2,-2.6L1.4,0L-2,2.6" : "M-1.5,-1.8L1,0L-1.5,1.8", class: "d-arr " + kind };
+    const at = { d: kind === "one" ? "M-2,-2.6L1.4,0L-2,2.6" : "M-1.5,-1.8L1,0L-1.5,1.8", class: "d-arr " + kind };
     if (ui) at.style = `offset-path:path("${d}");--from:${(i * gap).toFixed(2)}px;--to:${((i + 1) * gap).toFixed(2)}px;--dur:${(gap / SPEED).toFixed(3)}s;--lag:${(-lag * gap / SPEED).toFixed(3)}s`;
     else {
       const q = (i + 0.5 + lag * 0.8) * gap, a = track.getPointAtLength(q - 0.5), b = track.getPointAtLength(q + 0.5);
@@ -980,7 +1156,7 @@ function drawLegend(root, ui) {
   });
 }
 function renderSvg() {
-  svg.replaceChildren();
+  svg.replaceChildren(); waves = [];
   // The drawing is rebuilt on every change. Starting each animation this far in keeps the traffic moving without a jump.
   svg.style.setProperty("--now", `-${(performance.now() / 1000).toFixed(3)}s`);
   drawInto(svg, true);
@@ -1027,7 +1203,14 @@ function deleteCable(id) {
 }
 function focusVlan(v) {
   svg.classList.toggle("vfocus", !!v);
+  svg.querySelectorAll(".hl").forEach((n) => n.classList.remove("hl"));
   svg.querySelectorAll("[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
+  // Both ends of each cable that carries the VLAN light up too: the device, and the port the cable uses.
+  if (v) for (const l of doc.links) if (linkVlans(l).includes(v)) for (const e of [l.a, l.b]) {
+    if (e.device === "sw") continue;
+    const g = svg.querySelector(`[data-dev="${e.device}"]`); g?.classList.add("hl");
+    g?.querySelectorAll("[data-port]").forEach((n) => { if (!e.port || n.dataset.port === e.port) n.classList.add("hl"); });
+  }
   svg.querySelectorAll("[data-leg]").forEach((n) => n.classList.toggle("hl", n.dataset.leg === v));
 }
 svg.addEventListener("pointerover", (e) => { const l = e.target.closest?.("[data-leg]"); if (l) focusVlan(l.dataset.leg); });
@@ -1045,30 +1228,45 @@ svg.addEventListener("pointerdown", (e) => {
     const pd = dev(port.dataset.pdev);
     const from = { device: pd.id, port: portsFor(pd).length ? port.dataset.port : "" };
     const p = toSvg(e);
-    drag = { from, sx: e.clientX, sy: e.clientY, line: el("line", { x1: p.x, y1: p.y, x2: p.x, y2: p.y, class: "temp", style: "display:none" }, svg) };
+    drag = { from, sx: e.clientX, sy: e.clientY, g: el("g", { class: "lk ghost" }, svg), p };
     svg.setPointerCapture(e.pointerId); e.preventDefault(); return;
   }
   const lk = e.target.closest("[data-link]");
   if (lk) { select({ type: "link", id: lk.dataset.link }); return; }
-  if (sel) select(null);
+  startPan(e);
 });
 svg.addEventListener("pointermove", (e) => {
   if (!drag) return;
   if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
   const p = toSvg(e);
-  drag.line.style.display = "";
-  drag.line.setAttribute("x2", p.x); drag.line.setAttribute("y2", p.y);
   svg.querySelectorAll(".drop").forEach((n) => n.classList.remove("drop"));
   const t = document.elementFromPoint(e.clientX, e.clientY);
   const target = t?.closest?.("[data-port]") || t?.closest?.("[data-dev]");
-  if (target && (target.dataset.dev || target.dataset.pdev) !== drag.from.device) target.classList.add("drop");
+  const to = target && (target.dataset.dev || target.dataset.pdev) !== drag.from.device ? target : null;
+  if (to) to.classList.add("drop");
+  drawGhost(p, to && dropTarget(e));
 });
+// The cable as it will look, from the port to the pointer. Over a device it snaps to the port it would use.
+function drawGhost(p, to) {
+  const { from, g } = drag, A = dev(from.device), B = to && dev(to.device);
+  const pa = anchor(A, from.port, B || [p.x, p.y]), sa = stubEnd(pa), wifi = isWifi({ a: from, b: to || {} });
+  let pts, end = null;
+  if (B) { end = anchor(B, to.port || (B.kind === "isp" ? portsFor(B).find((q) => !occupied({ device: B.id, port: q }).length) : ""), A); pts = [pa, ...astar(sa, stubEnd(end), DIR[pa.side], blocks()), end]; }
+  else pts = DIR[pa.side][0] ? [pa, sa, { x: sa.x, y: p.y }, p] : [pa, sa, { x: p.x, y: sa.y }, p];
+  pts = simplify(pts);
+  g.replaceChildren();
+  if (pts.length < 2) return;
+  const sw = from.device === "sw" ? from : to?.device === "sw" ? to : null, lv = sw ? portVlans(dev("sw").ports.find((q) => q.name === sw.port)) : [];
+  if (wifi) wave(g, pts, false);
+  else { el("path", { d: pathOf(pts), class: "d-case" }, g); el("path", { d: pathOf(pts), class: "d-link", style: `stroke:${lv.length ? vcolor(lv[0]) : ACC["--acc"]}` }, g); }
+  plug(g, pa, wifi, lv); if (end) plug(g, end, wifi, lv); else el("circle", { cx: p.x, cy: p.y, r: 6, class: "d-plug" }, g);
+}
 const endDrag = (e) => {
   if (!drag) return;
   const dr = drag; drag = null;
-  dr.line.remove();
+  dr.g.remove();
   if (e.type === "pointercancel") { renderSvg(); return; }
-  if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) { select({ type: "dev", id: dr.from.device }); return; }
+  if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) { select({ type: "dev", id: dr.from.device, ...(["sw", "fw"].includes(dr.from.device) && dr.from.port ? { port: dr.from.port } : {}) }); return; }
   const to = dropTarget(e);
   if (to && to.device !== dr.from.device) addLink(dr.from, to); else renderSvg();
 };
@@ -1136,9 +1334,11 @@ function inp(obj, key, { kind, ph, label } = {}) {
     if (s && kind === "list" && !/^\s*\d+(\s*,\s*\d+)*\s*$/.test(s)) bad = "Use numbers separated by commas";
     hint.hidden = !bad; hint.textContent = bad;
   };
+  // A VLAN field carries the color of its VLAN on its left edge, the same color as in the drawing.
+  const vl = ["vlan", "vlanTag", "pvid"].includes(key), mark = () => { if (!vl) return; assignVlanColors(); const v = vnum(obj[key]); i.classList.toggle("vl", !!v); i.style.setProperty("--v", v ? vcolor(v) : ""); };
   const i = h("input", { value: val, placeholder: ph || "", "aria-label": label || key,
     spellcheck: false, autocomplete: "off", inputmode: kind === "num" || kind === "list" ? "numeric" : kind ? "decimal" : undefined,
-    oninput: (e) => { set(e.target.value, false); check(e.target.value.trim()); renderSvg(); },
+    oninput: (e) => { set(e.target.value, false); check(e.target.value.trim()); mark(); renderSvg(); },
     onchange: (e) => {
       let s = e.target.value.trim();
       if (kind === "ip" && s.includes("/") && "mask" in obj) { const [a, p] = s.split("/"); if (isIP(a) && maskToPrefix(p) !== null) { obj.mask = maskToPrefix(p); s = a; } }
@@ -1150,7 +1350,7 @@ function inp(obj, key, { kind, ph, label } = {}) {
     if (kind === "list") { const v = s.split(",").map((x) => x.trim()).filter(Boolean); obj[key] = final ? [...new Set(v)] : v; }
     else obj[key] = final ? s.trim() : s;
   }
-  check(String(val));
+  check(String(val)); mark();
   if (kind === "mask") return h("span", { style: "display:block" }, h("span", { class: "pfx" }, h("span", { class: "slash", "aria-hidden": "true" }, "/"), i), hint);
   return h("span", { style: "display:block" }, i, hint);
 }
@@ -1172,13 +1372,14 @@ function selectBox(obj, key, options, label, blank = "Not set", after) {
 // Editable rows. cols: [{key, label, kind, ph, w}]
 function rows(arr, cols, make, label) {
   const t = h("table", { class: "t" },
-    h("thead", {}, h("tr", {}, cols.map((c) => h("th", { style: c.w ? `width:${c.w}` : "" }, c.label)), h("th", {}))),
+    h("thead", {}, h("tr", {}, cols.map((c) => h("th", { style: c.w ? `width:${c.w}` : "" }, c.label)), h("th", { style: "width:52px" }))),
     h("tbody", {}, arr.map((r, i) => h("tr", {},
       cols.map((c) => h("td", {}, c.render ? c.render(r) : inp(r, c.key, { kind: c.kind, ph: c.ph, label: `${label} ${i + 1} ${c.label}` }))),
-      h("td", {}, h("button", { class: "rowx small", title: "Remove row", "aria-label": `Remove ${label} ${i + 1}`,
-        onclick: () => { arr.splice(i, 1); commit(); renderSvg(); rerenderForms(); } }, "✕"))))));
-  return [t, h("button", { class: "small", onclick: () => { arr.push(make()); commit(); rerenderForms(); } }, "Add " + label)];
+      h("td", {}, h("button", { class: "rowx small trash", title: "Remove row", "aria-label": `Remove ${label} ${i + 1}`,
+        onclick: () => { arr.splice(i, 1); commit(); renderSvg(); rerenderForms(); } }, ico("trash")))))));
+  return [t, h("button", { class: "small", onclick: () => { arr.push(make()); commit(); rerenderForms(); } }, "+ Add " + label)];
 }
+const ico = (name) => { const s = h("span", { class: "icw" }); s.innerHTML = uiIcon(name); return s; };
 const rerenderForms = () => renderPanel();
 const sec = (s) => h("div", { class: "sec" }, s);
 const addrRow = (o, label = "") => h("div", { class: "row2" },
@@ -1220,14 +1421,14 @@ function editor(d) {
     out.push(sec("Policies"));
     d.policies.forEach((p, n) => {
       out.push(h("div", { class: "card-b" },
-        h("h3", {}, h("span", {}, `Policy ${n + 1}`), h("button", { class: "small danger", onclick: () => { d.policies.splice(n, 1); commit(); renderSvg(); rerenderForms(); } }, "Remove")),
+        h("h3", {}, h("span", {}, `Policy ${n + 1}`), h("button", { class: "small trash", title: "Remove policy", "aria-label": `Remove policy ${n + 1}`, onclick: () => { d.policies.splice(n, 1); commit(); renderSvg(); rerenderForms(); } }, ico("trash"))),
         field("Name", inp(p, "name", { ph: "Policy name", label: `Policy ${n + 1} name` })),
         h("div", { class: "row2" }, field("From", selectBox(p, "from", FW_IFS, "From interface", "—")), field("To", selectBox(p, "to", FW_IFS, "To interface", "—"))),
         h("div", { class: "row2" }, field("Source", inp(p, "source", { kind: "cidr", ph: "any", label: "Source" })), field("Destination", inp(p, "dest", { kind: "cidr", ph: "any", label: "Destination" }))),
         h("span", { class: "f" }, h("span", {}, "Services")), multi(p, "services", SERVICES),
         h("div", { class: "checks" }, chk(p, "nat", "NAT"), chk(p, "log", "Logging"))));
     });
-    out.push(h("button", { class: "small", onclick: () => { d.policies.push({ name: "", from: "", to: "", source: "", dest: "", services: [], nat: false, log: false }); commit(); rerenderForms(); } }, "Add policy"));
+    out.push(h("button", { class: "small", onclick: () => { d.policies.push({ name: "", from: "", to: "", source: "", dest: "", services: [], nat: false, log: false }); commit(); rerenderForms(); } }, "+ Add policy"));
   }
   return out;
 }
@@ -1246,49 +1447,107 @@ function help() {
   ask("How to use the Network Diagram", [
     h("p", {}, "The diagram is your team's record of the network on your rack. Near the end of each lab, a box titled “Update your network diagram” lists what to add."),
     sec("Record a cable"),
-    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the device at the other end. To record the port on that device, drop the cable on the port. If the port already has a cable, the new cable replaces the old cable."),
+    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the device at the other end. The cable follows the pointer. To record the port on that device, drop the cable on the port. If the port already has a cable, the new cable replaces the old cable."),
     sec("Enter settings"),
-    h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab compares your entries with the addressing plan for your rack."),
+    h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. To see the settings of one port on the switch or the firewall, select the port. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
     h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a band in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
     h("h3", {}, "Traffic direction"),
-    h("p", {}, "The arrows on a cable show which device starts a connection. Two rows of arrows mean that a device at either end can start a connection. Replies always travel back, so the diagram does not show them."),
+    h("p", {}, "The arrows on a cable show which device starts a connection. A Wi-Fi connection is a wave that travels away from the laptop that starts the connection. If no firewall policy allows the traffic, the wave is grey and does not move. Two rows of arrows mean that a device at either end can start a connection. Replies always travel back, so the diagram does not show them."),
     h("p", {}, "The arrows on the firewall's cables follow the policies you enter for the firewall. If a cable has no arrows, no policy allows traffic on that interface. Until you enter a policy, the firewall's cables show both directions."),
     sec("Remove a cable"),
     h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then press Delete. Undo restores the cable."),
     h("h3", {}, "Keyboard shortcuts"),
-    h("table", { class: "topo keys" }, h("thead", {}, h("tr", {}, h("th", {}, "Keys"), h("th", {}, "Action"))), h("tbody", {}, [["Delete or Backspace", "Remove the selected cable"], ["Ctrl + Z", "Undo"], ["Ctrl + Y", "Redo"], ["Ctrl + S", "Save the team file"], ["Esc", "Clear the selection"]].map(([k, v]) => h("tr", {}, h("td", {}, h("b", {}, k)), h("td", {}, v))))),
+    h("table", { class: "topo keys" }, h("thead", {}, h("tr", {}, h("th", {}, "Keys"), h("th", {}, "Action"))), h("tbody", {}, [["Delete or Backspace", "Remove the selected cable"], ["Ctrl + Z", "Undo"], ["Ctrl + Y", "Redo"], ["Ctrl + S", "Save the team file"], ["+ and -", "Zoom in and out"], ["0", "Fit the whole diagram"], ["Esc", "Close the side panel"]].map(([k, v]) => h("tr", {}, h("td", {}, h("b", {}, k)), h("td", {}, v))))),
+    sec("Zoom"),
+    h("p", {}, "Scroll over the diagram to zoom, or select the magnifying glasses. To move around a zoomed diagram, drag an empty area. To see the whole diagram again, select the percentage."),
     sec("Your logo"),
     h("p", {}, HOST ? "You can add or change your logo on the Team Log cover." : "Select Upload logo in the top corner of the diagram and choose a PNG or JPG. Select your logo again to change or remove it."),
     sec("Save and share"),
-    h("p", {}, "The diagram is saved in your team file and appears in every Cyber Hub export. If your instructor asks for a link, select Copy share link, which creates a view-only copy."),
+    h("p", {}, "The diagram is saved in your team file and appears in every Cyber Hub export. To export a picture, or to send a view-only link, select File at the top of the page."),
     sec("The addressing plan"),
     h("p", {}, "The Planned column in the Addressing table shows the addressing plan for your rack. Entries that differ from the plan are marked in amber. The diagram and the exports show only your own entries."),
     h("p", { class: "muted" }, "The table checks your entries, not the devices. Test every connection on the rack."),
   ], [["Close"]]);
 }
 
+// One port on its own: only that port's settings and cable, with a button up to the whole device.
+function portEditor(d, name) {
+  const out = [h("button", { class: "up", onclick: () => select({ type: "dev", id: d.id }) }, ico("back"), `All ${d.name.toLowerCase()} settings`)];
+  if (d.kind === "firewall") {
+    const i = d.interfaces.find((x) => x.name === name);
+    out.push(sec("Interface"), addrRow(i, name), name === "guest Wi-Fi" ? field("SSID", inp(i, "ssid", { ph: "Network name", label: "SSID" })) : null);
+  } else if (name === "OOB") out.push(sec("Out-of-band port"), addrRow(d.oob, "OOB"));
+  else {
+    const p = d.ports.find((x) => x.name === name);
+    out.push(sec("Port settings"), field("Mode", selectBox(p, "mode", ["access", "trunk"], `${name} mode`, "Not set", rerenderForms)),
+      field("Untagged VLAN", inp(p, "pvid", { kind: "num", ph: "VLAN", label: `${name} untagged VLAN` })),
+      p.mode === "trunk" ? field("Tagged VLANs", inp(p, "tagged", { kind: "list", ph: "VLANs, separated by commas", label: `${name} tagged VLANs` })) : null,
+      chk(p, "shutdown", "Shut down"));
+  }
+  const l = doc.links.find((x) => [x.a, x.b].some((e) => e.device === d.id && e.port === name)), o = l && (l.a.device === d.id && l.a.port === name ? l.b : l.a);
+  out.push(sec("Cable"), l ? h("div", { class: "cabrow" }, h("span", {}, "Connected to ", h("b", {}, dev(o.device).name + (o.port ? " " + o.port : ""))),
+    h("button", { class: "small trash", title: "Remove the cable", "aria-label": "Remove the cable", onclick: () => unplug(d.id + "|" + name) }, ico("trash")))
+    : h("p", { class: "muted" }, "No cable. Drag from the port to the device at the other end."));
+  return out.filter(Boolean);
+}
+// The panel slides in when something is selected and out again when nothing is. The last contents stay while it slides out.
 function renderPanel() {
-  const top = panel.scrollTop;
-  const s = findSel();
-  const kids = [];
-  // The panel always shows. With nothing selected it says how to get started; the drawing scales to fit beside it.
-  if (!s) {
-    kids.push(h("h2", {}, "Your network diagram"),
-      h("p", {}, "The diagram is your team's record of the network on your rack. Each lab page tells you what to add."),
-      h("p", {}, "To enter settings, select a device. To add a cable, drag from a labeled port to the device at the other end."),
-      h("p", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); help(); } }, "How to use the network diagram")));
-  } else if (sel.type === "dev") {
-    kids.push(h("h2", {}, s.name), ...(KINDS[s.kind] === s.name ? [] : [h("p", { class: "kind" }, s.kind === "vm" ? "Virtual machine on the hypervisor" : KINDS[s.kind])]));
+  const top = panel.scrollTop, s = findSel(), box = document.querySelector(".main");
+  box.classList.toggle("open", !!s); panel.inert = !s;
+  if (!s) return;
+  const kids = [], head = (title) => h("h2", {}, h("span", {}, title), h("button", { class: "ib", title: "Close (Esc)", "aria-label": "Close the side panel", onclick: () => select(null) }, ico("close")));
+  if (sel.type === "dev" && sel.port) kids.push(head(sel.port), h("p", { class: "kind" }, `${s.kind === "firewall" ? "Interface on the firewall" : "Port on the core switch"}`), ...portEditor(s, sel.port));
+  else if (sel.type === "dev") {
+    kids.push(head(s.name), ...(KINDS[s.kind] === s.name ? [] : [h("p", { class: "kind" }, s.kind === "vm" ? "Virtual machine on the hypervisor" : KINDS[s.kind])]));
     kids.push(...editor(s));
   } else {
-    kids.push(h("h2", {}, "Cable"), h("p", { class: "kind" }, `${dev(s.a.device)?.name} to ${dev(s.b.device)?.name}`));
+    kids.push(head("Cable"), h("p", { class: "kind" }, `${dev(s.a.device)?.name} to ${dev(s.b.device)?.name}`));
     kids.push(...linkEditor(s));
-    kids.push(h("div", { class: "foot" }, h("button", { class: "danger", onclick: () => deleteCable(s.id) }, "Delete cable")));
+    kids.push(h("div", { class: "foot" }, h("button", { class: "trash", onclick: () => deleteCable(s.id) }, ico("trash"), "Remove cable")));
   }
   panel.replaceChildren(...kids);
-  panel.scrollTop = top;
+  const key = sel.type + sel.id + (sel.port || ""); panel.scrollTop = key === panelKey ? top : 0; panelKey = key;
 }
+let panelKey = "";
+
+// ------------------------------------------------------------------ zoom
+// The whole drawing fits the window at 100%. Zooming shows a smaller part of the same drawing, so nothing moves or rescales.
+const zoom = { k: 1, x: 0, y: 0 };
+function applyZoom() {
+  zoom.k = Math.min(5, Math.max(1, zoom.k));
+  const w = VB.w / zoom.k, ht = VB.h / zoom.k;
+  zoom.x = Math.min(VB.w - w, Math.max(0, zoom.x)); zoom.y = Math.min(VB.h - ht, Math.max(0, zoom.y));
+  svg.setAttribute("viewBox", `${zoom.x} ${zoom.y} ${w} ${ht}`); svg.classList.toggle("zoomed", zoom.k > 1);
+  $("b-fit").textContent = Math.round(zoom.k * 100) + "%"; $("b-out").disabled = $("b-fit").disabled = zoom.k <= 1; $("b-in").disabled = zoom.k >= 5;
+}
+function zoomBy(f, at) {
+  const p = at || { x: zoom.x + VB.w / zoom.k / 2, y: zoom.y + VB.h / zoom.k / 2 }, k0 = zoom.k, k = Math.min(5, Math.max(1, k0 * f));
+  zoom.x = p.x - (p.x - zoom.x) * k0 / k; zoom.y = p.y - (p.y - zoom.y) * k0 / k; zoom.k = k; applyZoom();
+}
+const zoomFit = () => { zoom.k = 1; applyZoom(); };
+svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? 0.012 : 0.004)), toSvg(e)); }, { passive: false });
+// Drag an empty area to move a zoomed drawing. A press without a drag clears the selection. On a tablet, two fingers zoom.
+let pan = null; const touches = new Map();
+function startPan(e) { pan = { p: toSvg(e), sx: e.clientX, sy: e.clientY, moved: false }; svg.setPointerCapture(e.pointerId); }
+svg.addEventListener("pointermove", (e) => {
+  if (touches.has(e.pointerId) && touches.size === 2) {
+    const d0 = spread(); touches.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY }); const d1 = spread(), [a, b] = [...touches.values()];
+    if (d0 && d1) zoomBy(d1 / d0, toSvg({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 })); return;
+  }
+  if (touches.has(e.pointerId)) touches.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+  if (!pan) return;
+  if (!pan.moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return;
+  pan.moved = true; if (zoom.k <= 1) return;
+  svg.classList.add("panning"); const p = toSvg(e); zoom.x += pan.p.x - p.x; zoom.y += pan.p.y - p.y; applyZoom();
+});
+const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+svg.addEventListener("pointerdown", (e) => { if (e.pointerType !== "touch") return; touches.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY }); if (touches.size === 2) { pan = null; if (drag) { drag.g.remove(); drag = null; } } }, true);
+for (const ev of ["pointerup", "pointercancel"]) svg.addEventListener(ev, (e) => {
+  touches.delete(e.pointerId); svg.classList.remove("panning");
+  if (pan && !pan.moved && sel) select(null);
+  pan = null;
+});
 
 // ------------------------------------------------------------------ addressing table
 // A read-only listing of what the team entered, laid out like a professional addressing table.
@@ -1369,10 +1628,11 @@ function connectionRows() {
     const A = dev(a.device), B = dev(b.device);
     const p = A.kind === "switch" ? A.ports.find((q) => q.name === a.port) : null;
     const name = (D, e) => portsFor(D).length ? (e.port || "") : nicOf(D);
-    return { A, B, pa: name(A, a), pb: name(B, b), mode: p ? (p.shutdown ? "shut down" : p.mode) : "",
+    return { A, B, pa: name(A, a), pb: name(B, b), vl: p ? portVlans(p) : [], mode: p ? (p.shutdown ? "shut down" : p.mode) : "",
       vlans: p && !p.shutdown ? (p.mode === "trunk" ? [p.pvid && p.pvid + " untagged", p.tagged.length && p.tagged.join(", ") + " tagged"].filter(Boolean).join("; ") : p.pvid) : "" };
   });
 }
+const vpill = (v) => (vnum(v) && doc.meta.vlanColors?.[vnum(v)] !== undefined ? h("span", { class: "vp", style: `background:${vtext(vnum(v))};color:#fff` }, String(v)) : dash(v));
 const dash = (v) => (v ? v : h("span", { class: "blank" }, "—"));
 function tableEl(caption, cols, rowsData, cells, idOf, cls = "") {
   return h("table", { class: "topo " + cls }, h("caption", {}, caption),
@@ -1404,7 +1664,7 @@ function renderTable() {
   };
   const flagged = (v, d) => d ? h("span", { class: "differs", title: "The plan says " + d }, v || "—", h("span", { class: "sr" }, ". Differs from the plan, which says " + d)) : dash(v);
   const at = tableEl("Addressing table", ["Device", "Hostname", "Interface", "VLAN", "Planned", "IP address", "Subnet mask", "Default gateway"], A,
-    (r, first) => [first ? r.d.name : "", first && r.d.kind !== "isp" ? dash(r.host) : "", r.iface, dash(r.vlan), planCell(r),
+    (r, first) => [first ? r.d.name : "", first && r.d.kind !== "isp" ? dash(r.host) : "", r.iface, vpill(r.vlan), planCell(r),
       flagged(r.ip, r.diff.ip), flagged(r.mask, r.diff.mask), flagged(r.gw, r.diff.gw)], (r) => r.d.id, "addr");
   const nd = A.reduce((n, r) => n + Object.keys(r.diff).length, 0);
   const planNote = !HOST ? null
@@ -1412,7 +1672,7 @@ function renderTable() {
     : nd ? h("p", { class: "plannote warn" }, `${nd} ${nd === 1 ? "entry differs" : "entries differ"} from the plan, marked in amber. Check the setting on the device. If the device is wrong, correct the device. If the diagram is wrong, correct the diagram.`)
     : h("p", { class: "plannote" }, "Every entry matches the plan. The table does not check the devices, so test each connection on the rack.");
   const ct = C.length ? tableEl("Connections", ["Device", "Port", "Connects to", "Port", "Mode", "VLANs"], C,
-    (r, first) => [r.A.name, dash(r.pa), r.B.name, dash(r.pb), dash(r.mode), dash(r.vlans)], (r) => r.A.id + r.pa, "conn")
+    (r, first) => [r.A.name, dash(r.pa), r.B.name, dash(r.pb), dash(r.mode), r.vl.length ? h("span", {}, r.vl.map((v) => vpill(v)), r.vl.length > 1 ? h("span", { class: "muted" }, " " + r.vlans) : null) : dash(r.vlans)], (r) => r.A.id + r.pa, "conn")
     : h("p", { class: "muted" }, "No cables recorded yet.");
   const head = (title, note, t) => h("div", { class: "thead" }, h("div", {}, h("h2", {}, title), h("p", { class: "muted" }, note)),
     t.tagName === "TABLE" ? h("button", { class: "small", onclick: () => copyTable(t) }, "Copy table") : null);
@@ -1425,12 +1685,13 @@ let view = "canvas";
 function setView(v) {
   view = v;
   $("t-canvas").setAttribute("aria-selected", v === "canvas"); $("t-table").setAttribute("aria-selected", v === "table");
-  $("v-canvas").hidden = v !== "canvas"; tableView.hidden = v !== "table";
+  $("v-canvas").hidden = v !== "canvas"; tableView.hidden = v !== "table"; $("zoomtools").hidden = $("motiontools").hidden = v !== "canvas";
   renderSvg(); renderPanel();
 }
 let introDone = false;
 function renderAll() {
-  if (!introDone) { introDone = true; svg.classList.add("intro"); setTimeout(() => svg.classList.remove("intro"), 1200); } $("company").value = doc.meta.company || ""; renderSvg(); renderPanel(); }
+  if (!introDone) { introDone = true; svg.classList.add("intro"); setTimeout(() => svg.classList.remove("intro"), 1200); } $("company").value = doc.meta.company || ""; renderSvg(); renderPanel();
+  applyAccent(doc.meta.logo, HOST?.stdColors?.(), renderSvg); }
 
 // ------------------------------------------------------------------ logo
 // Shrunk to a small image so the share link stays short enough to paste.
@@ -1510,7 +1771,7 @@ async function exportPng() {
   try {
     const c = await renderPng(); const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     download(blob, fileBase() + ".png"); toast("PNG downloaded.");
-  } catch { toast("The PNG was not created. Select More, then Print, and save the diagram as a PDF."); }
+  } catch { toast("The PNG was not created. Select Export PDF of this tab instead."); }
 }
 // Used by the Report Builder: the diagram as an image for the PDFs and the SSP, the share link, and a reload.
 window.rbPNG = async () => { const c = await renderPng(); return c.toDataURL("image/png"); };
@@ -1570,14 +1831,17 @@ const STILL_KEY = "cyberhub-diagram-still";
 let still = (() => { try { const s = localStorage.getItem(STILL_KEY); if (s) return s === "1"; } catch {} return matchMedia("(prefers-reduced-motion:reduce)").matches; })();
 function setStill(on, keep) {
   still = on; svg.classList.toggle("still", on);
-  $("b-motion").textContent = on ? "Play animation" : "Pause animation";
+  const m = $("b-motion"), s = on ? "Play the animation" : "Pause the animation"; m.innerHTML = uiIcon(on ? "play" : "pause"); m.title = s; m.setAttribute("aria-label", s);
   if (keep) try { localStorage.setItem(STILL_KEY, on ? "1" : "0"); } catch {}
 }
+for (const b of document.querySelectorAll("[data-i]")) b.innerHTML = uiIcon(b.dataset.i);
+$("b-in").onclick = () => zoomBy(1.4); $("b-out").onclick = () => zoomBy(1 / 1.4); $("b-fit").onclick = zoomFit;
+requestAnimationFrame(waveFrame);
 $("b-motion").onclick = () => setStill(!still, true);
 setStill(still);
 $("b-print").onclick = () => { setView("canvas"); setTimeout(() => print(), 50); };
 $("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This removes every cable and setting."), h("p", { class: "muted" }, "Select Undo to restore the diagram. Earlier versions are also in History.")],
-  [["Cancel"], ["Reset", () => { const co = doc.meta.company, lg = doc.meta.logo; doc = blankDoc(); doc.meta.company = co; if (lg) doc.meta.logo = lg; sel = null; sharedJSON = null; commit(); renderAll(); }, "danger"]]);
+  [["Cancel"], ["Reset", () => { zoomFit(); const co = doc.meta.company, lg = doc.meta.logo; doc = blankDoc(); doc.meta.company = co; if (lg) doc.meta.logo = lg; sel = null; sharedJSON = null; commit(); renderAll(); }, "danger"]]);
 $("company").addEventListener("input", (e) => { doc.meta.company = e.target.value; });
 $("company").addEventListener("change", commit);
 document.addEventListener("keydown", (e) => {
@@ -1586,7 +1850,8 @@ document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   if ((e.ctrlKey || e.metaKey) && k === "s" && HOST?.backup) { e.preventDefault(); HOST.backup(); }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); }
-  if (e.key === "Escape" && sel) select(null);
+  if (e.key === "Escape" && sel && $("modal").hidden) select(null);
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && view === "canvas") { if (k === "+" || k === "=") zoomBy(1.4); if (k === "-") zoomBy(1 / 1.4); if (k === "0") zoomFit(); }
   if ((e.key === "Delete" || e.key === "Backspace") && sel?.type === "link" && $("modal").hidden) { e.preventDefault(); deleteCable(sel.id); }
 });
 window.addEventListener("hashchange", () => start());

@@ -51,7 +51,7 @@ so grading is about content.
 | History | A snapshot at most every 5 minutes of editing, before every import, merge, restore or delete, kept 14 days | Someone deleting or overwriting work |
 | Automatic backup file | Chrome and Edge: Set up backup picks a file once; the app rewrites it every 3 minutes while there are changes, and when the page is hidden | Cleared browser data, a lost or reimaged laptop |
 | Back up now | Every browser: downloads a dated team file | The same, where automatic backup isn't available |
-| Backup age in the save bar | Grey under 20 minutes, amber to 60, red after. Leaving the page with no backup for 20 minutes asks first | Forgetting |
+| Save status in the top bar, beside the File menu | A red Back up now button after 20 minutes without a backup. Leaving the page with no backup for 20 minutes asks first | Forgetting |
 
 - `localStorage` holds only the "who's typing" name.
 - Images are shrunk when added: longest side 1600 px, WebP at quality 0.82, JPEG where WebP encoding isn't
@@ -200,3 +200,11 @@ Labels are short professional nouns, the way a ticketing system, assessment repo
 Proof, Contributions, Validation, Impact, Remediation, Mitigating factors, Justification. Not descriptions written
 as half-sentences ("What you saw that proves it", "Who did what"). Placeholders give the format, not instructions.
 Explanations go in the line under a heading, kept to one sentence where possible.
+
+## Logo and colors (Dec 23, 2026)
+
+The team's logo and company name lead the top bar on every tab. The accent colors come from the logo (`src/shared.js`,
+used by both pages): its main color for rules, labels and tints, and its second color for the main button. A black, grey
+or white logo gets a dark slate blue. A red button keeps a deeper red than the backup warning. With no logo, the amber of
+the course pages stays. The cover page has a switch back to the standard colors. Status colors never change.
+`test/accent.js` checks the contrast of every palette. The trash can is the one icon for removing anything.

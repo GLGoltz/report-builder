@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyber Hub: Report Builder</title><style>{{CSS}}</style></head><body>
 <header class="bar">
- <div class="brand"><b>Report Builder</b><small id="brand-co">Cyber Hub</small></div>
+ <div class="brand" id="brand"></div>
  <div class="seg" role="tablist" aria-label="Document">
   <button role="tab" id="tab-log" data-tab="log" aria-selected="true">Team Log</button>
   <button role="tab" id="tab-diagram" data-tab="diagram" aria-selected="false">Diagram</button>
@@ -9,11 +9,14 @@
   <button role="tab" id="tab-ssp" data-tab="ssp" aria-selected="false">SSP</button>
  </div>
  <div class="acts">
-  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="true" aria-expanded="false">Save and export <span aria-hidden="true">▾</span></button>
+  <div class="savest" id="savebar"><span id="saved" role="status"></span><span id="backup"></span></div><span id="bkact"></span>
+  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="true" aria-expanded="false">File <span aria-hidden="true">▾</span></button>
    <div class="menu-list" id="filemenu" hidden>
     <p class="mh">Export</p>
     <button id="b-export">Export PDF of this tab</button>
-    <p class="mh">Save your work</p>
+    <button id="b-png">Export diagram as PNG</button>
+    <button id="b-share">Copy diagram share link</button>
+    <p class="mh">Team file</p>
     <button id="b-save">Save team file</button>
     <button id="b-setup">Set up automatic backup</button>
     <button id="b-open">Open team file</button>
@@ -24,7 +27,6 @@
    </div></div>
  </div>
 </header>
-<div class="savebar" id="savebar"><span id="saved" role="status"></span><span id="backup"></span></div>
 <main class="main">
  <nav class="rail" id="rail" aria-label="Sections"></nav>
  <section class="work" id="work"></section>

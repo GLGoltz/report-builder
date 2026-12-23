@@ -41,7 +41,7 @@ function logCover() {
     h("h2", {}, "Cover and team agreement"),
     h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
-        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
+        field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => (renderBrand()) }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
@@ -80,16 +80,20 @@ function logoWell() {
   const box = h("div", { class: "logowell" });
   let last = null;   // the file just uploaded, so the team can keep it exactly as it was
   const use = async (f, raw) => {
-    try { const r = await readLogoX(f, raw); doc.meta.logo = r.data; last = r.changed && !raw ? f : null; commit(); draw(); reloadDiagram();
+    try { const r = await readLogoX(f, raw); doc.meta.logo = r.data; last = r.changed && !raw ? f : null; commit(); draw(); reloadDiagram(); recolor();
       if (last) toast("Logo added. The extra space and plain background were removed."); }
     catch (e) { toast(e.message, true); }
   };
-  const draw = () => box.replaceChildren(
+  const recolor = () => { renderBrand(); applyAccent(doc.meta.logo, doc.meta.stdColors); };
+  const draw = () => box.replaceChildren(...[
     doc.meta.logo ? h("div", { class: "logoprev" }, h("img", { src: doc.meta.logo, alt: "Company logo" })) : h("span", { class: "hintline" }, "No logo yet."),
     h("div", { class: "tools" },
       h("button", { class: "small", onclick: async () => { const f = await pickFile("image/png,image/jpeg,image/webp"); if (f) use(f, false); } }, doc.meta.logo ? "Change logo" : "Upload logo"),
       last ? h("button", { class: "small ghost", onclick: () => use(last, true) }, "Keep the original instead") : null,
-      doc.meta.logo ? h("button", { class: "small ghost", onclick: () => { doc.meta.logo = ""; last = null; commit(); draw(); reloadDiagram(); } }, "Remove") : null));
+      doc.meta.logo ? h("button", { class: "small trash", title: "Remove the logo", "aria-label": "Remove the logo", onclick: () => { doc.meta.logo = ""; last = null; commit(); draw(); reloadDiagram(); recolor(); } }, ico("trash")) : null),
+    doc.meta.logo ? h("div", { class: "swatches" }, h("i", { style: "background:var(--acc)" }), h("i", { style: "background:var(--acc-fill)" }),
+      h("span", { class: "hintline" }, doc.meta.stdColors ? "The Report Builder uses its standard colors." : "The Report Builder's colors come from your logo."),
+      h("button", { class: "small", onclick: () => { doc.meta.stdColors = !doc.meta.stdColors; commit(); draw(); recolor(); reloadDiagram(); } }, doc.meta.stdColors ? "Use logo colors" : "Use standard colors")) : null].filter(Boolean));
   draw(); return box;
 }
 
@@ -172,7 +176,7 @@ function workLog(p, redraw) {
   const rows = log.map((e, j) => h("div", { class: "wl-entry o-" + (e.outcome || "Untested").replace(" ", "-").toLowerCase() },
     h("div", { class: "wl-h" }, h("b", { class: "boxlabel" }, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
       h("select", { "aria-label": `Entry ${j + 1} outcome`, onchange: (ev) => { e.outcome = ev.target.value; commit(); redraw(); } }, OUTCOMES.map((o) => h("option", { value: o, selected: (e.outcome || "Untested") === o ? "" : null }, o))),
-      !e.hypothesis && !e.test && !e.result ? h("button", { class: "small ghost", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, "Remove") : null),
+      !e.hypothesis && !e.test && !e.result ? h("button", { class: "small trash", title: "Remove empty entry", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, ico("trash")) : null),
     h("div", { class: "grid3" },
       field("Hypothesis", e, "hypothesis", { area: true, rows: 2, placeholder: "Probable cause" }),
       field("Test", e, "test", { area: true, rows: 2, placeholder: "Command or check" }),
@@ -187,7 +191,7 @@ function problemList(list, num) {
     ...list.map((p, i) => { if (!p.images) p.images = []; if (!p.status) p.status = "open"; ticketLog(p);
       return h("div", { class: "pcard" + (p.status === "resolved" ? " resolved" : "") },
         h("div", { class: "pcard-h" }, h("b", { class: "boxlabel" }, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
-          h("button", { class: "small ghost", onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, "Delete")),
+          h("button", { class: "small trash", title: "Delete this ticket", "aria-label": `Delete ticket ${ticketId(num, i)}`, onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, ico("trash"))),
         field("Issue", p, "broke", { area: true, wide: true, placeholder: "Symptom, location, start time" }),
         workLog(p, draw),
         h("div", { class: "grid2" },

@@ -4,12 +4,8 @@
  <div class="brand"><b>Network Diagram</b><small>Cyber Hub</small></div>
  <label class="company"><span>Company</span><input id="company" placeholder="Your company name" autocomplete="off"></label>
  <div class="acts">
-  <button id="b-help">How to use</button>
-  <button id="b-undo" title="Undo (Ctrl+Z)">Undo</button>
-  <button id="b-redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
   <button id="b-share" class="primary">Copy share link<span class="dot" hidden></span></button>
   <button id="b-png">Export PNG</button>
-  <button id="b-reset" class="danger">Reset diagram</button>
   <div class="menu"><button id="b-more" aria-haspopup="true" aria-expanded="false">More</button>
    <div class="menu-list" id="more" hidden>
     <button id="b-json">Download .json backup</button>
@@ -28,7 +24,12 @@
     <button role="tab" id="t-canvas" aria-selected="true">Diagram</button>
     <button role="tab" id="t-table" aria-selected="false">Addressing table</button>
    </div>
-   <button id="b-motion">Pause animation</button>
+   <div class="tools" role="toolbar" aria-label="Diagram tools">
+    <span class="tg"><button id="b-undo" class="ib" data-i="undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button><button id="b-redo" class="ib" data-i="redo" title="Redo (Ctrl+Y)" aria-label="Redo"></button></span>
+    <span class="tg" id="zoomtools"><button id="b-out" class="ib" data-i="zoomout" title="Zoom out (-)" aria-label="Zoom out"></button><button id="b-fit" title="Fit the whole diagram (0)">100%</button><button id="b-in" class="ib" data-i="zoomin" title="Zoom in (+)" aria-label="Zoom in"></button></span>
+    <span class="tg" id="motiontools"><button id="b-motion" class="ib"></button></span>
+    <span class="tg"><button id="b-help" class="ib helpb" data-i="help" title="How to use the diagram" aria-label="How to use the diagram"></button><button id="b-reset" class="ib trash" data-i="trash" title="Reset the diagram" aria-label="Reset the diagram"></button></span>
+   </div>
   </div>
   <div id="v-canvas">
    <p class="scrollhint">Scroll sideways to see the whole diagram.</p>

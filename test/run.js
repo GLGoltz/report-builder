@@ -13,7 +13,7 @@ const fs = require('fs');
   if (!(await p.isVisible('#m-acts >> text=I understand'))) errs.push('no welcome'); else t('welcome on first open');
   await p.click('#m-acts >> text=I understand');
   await p.getByLabel('Company name').fill('Northwind Security');
-  if ((await p.textContent('#brand-co')) !== 'Northwind Security') errs.push('company'); else t('company');
+  if (!(await p.textContent('#brand')).includes('Northwind Security')) errs.push('company'); else t('company');
   // seed the Diagram tab through the Report Builder's own hook
   await p.evaluate(() => { doc.diagram = { v: 2, meta: {}, links: [], devices: [
     { id: 'fw', kind: 'firewall', hostname: 'nw-fw', interfaces: [{ name: 'wan1', address: '10.4.200.2', mask: '24' }, { name: 'dmz', address: '10.4.40.1', mask: '24' }] },
