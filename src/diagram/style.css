@@ -263,3 +263,4 @@ button.primary{background:#ffbe3d;border-color:#b67800;color:#1c1c1c}button.prim
 table.keys{margin:0 0 14px}
 table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-bottom:1px solid #d5d5d2}
 .f>span input,.f>span select,.pfx input{font-weight:400}
+.panel h2,.list h2,.modal h2,.tableview h2{color:#a86e00;text-transform:uppercase;letter-spacing:.01em;font-size:28px;line-height:1.1}
