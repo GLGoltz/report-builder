@@ -112,14 +112,16 @@ async function save() {
   } catch (e) { saveFailed = true; }
   renderSaveBar();
 }
+// Returns true once the version is in History.
 async function snapshot(label) {
-  if (!db) return;
+  if (!db) return false;
   lastSnap = Date.now();
   try {
     await idb("history", "readwrite", (s) => s.put({ at: lastSnap, label, by: me(), json: JSON.stringify(doc) }, lastSnap));
     const cutoff = Date.now() - HISTORY_DAYS * 864e5;
     await idb("history", "readwrite", (s) => s.delete(IDBKeyRange.upperBound(cutoff)));
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 const historyList = () => idb("history", "readonly", (s) => s.getAll());
 
@@ -214,6 +216,11 @@ async function writeBackup(force) {
     const w = await backupHandle.createWritable(); await w.write(teamFileJSON()); await w.close();
     await markBackedUp("auto");
   } catch (e) { backupState = "paused"; renderSaveBar(); }
+}
+// Stops automatic backup, so a new project never writes over the old project's file.
+async function forgetBackup() {
+  backupHandle = null; backupState = "none"; lastBackup = 0; dirtySinceBackup = false;
+  try { await kvSet("backupHandle", null); await kvSet("lastBackup", 0); } catch {}
 }
 async function markBackedUp() { lastBackup = Date.now(); dirtySinceBackup = false; try { await kvSet("lastBackup", lastBackup); } catch {} renderSaveBar(); }
 async function restoreBackupHandle() {

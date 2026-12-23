@@ -406,11 +406,11 @@ label{font-size:14px;font-weight:700}.hintline{font-size:13px}
 .brand b{font:700 24px/1.1 var(--dl);color:#1c1c1c}.brand small{font-size:13px;margin-top:2px}
 .seg{border-color:var(--form)}.seg button{min-height:42px;font-weight:600}
 .savebar{background:#fff;border-bottom:1px solid var(--line);font-size:14px}.savebar button{min-height:44px;font-size:14px;padding:6px 12px}
-/* No backup: plain text beside one red button. One slow beat every 3.2 seconds, then a rest, and it holds still under the pointer. */
+/* No backup: plain text beside one red button. One beat every 2 seconds, then a rest, and it holds still under the pointer. */
 .bkwarn{display:inline-flex;align-items:center;gap:12px;color:#1c1c1c;font-weight:600}
-.bkwarn button{background:#b63132;border-color:#b63132;color:#fff;padding:6px 16px;white-space:nowrap;animation:beat 3.2s ease-in-out infinite;animation-delay:var(--at,0s)}
+.bkwarn button{background:#b63132;border-color:#b63132;color:#fff;padding:6px 16px;white-space:nowrap;animation:beat 2s ease-in-out infinite;animation-delay:var(--at,0s)}
 .bkwarn button:hover,.bkwarn button:focus-visible{animation:none;background:#962627;border-color:#962627}
-@keyframes beat{0%,60%,100%{background:#b63132;border-color:#b63132;box-shadow:0 0 0 0 rgba(182,49,50,0)}25%{background:#d03b3b;border-color:#d03b3b;box-shadow:0 0 0 4px rgba(208,59,59,.28)}}
+@keyframes beat{0%,65%,100%{background:#b63132;border-color:#b63132;box-shadow:0 0 0 0 rgba(224,49,49,0)}28%{background:#de2f2f;border-color:#de2f2f;box-shadow:0 0 0 7px rgba(222,47,47,.38)}}
 .menu-list button{border:0;font-weight:400;min-height:44px}.menu-list .mh{font:700 14px/1.3 var(--dl);letter-spacing:.08em;text-transform:uppercase;color:#1c1c1c}
 /* Section list: plain text, with an amber bar on the open section */
 .rail{width:252px;padding:16px 0 30px}
@@ -562,6 +562,21 @@ table.edit .rowacts .trash{width:100%;min-height:44px;border:0;padding:0}.pcard-
 .swatches{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.swatches i{width:28px;height:28px;border:1px solid var(--line)}.swatches .hintline{margin:0 8px 0 4px}
 @media (max-width:1180px){#saved{display:none}.savest.bad #saved{display:block}.brand b{max-width:180px;font-size:21px}.bar{gap:8px 12px}.seg button{padding:8px 10px}}
 @media (max-width:820px){.savest{justify-items:start;text-align:left}}
+
+/* ---- File menu: hangs from the top bar. Labels sit on the header band, and every icon and name lines up below. */
+.menu-list{right:0;padding:0;min-width:300px;border:1px solid var(--form);border-top:0;box-shadow:0 10px 24px rgba(28,28,28,.16)}
+.menu-list .mh,.menu-list .mh:first-child{margin:0;padding:7px 16px;background:var(--band);border-top:1px solid var(--bandline);border-bottom:1px solid var(--bandline);color:var(--acc-t);line-height:1.3}
+.menu-list .mh:first-child{border-top:0}
+.menu-list button{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 16px;border:0;background:#fff;color:#1c1c1c;font-size:15px;font-weight:400;text-align:left}
+.menu-list button .icw{color:var(--acc-t)}.menu-list button:hover,.menu-list button:focus-visible{background:var(--acc-soft);outline:none;box-shadow:inset 4px 0 0 var(--acc)}
+.menu-list button:active{transform:none}.menu-list kbd{font:13px var(--gs-sans);color:#5f6368}
+.menu-list button.red,.menu-list button.red .icw{color:#b63132}.menu-list button.red:hover,.menu-list button.red:focus-visible{background:#fdf1f0;box-shadow:inset 4px 0 0 #b63132}
+/* Resets */
+.railreset{margin:16px;width:calc(100% - 32px);gap:8px;font-size:14px}
+button.solid{background:#b63132;border-color:#b63132;color:#fff}button.solid:hover:not(:disabled){background:#962627}button.solid:disabled{background:#fff;border-color:#c9c9c5;color:#8a8a86;opacity:1}
+#m-body .tools button{display:inline-flex;align-items:center;gap:8px}#m-body label b{font-weight:700}
+@media (max-width:820px){.railreset{width:auto;white-space:nowrap;margin:0 8px}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}.menu-list button:focus-visible{outline:none!important}
 </style></head><body>
 <header class="bar">
  <div class="brand" id="brand"></div>
@@ -573,20 +588,21 @@ table.edit .rowacts .trash{width:100%;min-height:44px;border:0;padding:0}.pcard-
  </div>
  <div class="acts">
   <div class="savest" id="savebar"><span id="saved" role="status"></span><span id="backup"></span></div><span id="bkact"></span>
-  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="true" aria-expanded="false">File <span aria-hidden="true">▾</span></button>
-   <div class="menu-list" id="filemenu" hidden>
-    <p class="mh">Export</p>
-    <button id="b-export">Export PDF of this tab</button>
-    <button id="b-png">Export diagram as PNG</button>
-    <button id="b-share">Copy diagram share link</button>
+  <div class="menu"><button id="b-file" class="primary big" aria-haspopup="menu" aria-expanded="false">File <span aria-hidden="true">▾</span></button>
+   <div class="menu-list" id="filemenu" role="menu" aria-labelledby="b-file" hidden>
     <p class="mh">Team file</p>
-    <button id="b-save">Save team file</button>
-    <button id="b-setup">Set up automatic backup</button>
-    <button id="b-open">Open team file</button>
-    <button id="b-merge">Add from a teammate's file</button>
-    <button id="b-history">History</button>
-    <hr>
-    <button id="b-help">About the Report Builder</button>
+    <button role="menuitem" id="b-save" data-i="save"><span>Save team file</span><kbd>Ctrl + S</kbd></button>
+    <button role="menuitem" id="b-open" data-i="open"><span>Open team file</span></button>
+    <button role="menuitem" id="b-merge" data-i="add"><span>Add from a teammate's file</span></button>
+    <button role="menuitem" id="b-setup" data-i="sync"><span>Set up automatic backup</span></button>
+    <button role="menuitem" id="b-history" data-i="history"><span>History</span></button>
+    <p class="mh">Export and share</p>
+    <button role="menuitem" id="b-export" data-i="pdf"><span>Export PDF of this tab</span></button>
+    <button role="menuitem" id="b-png" data-i="image"><span>Export diagram as PNG</span></button>
+    <button role="menuitem" id="b-share" data-i="link"><span>Copy diagram share link</span></button>
+    <p class="mh">Project</p>
+    <button role="menuitem" id="b-help" data-i="info"><span>About the Report Builder</span></button>
+    <button role="menuitem" id="b-resetall" class="red" data-i="trash"><span>Reset the project</span></button>
    </div></div>
  </div>
 </header>
@@ -611,6 +627,15 @@ const UI_ICONS = {
   minus: '<path d="M5 12h14"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
   play: '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+  save: '<path d="M4 4h13l3 3v13H4zM8 4v5h7V4M7 20v-7h10v7"/>',
+  sync: '<path d="M20 5v5h-5M4 19v-5h5"/><path d="M19.4 10A8 8 0 0 0 5.6 7M4.6 14a8 8 0 0 0 13.8 3"/>',
+  open: '<path d="M3 19V5h6l2 3h9v3M3 19l3-8h16l-3 8z"/>',
+  add: '<path d="M13 3H5v18h7M13 3l5 5v3M13 3v5h5M18 14v7M14.5 17.5h7"/>',
+  history: '<path d="M4 4v5h5"/><path d="M4.6 9A8.5 8.5 0 1 1 3.5 13M12 8v5l3.5 2"/>',
+  pdf: '<path d="M14 3H5v18h14V8zM14 3v5h5M9 13h6M9 17h6"/>',
+  image: '<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/><path d="M16 9h.01" stroke-width="3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/>',
   back: '<path d="M11 5l-7 7 7 7M4 12h16"/>',
   close: '<path d="M5 5l14 14M19 5 5 19"/>',
 };
@@ -889,14 +914,16 @@ async function save() {
   } catch (e) { saveFailed = true; }
   renderSaveBar();
 }
+// Returns true once the version is in History.
 async function snapshot(label) {
-  if (!db) return;
+  if (!db) return false;
   lastSnap = Date.now();
   try {
     await idb("history", "readwrite", (s) => s.put({ at: lastSnap, label, by: me(), json: JSON.stringify(doc) }, lastSnap));
     const cutoff = Date.now() - HISTORY_DAYS * 864e5;
     await idb("history", "readwrite", (s) => s.delete(IDBKeyRange.upperBound(cutoff)));
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 const historyList = () => idb("history", "readonly", (s) => s.getAll());
 
@@ -991,6 +1018,11 @@ async function writeBackup(force) {
     const w = await backupHandle.createWritable(); await w.write(teamFileJSON()); await w.close();
     await markBackedUp("auto");
   } catch (e) { backupState = "paused"; renderSaveBar(); }
+}
+// Stops automatic backup, so a new project never writes over the old project's file.
+async function forgetBackup() {
+  backupHandle = null; backupState = "none"; lastBackup = 0; dirtySinceBackup = false;
+  try { await kvSet("backupHandle", null); await kvSet("lastBackup", 0); } catch {}
 }
 async function markBackedUp() { lastBackup = Date.now(); dirtySinceBackup = false; try { await kvSet("lastBackup", lastBackup); } catch {} renderSaveBar(); }
 async function restoreBackupHandle() {
@@ -2301,9 +2333,9 @@ function stepBtn(tab, key, title, sub, status, num) {
 const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: ["done", "Complete"] };
 function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
 const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
-const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
+const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey(), h("button", { class: "trash railreset", onclick: resetTab }, ico("trash"), `Reset ${TABNAME[state.tab]}`)];
 // The line under the top bar is redrawn while the team types. This keeps the button's beat in step instead of starting over.
-const beatAt = () => `--at:-${Math.round(performance.now() % 3200)}ms`;
+const beatAt = () => `--at:-${Math.round(performance.now() % 2000)}ms`;
 // Refreshes the dots and the facts line in place, so a click that is under way is not lost.
 function refreshStatus() {
   if (state.tab === "diagram") return;
@@ -2387,8 +2419,23 @@ function fillWho() { }
 // ---- tabs and menus
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => { state.tab = b.dataset.tab; state.sel = null; renderAll(); $("work").scrollTop = 0; });
 const menu = $("filemenu"), mbtn = $("b-file");
-mbtn.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; mbtn.setAttribute("aria-expanded", String(!menu.hidden)); });
-document.addEventListener("click", () => { menu.hidden = true; mbtn.setAttribute("aria-expanded", "false"); });
+const items = [...menu.querySelectorAll("button")];
+for (const b of items) b.prepend(ico(b.dataset.i));
+// The menu hangs from the bottom edge of the top bar, in line with its button.
+function setMenu(open, focus) {
+  menu.hidden = !open; mbtn.setAttribute("aria-expanded", String(open));
+  if (open) menu.style.top = document.querySelector(".bar").getBoundingClientRect().bottom - mbtn.parentElement.getBoundingClientRect().top + "px";
+  if (open && focus) items[0].focus();
+}
+mbtn.addEventListener("click", (e) => { e.stopPropagation(); setMenu(menu.hidden, e.detail === 0); });
+document.addEventListener("click", () => setMenu(false));
+window.addEventListener("blur", () => setMenu(false));   // a click in the diagram lands in its own frame
+menu.addEventListener("keydown", (e) => {
+  const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+  if (e.key === "Escape") { setMenu(false); mbtn.focus(); }
+  if (e.key === "Tab") setMenu(false);
+});
 $("b-export").addEventListener("click", () => {
   if (state.tab === "diagram") return exportDoc("diagram");
   if (state.tab === "var") return exportDoc("var");
@@ -2430,6 +2477,43 @@ $("b-setup").addEventListener("click", () => {
     h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder, and Drive uploads each backup for you. Otherwise, choose Documents, and upload the file to Drive at the end of each session.")],
     [["Cancel"], ["Choose the file", setupBackup, "primary"]]);
 });
+// ---- reset
+// Every reset asks first and keeps a copy in History. The company name and logo stay until the whole project is reset,
+// because every tab uses them.
+const TABNAME = { log: "Team Log", var: "VAR", ssp: "SSP" };
+async function doReset(label, fn, done) {
+  if (!(await snapshot("Before resetting " + label))) return toast("The reset stopped, because History could not keep a copy of your work.", true);
+  await fn(); state.sel = null; await save(); renderAll(); $("work").scrollTop = 0; toast(done);
+}
+const signedNote = (nums) => (nums.includes("15") && doc.log.hubs["15"]?.extra?.restore?.sign ? h("p", { class: "note warn" }, "This also removes the instructor's sign-off in Cyber Hub 15.") : null);
+function resetTab() {
+  const t = state.tab, name = TABNAME[t], kept = " To restore your work later, select File > History.";
+  const one = t === "log" && LABS.find((x) => x.num === state.log);
+  const whole = () => doReset("the " + name, () => { doc[t] = blankDoc()[t]; commit(); }, `The ${name} was reset. History has a copy.`);
+  const what = { log: "the roster, the team agreement, and every session, ticket, answer and screenshot in every Cyber Hub", var: "every host, scanner result, finding and recommendation", ssp: "every section of the security plan" }[t];
+  if (one) return ask("Reset the Team Log?", [h("p", {}, `You can clear Cyber Hub ${one.num} alone, or the whole Team Log: ${what}.`), signedNote(["15"]), h("p", {}, "Your company name and logo stay." + kept)].filter(Boolean),
+    [["Cancel"], [`Reset Cyber Hub ${one.num}`, () => doReset("Cyber Hub " + one.num, () => { delete doc.log.hubs[one.num]; commit(); }, `Cyber Hub ${one.num} was reset. History has a copy.`), "danger"], ["Reset the whole Team Log", whole, "danger solid"]]);
+  ask(`Reset the ${name}?`, [h("p", {}, `This removes ${what}.`), t === "log" ? signedNote(["15"]) : null, h("p", {}, (t === "log" ? "Your company name and logo stay." : "The other tabs do not change.") + kept)].filter(Boolean), [["Cancel"], [`Reset the ${name}`, whole, "danger solid"]]);
+}
+const PHRASE = "Yes, reset my project.";
+const plainWords = (s) => s.toLowerCase().replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim();
+function resetProject() {
+  const ok = () => plainWords(inp.value) === plainWords(PHRASE);
+  const run = () => doReset("the project", async () => {
+    await writeBackup(false); await forgetBackup();
+    doc = blankDoc(); state.tab = "log"; state.log = "cover"; reloadDiagram(); dirtySinceBackup = false;
+  }, "The project was reset. History has a copy.");
+  const inp = h("input", { id: "resetphrase", autocomplete: "off", spellcheck: "false", oninput: () => { $("m-acts").lastElementChild.disabled = !ok(); }, onkeydown: (e) => { if (e.key === "Enter" && ok()) { closeModal(); run(); } } });
+  ask("Reset the whole project?", [
+    h("p", {}, "This clears the Team Log, the diagram, the VAR, the SSP, your company name and your logo from this browser."),
+    signedNote(["15"]),
+    h("p", {}, "History keeps a copy on this laptop for 14 days. For a copy that lasts, save a team file first. Automatic backup stops, so the new project does not replace your old backup file."),
+    h("div", { class: "tools", style: "margin:0 0 16px" }, h("button", { onclick: backupNow }, ico("save"), "Save team file")),
+    h("label", { for: "resetphrase" }, "To confirm, type: ", h("b", {}, PHRASE)), inp].filter(Boolean),
+    [["Cancel"], ["Reset the project", run, "danger solid"]]);
+  $("m-acts").lastElementChild.disabled = true; inp.focus();
+}
+$("b-resetall").addEventListener("click", resetProject);
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
 const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "3";
 // The lab pages' callout: a colored rule across the top, the label with its icon, then the title.

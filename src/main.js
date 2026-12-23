@@ -10,9 +10,9 @@ function stepBtn(tab, key, title, sub, status, num) {
 const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: ["done", "Complete"] };
 function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
 const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
-const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
+const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey(), h("button", { class: "trash railreset", onclick: resetTab }, ico("trash"), `Reset ${TABNAME[state.tab]}`)];
 // The line under the top bar is redrawn while the team types. This keeps the button's beat in step instead of starting over.
-const beatAt = () => `--at:-${Math.round(performance.now() % 3200)}ms`;
+const beatAt = () => `--at:-${Math.round(performance.now() % 2000)}ms`;
 // Refreshes the dots and the facts line in place, so a click that is under way is not lost.
 function refreshStatus() {
   if (state.tab === "diagram") return;
@@ -96,8 +96,23 @@ function fillWho() { }
 // ---- tabs and menus
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => { state.tab = b.dataset.tab; state.sel = null; renderAll(); $("work").scrollTop = 0; });
 const menu = $("filemenu"), mbtn = $("b-file");
-mbtn.addEventListener("click", (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; mbtn.setAttribute("aria-expanded", String(!menu.hidden)); });
-document.addEventListener("click", () => { menu.hidden = true; mbtn.setAttribute("aria-expanded", "false"); });
+const items = [...menu.querySelectorAll("button")];
+for (const b of items) b.prepend(ico(b.dataset.i));
+// The menu hangs from the bottom edge of the top bar, in line with its button.
+function setMenu(open, focus) {
+  menu.hidden = !open; mbtn.setAttribute("aria-expanded", String(open));
+  if (open) menu.style.top = document.querySelector(".bar").getBoundingClientRect().bottom - mbtn.parentElement.getBoundingClientRect().top + "px";
+  if (open && focus) items[0].focus();
+}
+mbtn.addEventListener("click", (e) => { e.stopPropagation(); setMenu(menu.hidden, e.detail === 0); });
+document.addEventListener("click", () => setMenu(false));
+window.addEventListener("blur", () => setMenu(false));   // a click in the diagram lands in its own frame
+menu.addEventListener("keydown", (e) => {
+  const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+  if (e.key === "Escape") { setMenu(false); mbtn.focus(); }
+  if (e.key === "Tab") setMenu(false);
+});
 $("b-export").addEventListener("click", () => {
   if (state.tab === "diagram") return exportDoc("diagram");
   if (state.tab === "var") return exportDoc("var");
@@ -139,6 +154,43 @@ $("b-setup").addEventListener("click", () => {
     h("p", {}, "If this laptop has Google Drive for desktop, choose your team's Drive folder, and Drive uploads each backup for you. Otherwise, choose Documents, and upload the file to Drive at the end of each session.")],
     [["Cancel"], ["Choose the file", setupBackup, "primary"]]);
 });
+// ---- reset
+// Every reset asks first and keeps a copy in History. The company name and logo stay until the whole project is reset,
+// because every tab uses them.
+const TABNAME = { log: "Team Log", var: "VAR", ssp: "SSP" };
+async function doReset(label, fn, done) {
+  if (!(await snapshot("Before resetting " + label))) return toast("The reset stopped, because History could not keep a copy of your work.", true);
+  await fn(); state.sel = null; await save(); renderAll(); $("work").scrollTop = 0; toast(done);
+}
+const signedNote = (nums) => (nums.includes("15") && doc.log.hubs["15"]?.extra?.restore?.sign ? h("p", { class: "note warn" }, "This also removes the instructor's sign-off in Cyber Hub 15.") : null);
+function resetTab() {
+  const t = state.tab, name = TABNAME[t], kept = " To restore your work later, select File > History.";
+  const one = t === "log" && LABS.find((x) => x.num === state.log);
+  const whole = () => doReset("the " + name, () => { doc[t] = blankDoc()[t]; commit(); }, `The ${name} was reset. History has a copy.`);
+  const what = { log: "the roster, the team agreement, and every session, ticket, answer and screenshot in every Cyber Hub", var: "every host, scanner result, finding and recommendation", ssp: "every section of the security plan" }[t];
+  if (one) return ask("Reset the Team Log?", [h("p", {}, `You can clear Cyber Hub ${one.num} alone, or the whole Team Log: ${what}.`), signedNote(["15"]), h("p", {}, "Your company name and logo stay." + kept)].filter(Boolean),
+    [["Cancel"], [`Reset Cyber Hub ${one.num}`, () => doReset("Cyber Hub " + one.num, () => { delete doc.log.hubs[one.num]; commit(); }, `Cyber Hub ${one.num} was reset. History has a copy.`), "danger"], ["Reset the whole Team Log", whole, "danger solid"]]);
+  ask(`Reset the ${name}?`, [h("p", {}, `This removes ${what}.`), t === "log" ? signedNote(["15"]) : null, h("p", {}, (t === "log" ? "Your company name and logo stay." : "The other tabs do not change.") + kept)].filter(Boolean), [["Cancel"], [`Reset the ${name}`, whole, "danger solid"]]);
+}
+const PHRASE = "Yes, reset my project.";
+const plainWords = (s) => s.toLowerCase().replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim();
+function resetProject() {
+  const ok = () => plainWords(inp.value) === plainWords(PHRASE);
+  const run = () => doReset("the project", async () => {
+    await writeBackup(false); await forgetBackup();
+    doc = blankDoc(); state.tab = "log"; state.log = "cover"; reloadDiagram(); dirtySinceBackup = false;
+  }, "The project was reset. History has a copy.");
+  const inp = h("input", { id: "resetphrase", autocomplete: "off", spellcheck: "false", oninput: () => { $("m-acts").lastElementChild.disabled = !ok(); }, onkeydown: (e) => { if (e.key === "Enter" && ok()) { closeModal(); run(); } } });
+  ask("Reset the whole project?", [
+    h("p", {}, "This clears the Team Log, the diagram, the VAR, the SSP, your company name and your logo from this browser."),
+    signedNote(["15"]),
+    h("p", {}, "History keeps a copy on this laptop for 14 days. For a copy that lasts, save a team file first. Automatic backup stops, so the new project does not replace your old backup file."),
+    h("div", { class: "tools", style: "margin:0 0 16px" }, h("button", { onclick: backupNow }, ico("save"), "Save team file")),
+    h("label", { for: "resetphrase" }, "To confirm, type: ", h("b", {}, PHRASE)), inp].filter(Boolean),
+    [["Cancel"], ["Reset the project", run, "danger solid"]]);
+  $("m-acts").lastElementChild.disabled = true; inp.focus();
+}
+$("b-resetall").addEventListener("click", resetProject);
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
 const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "3";
 // The lab pages' callout: a colored rule across the top, the label with its icon, then the title.

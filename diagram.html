@@ -313,6 +313,13 @@ input.vl{border-left:6px solid var(--v)}
 #svg.wiring .dev:not(.src) .d-port,#svg.wiring .dev:not(.src) .d-tab{stroke:var(--acc)!important;stroke-width:2.2}#svg.wiring .dev:not(.src) .port.drop .d-port,#svg.wiring .dev:not(.src) .port.drop .d-tab{stroke-width:4;fill:var(--acc-soft)!important}
 @media (max-width:820px){.zoombar{display:none}}
 @media print{.zoombar{display:none}}
+/* One interface chosen, waiting for the other end: the free interfaces on the other devices are outlined */
+#svg.armed .dev:not(.src) .port:not(.on) .d-port,#svg.armed .dev:not(.src) .port:not(.on) .d-tab{stroke:var(--acc);stroke-width:2.2}
+.port.arm .d-port,.port.arm .d-tab{stroke:var(--sel)!important;stroke-width:3.5;fill:var(--acc-soft)!important}
+#svg.armed .dev:not(.src) .port:not(.on):hover .d-port,#svg.armed .dev:not(.src) .port:not(.on):hover .d-tab{stroke-width:4;fill:var(--acc-soft)}
+#svg.armed .dev:not(.src) .port:not(.on){cursor:pointer}
+.port:focus-visible .d-port,.port:focus-visible .d-tab{stroke:var(--sel)!important;stroke-width:3.5}
+.panel .wirehint{background:#f6f6f4;border-top:2px solid var(--acc);padding:10px 14px;margin:0 0 14px}
 </style></head><body>
 <header class="bar">
  <div class="brand"><b>Network Diagram</b><small>Cyber Hub</small></div>
@@ -375,6 +382,15 @@ const UI_ICONS = {
   minus: '<path d="M5 12h14"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
   play: '<path d="M7 4v16l13-8z" fill="currentColor"/>',
+  save: '<path d="M4 4h13l3 3v13H4zM8 4v5h7V4M7 20v-7h10v7"/>',
+  sync: '<path d="M20 5v5h-5M4 19v-5h5"/><path d="M19.4 10A8 8 0 0 0 5.6 7M4.6 14a8 8 0 0 0 13.8 3"/>',
+  open: '<path d="M3 19V5h6l2 3h9v3M3 19l3-8h16l-3 8z"/>',
+  add: '<path d="M13 3H5v18h7M13 3l5 5v3M13 3v5h5M18 14v7M14.5 17.5h7"/>',
+  history: '<path d="M4 4v5h5"/><path d="M4.6 9A8.5 8.5 0 1 1 3.5 13M12 8v5l3.5 2"/>',
+  pdf: '<path d="M14 3H5v18h14V8zM14 3v5h5M9 13h6M9 17h6"/>',
+  image: '<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/><path d="M16 9h.01" stroke-width="3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/>',
   back: '<path d="M11 5l-7 7 7 7M4 12h16"/>',
   close: '<path d="M5 5l14 14M19 5 5 19"/>',
 };
@@ -604,6 +620,7 @@ let hist = [], hi = -1, sharedJSON = null, saveFailed = false;
 const snapshot = () => JSON.stringify(doc);
 const contentOf = (j) => { try { const o = JSON.parse(j); delete o.meta.updated; return JSON.stringify(o); } catch { return j; } };
 function commit() {
+  disarm();
   assignVlanColors();
   const s = snapshot();
   if (hist[hi] === s) return;
@@ -636,7 +653,18 @@ const hasContent = (o = doc) => o.links.length > 0 || o.devices.some((d) => d.ad
 let sel = null; // {type:'dev'|'link', id}; a device's port may be named too: {type:'dev', id:'sw', port:'XG1'}
 const isPort = (id, port) => sel?.type === "dev" && sel.id === id && sel.port === port;
 const findSel = () => sel && (sel.type === "dev" ? dev(sel.id) : doc.links.find((l) => l.id === sel.id));
-function select(s) { sel = s; renderSvg(); renderPanel(); }
+function select(s, keep) { if (!keep) armed = null; sel = s; renderSvg(); renderPanel(); }
+// Select one interface, then an interface on another device, and a cable connects them: no dragging needed. Only free
+// interfaces connect this way, and changing a setting in between cancels, so looking through the ports never adds a cable.
+let armed = null;   // {device, port}: the interface waiting for its other end
+const isFree = (e) => !occupied(e).length;
+const endName = (e) => { const d = dev(e.device); return `${d.name} ${e.port || nicOf(d)}`; };
+function disarm() { if (!armed) return; armed = null; svg.classList.remove("armed"); svg.querySelector(".arm")?.classList.remove("arm"); panel.querySelector(".wirehint")?.remove(); }
+function clickPort(e) {
+  if (armed && armed.device !== e.device && isFree(armed) && isFree(e)) { const a = armed; armed = null; addLink(a, e); return; }
+  armed = isFree(e) ? e : null;
+  select({ type: "dev", id: e.device, ...(["sw", "fw"].includes(e.device) && e.port ? { port: e.port } : {}) }, true);
+}
 
 // ------------------------------------------------------------------ VLAN colors
 // Each VLAN number gets the next free color the first time it appears and keeps it, so colors never shuffle as
@@ -1014,13 +1042,12 @@ function drawInto(root, ui) {
   for (const d of doc.devices) {
     if (d.kind === "vm") continue;
     const { w, h } = boxSize(d);
-    // The hypervisor holds its VMs, which are buttons of their own, so its keyboard target is its box alone:
+    // A device holds its ports and VMs, which are buttons of their own, so its keyboard target is its box alone:
     // a button inside a button can't be reached properly by screen readers.
-    const nests = d.kind === "hypervisor";
     const a11y = ui ? { tabindex: 0, role: "button", "aria-label": `${d.name}, ${KINDS[d.kind]}` } : {};
     const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id && !sel.port ? " sel" : ""), "data-dev": d.id,
-      transform: `translate(${d.x},${d.y})`, ...(nests ? {} : a11y) }, gd);
-    el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, nests && ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
+      transform: `translate(${d.x},${d.y})` }, gd);
+    el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
     const lines = valueLines(d);
     // One rule across the top, the same as every read-it box: the device's VLAN color, or amber when it has no single VLAN.
     el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : ACC["--acc"] }, g);
@@ -1031,7 +1058,7 @@ function drawInto(root, ui) {
       lines.forEach((s, i) => text(g, tx, 52 + i * 19, "d-val", s, "start"));
       for (const p of d.ports) {
         const r = portRect(d, p.name), [mode, vl] = portMode(p), on = connected.has(d.id + "|" + p.name);
-        const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : "") + (ui && isPort(d.id, p.name) ? " psel" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id } : {}) }, g);
+        const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : "") + (ui && isPort(d.id, p.name) ? " psel" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id, tabindex: 0, role: "button", "aria-label": [p.name, ...portMode(p), on ? "cable connected" : "no cable"].filter(Boolean).join(", ") } : {}) }, g);
         const pv = portVlans(p);
         el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, class: "d-port", style: pv.length === 1 ? `fill:${tint(vcolor(pv[0]))};stroke:${on ? vtext(pv[0]) : vcolor(pv[0])}` : null }, pg);
         if (pv.length) {
@@ -1074,7 +1101,7 @@ function drawInto(root, ui) {
     const single = !portsFor(d).length, tabs = single ? [nicOf(d)] : portsFor(d);
     for (const name of tabs) {
       const t = tabRect(d, name), on = single ? doc.links.some((l) => l.a.device === d.id || l.b.device === d.id) : connected.has(d.id + "|" + name);
-      const tg = el("g", { class: "port" + (on ? " on" : "") + (ui && isPort(d.id, name) ? " psel" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id } : {}) }, g);
+      const tg = el("g", { class: "port" + (on ? " on" : "") + (ui && isPort(d.id, name) ? " psel" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id, tabindex: 0, role: "button", "aria-label": `${name}, ${d.name}, ${on ? "cable connected" : "no cable"}` } : {}) }, g);
       const tl = on && doc.links.find((l) => [l.a, l.b].some((e) => e.device === d.id && (single || e.port === name))), tv = tl ? linkVlans(tl) : [];
       el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, class: "d-tab", style: tv.length === 1 ? `fill:${tint(vcolor(tv[0]))};stroke:${vtext(tv[0])}` : null }, tg);
       text(tg, t.x - d.x + t.w / 2, t.y - d.y + 15, "d-tabname", name, "middle");
@@ -1180,10 +1207,12 @@ function renderSvg() {
   // The drawing is rebuilt on every change. Starting each animation this far in keeps the traffic moving without a jump.
   svg.style.setProperty("--now", `-${(performance.now() / 1000).toFixed(3)}s`);
   drawInto(svg, true);
+  svg.classList.toggle("armed", !!armed);
+  if (armed) { svg.querySelector(`[data-dev="${armed.device}"]`)?.classList.add("src"); [...svg.querySelectorAll(`[data-pdev="${armed.device}"]`)].find((n) => !armed.port || n.dataset.port === armed.port)?.classList.add("arm"); }
   if (view === "table") renderTable();
   const gx = colX(4);
   const tips = hasContent() ? []
-    : ["To add a cable, drag from a", "port to a port on another device.", "", "To enter settings, select", "a device."];
+    : ["To add a cable, select a port,", "then a port on another device.", "", "To enter settings, select", "a device."];
   const g = el("g", {}, svg);
   tips.forEach((s, i) => text(g, gx, 228 + i * 22, "ghint", s));
 }
@@ -1291,7 +1320,7 @@ const endDrag = (e) => {
   const dr = drag; drag = null;
   dr.g.remove(); svg.classList.remove("wiring"); svg.querySelector(".src")?.classList.remove("src");
   if (e.type === "pointercancel") { renderSvg(); return; }
-  if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) { select({ type: "dev", id: dr.from.device, ...(["sw", "fw"].includes(dr.from.device) && dr.from.port ? { port: dr.from.port } : {}) }); return; }
+  if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) { clickPort(dr.from); return; }
   const to = dropTarget(e, dr.from);
   if (to) { addLink(dr.from, { device: to.device, port: to.port }); return; }
   renderSvg();
@@ -1300,8 +1329,13 @@ const endDrag = (e) => {
 svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);
 svg.addEventListener("keydown", (e) => {
-  const g = e.target.closest?.("[data-vm]") || e.target.closest?.("[data-dev]");
+  const g = e.target.closest?.("[data-vm]") || e.target.closest?.("[data-dev]"), pt = e.target.closest?.("[data-port]");
   if (!g || (e.key !== "Enter" && e.key !== " ")) return;
+  if (pt) {
+    const { port, pdev } = pt.dataset; e.preventDefault();
+    clickPort({ device: pdev, port: portsFor(dev(pdev)).length ? port : "" });
+    svg.querySelector(`[data-pdev="${pdev}"][data-port="${port}"]`)?.focus(); return;
+  }
   const id = g.dataset.vm || g.dataset.dev;
   e.preventDefault(); select({ type: "dev", id });
   const t = svg.querySelector(g.dataset.vm ? `[data-vm="${id}"]` : `[data-dev="${id}"]`);
@@ -1474,7 +1508,8 @@ function help() {
   ask("How to use the Network Diagram", [
     h("p", {}, "The diagram is your team's record of the network on your rack. Near the end of each lab, a box titled “Update your network diagram” lists what to add."),
     sec("Record a cable"),
-    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the port on the device at the other end. The cable follows the pointer, and every port that can take the cable is outlined. If the port already has a cable, the new cable replaces the old cable."),
+    h("p", {}, "Select a labeled port, such as a switch port or a firewall interface. The free ports on the other devices are outlined. Select the port at the other end, and a cable connects the two ports. With the keyboard, use Tab to reach a port and Enter to select the port."),
+    h("p", {}, "You can also drag from one port to the other. If the port already has a cable, the new cable replaces the old cable."),
     sec("Enter settings"),
     h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. To see the settings of one port on the switch or the firewall, select the port. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
@@ -1515,7 +1550,7 @@ function portEditor(d, name) {
   const l = doc.links.find((x) => [x.a, x.b].some((e) => e.device === d.id && e.port === name)), o = l && (l.a.device === d.id && l.a.port === name ? l.b : l.a);
   out.push(sec("Cable"), l ? h("div", { class: "cabrow" }, h("span", {}, "Connected to ", h("b", {}, dev(o.device).name + (o.port ? " " + o.port : ""))),
     h("button", { class: "small trash", title: "Remove the cable", "aria-label": "Remove the cable", onclick: () => unplug(d.id + "|" + name) }, ico("trash")))
-    : h("p", { class: "muted" }, "No cable. Drag from this port to the port on the device at the other end."));
+    : h("p", { class: "muted" }, "No cable."));
   return out.filter(Boolean);
 }
 // The panel slides in when something is selected and out again when nothing is. The last contents stay while it slides out.
@@ -1533,6 +1568,7 @@ function renderPanel() {
     kids.push(...linkEditor(s));
     kids.push(h("div", { class: "foot" }, h("button", { class: "trash", onclick: () => deleteCable(s.id) }, ico("trash"), "Remove cable")));
   }
+  if (armed) kids.splice(1, 0, h("p", { class: "wirehint", role: "status" }, h("b", {}, "Add a cable: "), `select an outlined interface to connect it to ${endName(armed)}.`));
   panel.replaceChildren(...kids);
   const key = sel.type + sel.id + (sel.port || ""); panel.scrollTop = key === panelKey ? top : 0; panelKey = key;
 }

@@ -312,3 +312,10 @@ input.vl{border-left:6px solid var(--v)}
 #svg.wiring .dev:not(.src) .d-port,#svg.wiring .dev:not(.src) .d-tab{stroke:var(--acc)!important;stroke-width:2.2}#svg.wiring .dev:not(.src) .port.drop .d-port,#svg.wiring .dev:not(.src) .port.drop .d-tab{stroke-width:4;fill:var(--acc-soft)!important}
 @media (max-width:820px){.zoombar{display:none}}
 @media print{.zoombar{display:none}}
+/* One interface chosen, waiting for the other end: the free interfaces on the other devices are outlined */
+#svg.armed .dev:not(.src) .port:not(.on) .d-port,#svg.armed .dev:not(.src) .port:not(.on) .d-tab{stroke:var(--acc);stroke-width:2.2}
+.port.arm .d-port,.port.arm .d-tab{stroke:var(--sel)!important;stroke-width:3.5;fill:var(--acc-soft)!important}
+#svg.armed .dev:not(.src) .port:not(.on):hover .d-port,#svg.armed .dev:not(.src) .port:not(.on):hover .d-tab{stroke-width:4;fill:var(--acc-soft)}
+#svg.armed .dev:not(.src) .port:not(.on){cursor:pointer}
+.port:focus-visible .d-port,.port:focus-visible .d-tab{stroke:var(--sel)!important;stroke-width:3.5}
+.panel .wirehint{background:#f6f6f4;border-top:2px solid var(--acc);padding:10px 14px;margin:0 0 14px}

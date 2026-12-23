@@ -208,3 +208,7 @@ used by both pages): its main color for rules, labels and tints, and its second 
 or white logo gets a dark slate blue. A red button keeps a deeper red than the backup warning. With no logo, the amber of
 the course pages stays. The cover page has a switch back to the standard colors. Status colors never change.
 `test/accent.js` checks the contrast of every palette. The trash can is the one icon for removing anything.
+
+**Resets:** each side menu ends with a reset for its tab (the Team Log also offers the open Cyber Hub alone), and File >
+Reset the project clears everything after the typed phrase "Yes, reset my project." (case and punctuation do not matter).
+Every reset first keeps a copy in History. A project reset also stops automatic backup, so the old backup file survives.

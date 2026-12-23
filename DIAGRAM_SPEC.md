@@ -90,7 +90,8 @@ format hint for something that isn't an address. A format hint is not an answer.
   core switch, then the hosts in a row. Teams add only laptops and virtual machines, and cannot delete or move the
   fixed devices. The switch is drawn with its ports XG1 to XG12 and OOB, each showing the mode and VLANs entered; the
   firewall shows its interfaces as tabs on its edges. Cables plug into the recorded port and are routed at right
-  angles. To record a cable, drag from a port, an interface tab or the dot on top of a device to the other end.
+  angles. To record a cable, select a free interface and then a
+  free interface on another device, or drag from one to the other. A cable never attaches to the device itself.
   Click a device or cable to edit it in the side panel, which slides in when something is selected and out again on Esc, Close or a click on an empty area.
   A click on a switch port or a firewall interface opens that port alone, with a button up to the whole device.
   The drawing fits the space beside the panel. A slider on the left, scroll, pinch, + and - zoom; a drag on an empty area moves a zoomed drawing.
