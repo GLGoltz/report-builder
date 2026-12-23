@@ -73,7 +73,7 @@ function normalize(x) {
   const logo = typeof x.meta?.logo === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(x.meta.logo) && x.meta.logo.length <= LOGO_MAX ? x.meta.logo : "";
   const vc = {};
   if (x.meta?.vlanColors && typeof x.meta.vlanColors === "object") for (const [k, v] of Object.entries(x.meta.vlanColors)) if (/^\d{1,4}$/.test(k) && Number.isInteger(v) && v >= 0 && v < 64) vc[k] = v;
-  d.meta = { company: String(x.meta?.company ?? ""), updated: x.meta?.updated ?? null, ...(logo ? { logo } : {}), ...(Object.keys(vc).length ? { vlanColors: vc } : {}) };
+  d.meta = { company: String(x.meta?.company ?? ""), updated: x.meta?.updated ?? null, ...(logo ? { logo } : {}), ...(Object.keys(vc).length ? { vlanColors: vc } : {}), ...(/^[1-8]$/.test(x.meta?.planRack || "") ? { planRack: String(x.meta.planRack), planKeys: (Array.isArray(x.meta.planKeys) ? x.meta.planKeys : []).map(String).filter((k) => k.length < 40).slice(0, 40) } : {}) };
   const old = new Map(x.devices.filter((v) => v && v.id).map((v) => [String(v.id), v]));
   d.devices = d.devices.map((base) => {
     const v = old.get(base.id);
@@ -139,8 +139,10 @@ function commit() {
   doc.meta.updated = new Date().toISOString();
   save(); updateButtons();
 }
+// The host also gets the list of planned addresses that are not in place yet, so the SSP leaves them out.
+const forHost = () => { const d = JSON.parse(JSON.stringify(doc)); d.meta.planned = plannedKeys(); return d; };
 function save() {
-  if (HOST) { try { saveFailed = !HOST.save(JSON.parse(JSON.stringify(doc))); } catch { saveFailed = true; } }
+  if (HOST) { try { saveFailed = !HOST.save(forHost()); } catch { saveFailed = true; } }
   else { $("saved").textContent = "This is a shared, view-only diagram. Changes made here are not saved."; return; }
   const s = $("saved");
   s.classList.toggle("warn", saveFailed);
@@ -155,8 +157,12 @@ function updateButtons() {
 function restore(j) { doc = JSON.parse(j); doc.meta.updated = new Date().toISOString(); save(); if (sel && !findSel()) sel = null; renderAll(); updateButtons(); }
 const undo = () => { if (hi > 0) restore(hist[--hi]); };
 const redo = () => { if (hi < hist.length - 1) restore(hist[++hi]); };
-const hasContent = (o = doc) => o.links.length > 0 || o.devices.some((d) => d.address || d.gateway || d.dhcp || d.svis?.length ||
-  d.interfaces?.some((i) => i.address) || d.oob?.address || d.ports?.some((p) => p.mode || p.shutdown) || d.policies?.length);
+// Filled-in addresses do not count: a diagram has content once the team records something.
+const hasContent = (o = doc) => o.links.length > 0 || o.devices.some((d) => {
+  const mine = (key, x) => (x.address || x.dhcp) && !(o.meta?.planKeys?.includes(key) && sameAsPlan(x, planFor(key, o.meta.planRack)));
+  return d.hostname || d.gateway || d.vlanTag || d.svis?.length || d.ports?.some((p) => p.mode || p.shutdown) || d.policies?.length || d.routes?.length || d.vips?.length ||
+    d.interfaces?.some((i) => mine("fw|" + i.name, i)) || (d.oob && mine("sw|OOB", d.oob)) || (d.kind !== "switch" && d.kind !== "firewall" && mine(d.kind === "isp" ? "isp|Uplink" : d.id, d));
+});
 
 // ------------------------------------------------------------------ selection
 let sel = null; // {type:'dev'|'link', id}; a device's port may be named too: {type:'dev', id:'sw', port:'XG1'}
@@ -270,10 +276,11 @@ const text = (parent, x, y, cls, s, anchor) => { const t = el("text", { x, y, cl
 
 function valueLines(d) {
   const L = [];
-  if (d.kind === "isp") { if (d.address) L.push(withPrefix(d.address, d.mask)); }
-  else if (d.kind === "firewall") { for (const i of d.interfaces) if (i.address) L.push(`${i.name} ${withPrefix(i.address, i.mask)}`); }
+  const G = (s, g) => Object.assign(new String(s), { grey: g });   // a line that knows whether its address is only planned
+  if (d.kind === "isp") { if (d.address) L.push(G(withPrefix(d.address, d.mask), planned("isp|Uplink", d, "Uplink"))); }
+  else if (d.kind === "firewall") { for (const i of d.interfaces) if (i.address) L.push(G(`${i.name} ${withPrefix(i.address, i.mask)}`, planned("fw|" + i.name, i, i.name))); }
   else if (d.kind === "switch") {
-    if (d.oob?.address) L.push(`OOB ${withPrefix(d.oob.address, d.oob.mask)}`);
+    if (d.oob?.address) L.push(G(`OOB ${withPrefix(d.oob.address, d.oob.mask)}`, planned("sw|OOB", d.oob)));
     const s = d.svis.filter((v) => v.address || v.vlan);
     s.slice(0, 6).forEach((v) => L.push(`VLAN ${v.vlan || "?"} ${withPrefix(v.address, v.mask)}`.trim()));
     if (s.length > 6) L.push(`+${s.length - 6} more VLAN interfaces`);
@@ -281,7 +288,7 @@ function valueLines(d) {
     if (d.routes.length > 2) L.push(`+${d.routes.length - 2} more routes`);
   } else if (ENDPOINT.has(d.kind)) {
     if (d.hostname && d.kind !== "vm") L.push(d.hostname);
-    if (d.address) L.push(withPrefix(d.address, d.mask)); else if (d.dhcp) L.push("DHCP");
+    if (d.address) L.push(G(withPrefix(d.address, d.mask), planned(d.id, d))); else if (d.dhcp) L.push(G("DHCP", planned(d.id, d)));
     if (d.gateway) L.push("gw " + d.gateway);
   }
   return L;
@@ -290,7 +297,7 @@ function valueLines(d) {
 // Geometry
 const VM_H = 42, PORT_W = 60, PORT_H = 54, PITCH = 66, OOB_GAP = 16, TAB_W = 64, TAB_H = 22;
 // Everything sits on one grid: five columns 240 wide with 40 between them, inside a 40 margin. The provider and
-// firewall span two columns, the two laptops beside them sit in the fourth, the hints, legend and logo in the fifth,
+// firewall span two columns, the two laptops beside them sit in the fourth, the key, hints and legend in the fifth,
 // the switch spans all five, and each host takes one column, so every gap in the drawing is the same.
 const M = 40, COL = 240, GAP = 40, CPITCH = COL + GAP, CW = 5 * COL + 4 * GAP;
 const colX = (i) => M + i * CPITCH;
@@ -303,7 +310,7 @@ function boxSize(d) {
   if (d.kind === "firewall") return { w: FW_W, h: Math.max(110, 66 + lines * 19) };
   let h = 42 + lines * 19 + (lines ? 8 : 0);
   if (d.kind === "hypervisor") h += vmsOf(d.id).length * (VM_H + 6) + 6;
-  return { w: d.kind === "isp" ? FW_W : d.id === "isplap" || d.id === "guest" ? SIDE_W : HOST_W, h: Math.max(h, 80) };
+  return { w: d.kind === "isp" ? FW_W : d.id === "isplap" || d.id === "guest" ? SIDE_W : HOST_W, h: Math.max(h, 80) + faceOf(d) };
 }
 const rectOf = (d) => { const { w, h } = boxSize(d); return { x: d.x, y: d.y, w, h }; };
 const center = (d) => { const r = rectOf(d); return [r.x + r.w / 2, r.y + r.h / 2]; };
@@ -467,7 +474,7 @@ function routeAll() {
   const hostY = laneY(Math.max(LANES - 1, used.length - 1)) + 38;
   HOSTS.forEach((id) => { dev(id).y = hostY; });
   // The tallest host is the hypervisor with its three VMs and three lines of settings.
-  const hvFull = 42 + 3 * 19 + 8 + vmsOf("hv").length * (VM_H + 6) + 6;
+  const hvFull = 42 + 3 * 19 + 8 + vmsOf("hv").length * (VM_H + 6) + 6 + FACE;
   const bottom = Math.max(hostY + hvFull, ...doc.devices.filter((d) => d.kind !== "vm").map((d) => d.y + boxSize(d).h));
   VB.w = SWX_END(); VB.h = bottom + 40;
   // 2. Route every cable.
@@ -526,24 +533,6 @@ function plug(g, a, wifi, lv) {
 
 function drawInto(root, ui) {
   layout();
-  const lw = COL, lh = 110, lx = colX(4), ly = 36;
-  if (doc.meta.logo) {
-    const g = el("g", ui ? { "data-logo": "1", class: "logo-slot", tabindex: 0, role: "button", "aria-label": "Company logo. Select to change or remove it." } : {}, root);
-    el("image", { href: doc.meta.logo, x: lx, y: ly, width: lw, height: lh, preserveAspectRatio: "xMaxYMin meet", class: "d-logo" }, g);
-    if (ui) el("rect", { x: lx, y: ly, width: lw, height: lh, class: "logo-hit" }, g);
-  } else if (ui) {
-    // A placeholder only on screen; exports leave the corner empty until a logo is added.
-    const g = el("g", { "data-logo": "1", class: "logo-slot empty", tabindex: 0, role: "button", "aria-label": "Upload your company logo" }, root);
-    el("rect", { x: lx, y: ly, width: lw, height: lh, class: "logo-ph" }, g);
-    if (HOST) {
-      text(g, lx + lw / 2, ly + 46, "logo-ph-t", "Your logo", "middle");
-      text(g, lx + lw / 2, ly + 66, "logo-ph-s", "Add it on the", "middle");
-      text(g, lx + lw / 2, ly + 82, "logo-ph-s", "Team Log cover", "middle");
-    } else {
-      text(g, lx + lw / 2, ly + 51, "logo-ph-t", "Upload logo", "middle");
-      text(g, lx + lw / 2, ly + 71, "logo-ph-s", "PNG or JPG", "middle");
-    }
-  }
   const connected = new Set(doc.links.flatMap((l) => [l.a, l.b]).filter((e) => e.port).map((e) => e.device + "|" + e.port));
   const gd = el("g", {}, root), gl = el("g", {}, root);
   // The × buttons go on their own top layer, so a neighbouring port, tab or cable can never cover one.
@@ -557,6 +546,7 @@ function drawInto(root, ui) {
     const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id && !sel.port ? " sel" : ""), "data-dev": d.id,
       transform: `translate(${d.x},${d.y})` }, gd);
     el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
+    hardware(g, d, w, h);
     const lines = valueLines(d);
     // One rule across the top, the same as every read-it box: the device's VLAN color, or amber when it has no single VLAN.
     el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : ACC["--acc"] }, g);
@@ -564,7 +554,7 @@ function drawInto(root, ui) {
       const tx = w - SW_TEXT_W + 6;
       el("line", { x1: tx - 14, y1: 14, x2: tx - 14, y2: h - 14, class: "d-div" }, g);
       text(g, tx, 30, "d-name", d.name, "start");
-      lines.forEach((s, i) => text(g, tx, 52 + i * 19, "d-val", s, "start"));
+      lines.forEach((s, i) => text(g, tx, 52 + i * 19, "d-val" + (s.grey ? " plan" : ""), String(s), "start"));
       for (const p of d.ports) {
         const r = portRect(d, p.name), [mode, vl] = portMode(p), on = connected.has(d.id + "|" + p.name);
         const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : "") + (ui && isPort(d.id, p.name) ? " psel" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id, tabindex: 0, role: "button", "aria-label": [p.name, ...portMode(p), on ? "cable connected" : "no cable"].filter(Boolean).join(", ") } : {}) }, g);
@@ -586,12 +576,12 @@ function drawInto(root, ui) {
     const dv = devVlan(d);
     if (dv) {
       g.setAttribute("data-vl", dv);
-      const pw = 16 + dv.length * 7.5;
-      el("rect", { x: w - pw - 10, y: 14, width: pw, height: 17, fill: vtext(dv) }, g);
-      text(g, w - pw / 2 - 10, 26.5, "d-vpill", dv, "middle");
+      const pw = 16 + dv.length * 7.5, w0 = w, inset = { pi: 34, laptop: 6 }[d.kind] || 0;
+      el("rect", { x: w0 - inset - pw - 10, y: d.kind === "pi" ? 9 : 16, width: pw, height: 17, fill: vtext(dv) }, g);
+      text(g, w0 - inset - pw / 2 - 10, d.kind === "pi" ? 21.5 : 28.5, "d-vpill", dv, "middle");
     }
-    text(g, w / 2, alone ? h / 2 + 6 : 30, "d-name", d.name, "middle");
-    lines.forEach((s, i) => text(g, w / 2, 53 + i * 19, "d-val", s, "middle"));
+    text(g, w / 2, alone ? (h - faceOf(d)) / 2 + 6 : 30, "d-name", d.name, "middle");
+    lines.forEach((s, i) => text(g, w / 2, 53 + i * 19, "d-val" + (s.grey ? " plan" : ""), String(s), "middle"));
     if (d.kind === "hypervisor") {
       let y = 44 + lines.length * 19 + (lines.length ? 8 : 0) + 2;
       for (const v of vmsOf(d.id)) {
@@ -603,7 +593,7 @@ function drawInto(root, ui) {
         const det = [v.vlanTag ? "tag " + v.vlanTag : "", withPrefix(v.address, v.mask) || (v.dhcp ? "DHCP" : "")].filter(Boolean).join("  ");
         text(vg, 24, y + (det ? 17 : 26), "d-vmname", v.name, "start");
         if (v.hostname) text(vg, w - 22, y + (det ? 17 : 26), "d-vmhost", v.hostname, "end");
-        if (det) text(vg, 24, y + 34, "d-val", det, "start");
+        if (det) text(vg, 24, y + 34, "d-val" + (planned(v.id, v) ? " plan" : ""), det, "start");
         y += VM_H + 6;
       }
     }
@@ -642,10 +632,65 @@ function drawInto(root, ui) {
     r.ends.forEach((a) => plug(g, a, wifi, lv));
     if (ui) el("path", { d: path, class: "hit" }, g);
   }
+  drawLogo(root, ui);
   if (ux.length) { const gu = el("g", { class: "unplugs" }, root); for (const a of ux) unplugBtn(gu, ...a); }
-  // The key sits under the logo, on screen and in exports.
-  ["Straight: cable.  Wave: Wi-Fi.", "Arrows: who starts a connection."].forEach((s, i) => text(root, colX(4), 172 + i * 19, "d-sub", s));
+  // The key sits at the top of the last column, on screen and in exports.
+  ["Straight: cable.  Wave: Wi-Fi.", "Arrows: who starts a connection.", ...(anyPlanned() ? ["Grey address: planned, not in place."] : [])].forEach((s, i) => text(root, colX(4) + 20, 50 + i * 19, "d-sub", s));
   drawLegend(root, ui);
+}
+// The logo sits on the free right side of the switch, like a nameplate. With no logo, the space offers an upload on screen,
+// and exports leave the space empty.
+function drawLogo(root, ui) {
+  const sw = dev("sw"), { w, h } = boxSize(sw), lw = 190, lh = Math.min(120, h - 30), x = sw.x + w - lw - 20, y = sw.y + 4 + (h - 4 - lh) / 2, logo = doc.meta.logo;
+  if (!logo && !ui) return;
+  const g = el("g", ui ? { "data-logo": "1", class: "logo-slot" + (logo ? "" : " empty"), tabindex: 0, role: "button", "aria-label": logo ? "Company logo. Select to change or remove the logo." : "Upload logo PNG or JPG" } : {}, root);
+  if (logo) { el("image", { href: logo, x, y, width: lw, height: lh, preserveAspectRatio: "xMidYMid meet", class: "d-logo" }, g); if (ui) el("rect", { x: x - 6, y: y - 4, width: lw + 12, height: lh + 8, class: "logo-hit" }, g); return; }
+  el("rect", { x, y, width: lw, height: lh, class: "logo-ph" }, g);
+  text(g, x + lw / 2, y + lh / 2 - 2, "logo-ph-t", "Upload logo", "middle"); text(g, x + lw / 2, y + lh / 2 + 17, "logo-ph-s", "PNG or JPG", "middle");
+}
+// ---- hardware outlines: each device drawn as a plain front view of the model in the rack, with no brand marks.
+const FACE = 34;   // height of a rack unit's front panel, at the bottom of the hypervisor and the NAS
+const LID = 12;    // height of a laptop's base, below its screen
+const faceOf = (d) => (["hypervisor", "nas"].includes(d.kind) ? FACE : d.kind === "pi" ? 24 : 0);
+function hardware(g, d, w, h) {
+  const R = (x, y, ww, hh, c = "d-hw") => el("rect", { x, y, width: ww, height: hh, class: c }, g), P = (p, c = "d-hw line") => el("path", { d: p, class: c }, g), O = (cx, cy, r, c = "d-hw") => el("circle", { cx, cy, r, class: c }, g);
+  // Rack ears, with the mounting holes
+  const ears = (y, hh) => [-15, w].forEach((x) => { R(x, y, 15, hh); [y + 9, y + hh - 9].forEach((cy) => R(x + 4, cy - 2.5, 7, 5, "d-hw hole")); });
+  if (d.kind === "laptop") {
+    P(`M8,12H${w - 8}V${h - 8}H8Z`);                                              // the screen inside its frame
+    P(`M-12,${h}H${w + 12}L${w + 4},${h + LID}H-4Z`, "d-hw");                      // the base, seen from the front
+    P(`M${w / 2 - 22},${h}h44l-4,4h-36z`);                                       // the notch for a finger
+  } else if (d.kind === "switch") {
+    ears(0, h);
+  } else if (d.kind === "firewall") {
+    // A small desktop unit with three antennas, feet and a row of status lights
+    for (const [x, tilt] of [[w - 150, -7], [w - 100, 0], [w - 50, 7]]) { P(`M${x - 4},0L${x - 3 + tilt},-38h6L${x + 4},0Z`, "d-hw"); R(x - 7, -7, 14, 7); }
+    R(w - 60, h, 26, 5); R(150, h, 26, 5);
+    for (let i = 0; i < 5; i++) R(w - 92 + i * 14, 18, 8, 4, "d-hw hole");
+  } else if (d.kind === "isp") {
+    // A rack: two rails with their holes
+    for (const x of [8, w - 22]) { P(`M${x},12V${h - 8}M${x + 14},12V${h - 8}`); for (let y = 17; y < h - 14; y += 11) if (!(x < 20 && y > h - 22)) R(x + 4.5, y, 5, 5, "d-hw hole"); }
+  } else if (d.kind === "nas") {
+    // One rack unit with four drive bays side by side
+    const y = h - FACE; R(0, y, w, FACE); ears(y, FACE);
+    const bw = (w - 34) / 4;
+    for (let i = 0; i < 4; i++) { const x = 6 + i * bw; R(x, y + 6, bw - 4, FACE - 12, "d-hw bay"); P(`M${x + 7},${y + 12}H${x + bw - 18}M${x + 7},${y + 17}H${x + bw - 18}M${x + 7},${y + 22}H${x + bw - 18}`); O(x + bw - 11, y + FACE / 2, 2, "d-hw hole"); }
+    O(w - 14, y + FACE / 2, 5); O(w - 14, y + FACE / 2, 1.6, "d-hw hole");
+  } else if (d.kind === "hypervisor") {
+    // One rack unit behind a honeycomb bezel, with the control panel at the left
+    const y = h - FACE; R(0, y, w, FACE); ears(y, FACE);
+    O(12, y + 11, 4); R(8.500, y + 20, 7, 7, "d-hw hole");
+    let p = ""; const r = 6.2, dx = r * Math.sqrt(3);
+    for (let row = 0; row < 3; row++) for (let x = 32 + (row % 2) * dx / 2; x < w - 10; x += dx) { const cy = y + 7.5 + row * r * 1.5; p += "M" + [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 6 + k * Math.PI / 3; return (x + (r - 0.8) * Math.cos(a)).toFixed(1) + "," + (cy + (r - 0.8) * Math.sin(a)).toFixed(1); }).join("L") + "Z"; }
+    P(p);
+  } else if (d.kind === "pi") {
+    // A bare board: corner holes, the pin header along one side, the chip, and the USB ports past the edge
+    [[12, 16], [w - 26, 16], [12, h - 12], [w - 26, h - 12]].forEach(([x, y]) => { O(x, y, 4.500); });
+    R(33, h - 21, 154, 16);
+    let p = ""; for (let i = 0; i < 20; i++) for (const y of [h - 17, h - 10]) p += `M${38 + i * 7.400},${y}h2.600v2.600h-2.600z`; P(p, "d-hw pins");
+    R(w - 12, 14, 22, Math.max(18, (h - 34) / 2 - 2)); R(w - 12, 18 + (h - 34) / 2, 22, Math.max(18, (h - 34) / 2 - 2));
+    P(`M${w - 6},19h10M${w - 6},${23 + (h - 34) / 2}h10`);
+  }
 }
 // Wi-Fi is drawn as a radio wave that travels from the device that starts the connection. The wave narrows at both ends to meet
 // the plugs. The path is redrawn on every frame while the animation runs, and stands still in exports.
@@ -700,8 +745,8 @@ function unplugBtn(g, cx, cy, devId, port, label) {
 function drawLegend(root, ui) {
   const vs = vlansInUse();
   if (!vs.length) return;
-  // Under the logo, in the fifth column, below the one-line hint.
-  const x = colX(4), y0 = 36 + 110 + 78, step = vs.length > 9 ? 17 : 21;
+  // In the fifth column, below the key.
+  const x = colX(4) + 20, y0 = anyPlanned() ? 127 : 108, step = vs.length > 9 ? 17 : 21;
   const g = el("g", { class: "legend" }, root);
   text(g, x, y0, "d-legh", "VLANs", "start");
   vs.forEach((v, i) => {
@@ -719,11 +764,11 @@ function renderSvg() {
   svg.classList.toggle("armed", !!armed);
   if (armed) { svg.querySelector(`[data-dev="${armed.device}"]`)?.classList.add("src"); [...svg.querySelectorAll(`[data-pdev="${armed.device}"]`)].find((n) => !armed.port || n.dataset.port === armed.port)?.classList.add("arm"); }
   if (view === "table") renderTable();
-  const gx = colX(4);
+  const gx = colX(4) + 20;
   const tips = hasContent() ? []
     : ["To add a cable, select a port,", "then a port on another device.", "", "To enter settings, select", "a device."];
   const g = el("g", {}, svg);
-  tips.forEach((s, i) => text(g, gx, 228 + i * 22, "ghint", s));
+  tips.forEach((s, i) => text(g, gx, (anyPlanned() ? 127 : 108) + i * 22, "ghint", s));
 }
 
 // ------------------------------------------------------------------ canvas interaction
@@ -744,7 +789,6 @@ function dropTarget(e, from) {
   return { device: d.id, port: portsFor(d).length ? best.dataset.port : "", node: best };
 }
 function logoClick() {
-  if (HOST) { HOST.gotoCover?.(); return; }   // in the Report Builder the logo is added once, on the Team Log cover
   if (!doc.meta.logo) { $("logofile").click(); return; }
   ask("Company logo", [h("img", { src: doc.meta.logo, alt: "Your company logo", class: "logoprev" })],
     [["Cancel"], ["Remove logo", () => { delete doc.meta.logo; commit(); renderAll(); }, "danger"], ["Change logo", () => $("logofile").click(), "primary"]]);
@@ -913,6 +957,7 @@ function inp(obj, key, { kind, ph, label } = {}) {
       let s = e.target.value.trim();
       if (kind === "ip" && s.includes("/") && "mask" in obj) { const [a, p] = s.split("/"); if (isIP(a) && maskToPrefix(p) !== null) { obj.mask = maskToPrefix(p); s = a; } }
       if (kind === "mask" && maskToPrefix(s) !== null) s = maskToPrefix(s);
+      if (key === "vlan" && "address" in obj && !obj.address) { const p = rackNo() && planFor("sw|VLAN " + vnum(s), rackNo()); if (p?.ip) { putPlan(obj, p); setTimeout(rerenderForms, 0); } }
       set(s, true); e.target.value = kind === "list" ? (obj[key] || []).join(", ") : obj[key];
       check(s); commit(); renderSvg(); if (kind === "ip" && "mask" in obj) rerenderForms();
     } });
@@ -1033,11 +1078,12 @@ function help() {
     sec("Zoom"),
     h("p", {}, "To zoom, scroll over the diagram or move the slider beside the diagram. To move around a zoomed diagram, drag an empty area. To see the whole diagram again, select the percentage."),
     sec("Your logo"),
-    h("p", {}, HOST ? "You can add or change your logo on the Team Log cover." : "Select Upload logo in the top corner of the diagram and choose a PNG or JPG. Select your logo again to change or remove it."),
+    h("p", {}, "Select Upload logo on the switch and choose a PNG or JPG. To change or remove the logo, select it. The Team Log cover shows the same logo, and you can also upload the logo there."),
     sec("Save and share"),
     h("p", {}, "The diagram is saved in your team file and appears in every Cyber Hub export. To export a picture, or to send a view-only link, select File at the top of the page."),
     sec("The addressing plan"),
-    h("p", {}, "The Planned column in the Addressing table shows the addressing plan for your rack. Entries that differ from the plan are marked in amber. The diagram and the exports show only your own entries."),
+    h("p", {}, "Enter your rack number on the Team Log cover, and the diagram fills in the planned address of each interface. A grey address is planned: it turns black when you connect the cable or enter a hostname. A VLAN interface gets its planned address when you enter its VLAN number. Entries that differ from the plan are marked in amber in the Addressing table."),
+    h("p", {}, "Gateways are not filled in. Use the VLAN plan to find the gateway for each device."),
     h("p", { class: "muted" }, "The table checks your entries, not the devices. Test every connection on the rack."),
   ], [["Close"]]);
 }
@@ -1153,16 +1199,43 @@ function planFor(key, r) {
   if (p.dhcp) return { dhcp: true, text: "DHCP, " + fillR(p.dhcp, r) };
   return { ip: fillR(p[0], r), prefix: String(p[1]), gw: p[2] ? fillR(p[2], r) : "", text: fillR(p[0], r) + "/" + p[1] };
 }
+// The planned addresses are filled in for the team once the rack number is on the Team Log cover (Gabriel's call, Dec 23 2026).
+// Gateways are left for the team to work out, and a VLAN interface gets its address when the team creates the interface.
+// The rack number used is kept in doc.meta.planRack, so an address the team clears stays cleared, and a corrected rack
+// number updates only the entries that still match the old plan.
+const FIXED = [["isp|Uplink", () => dev("isp")], ...FW_IFS.map((n, i) => ["fw|" + n, () => dev("fw").interfaces[i]]), ["sw|OOB", () => dev("sw").oob], ...["hv", "vmweb", "vmftp", "vmscan", "nas", "admin", "pi", "lap", "isplap", "guest"].map((id) => [id, () => dev(id)])];
+const sameAsPlan = (o, p) => !!p && (p.dhcp ? !!o.dhcp && !o.address : o.address === p.ip && String(o.mask) === p.prefix);
+const putPlan = (o, p) => { if (p.dhcp) o.dhcp = true; else { o.address = p.ip; o.mask = p.prefix; } };
+function fillPlan() {
+  const now = rackNo(), was = doc.meta.planRack || "";
+  if (!now || now === was) return false;
+  for (const [key, get] of FIXED) { const o = get(), blank = !o.address && !o.mask && !o.dhcp; if (was ? sameAsPlan(o, planFor(key, was)) : blank) { putPlan(o, planFor(key, now)); if (blank) (doc.meta.planKeys ||= []).push(key); } }
+  if (was) for (const s of dev("sw").svis) if (sameAsPlan(s, planFor("sw|VLAN " + vnum(s.vlan), was))) putPlan(s, planFor("sw|VLAN " + vnum(s.vlan), now));
+  doc.meta.planRack = now; return true;
+}
+// A filled-in address stays grey in the drawing until the team puts the device in place: a cable on the interface, a hostname,
+// or a VLAN tag on a VM. An address the team typed itself is never grey.
+function planned(key, o, port) {
+  const r = doc.meta.planRack; if (!r || !doc.meta.planKeys?.includes(key) || !sameAsPlan(o, planFor(key, r))) return false;
+  const [id] = key.split("|"), d = dev(id);
+  if (id === "sw") return !d.svis.length && !d.ports.some((p) => p.mode) && !doc.links.some((l) => l.a.device === "sw" || l.b.device === "sw");
+  if (d.kind === "vm") return !d.hostname && !d.vlanTag;
+  if (d.kind !== "firewall" && d.hostname) return false;
+  return !doc.links.some((l) => [l.a, l.b].some((e) => e.device === id && (!port || e.port === port)));
+}
+const plannedKeys = () => FIXED.filter(([key, get]) => planned(key, get(), key.startsWith("fw|") ? key.slice(3) : "")).map(([key]) => key);
+const anyPlanned = () => plannedKeys().length > 0;
 // Which cells differ from the plan. Only entries the team has made are compared.
 function planDiffs(row, plan) {
   const out = {};
+  // A gateway is checked only against the device's own subnet. The plan's gateway is never shown.
+  if (row.gw && row.o?.address && isIP(row.gw.trim()) && maskToPrefix(row.o.mask) !== null && !inSub(row.gw.trim(), row.o.address, row.o.mask)) out.gw = "subnet";
   if (!plan || !rackNo()) return out;
   const o = row.o || {};
   if (plan.dhcp) { if (o.address && !o.dhcp) out.ip = plan.text; return out; }
   if (o.dhcp && !o.address) out.ip = plan.text;
   if (o.address && o.address.trim() !== plan.ip) out.ip = plan.text;
   if (o.address && o.mask && String(o.mask).replace("/", "").trim() !== plan.prefix) out.mask = "/" + plan.prefix + " (" + prefixToMask(plan.prefix) + ")";
-  if (row.gw && plan.gw && row.gw.trim() !== plan.gw) out.gw = plan.gw;
   return out;
 }
 function addressRows() {
@@ -1171,7 +1244,7 @@ function addressRows() {
   const mask = (o) => (o.address && o.mask ? prefixToMask(o.mask) : "");
   const add = (d, iface, vlan, o, gw, key) => {
     const row = { d, o, host: d.hostname || "", iface, vlan: vlan || "", ip: ip(o), mask: mask(o), gw: gw || "", plan: planFor(key, r) };
-    row.diff = planDiffs(row, row.plan);
+    row.diff = planDiffs(row, row.plan); row.pend = key in PLAN && planned(key, o, d.kind === "firewall" ? iface : "");
     R.push(row);
   };
   const isp = dev("isp"), fw = dev("fw"), sw = dev("sw");
@@ -1235,16 +1308,18 @@ function renderTable() {
   const planCell = (r) => {
     if (!r.plan) return dash("");
     const t = h("span", { class: "plan" + (rk ? "" : " pattern") + (r.plan.none ? " none" : "") }, r.plan.text);
-    return r.plan.gw ? [t, h("span", { class: "plan-gw" }, "gateway " + r.plan.gw)] : t;
+    return t;
   };
   const flagged = (v, d) => d ? h("span", { class: "differs", title: "The plan says " + d }, v || "—", h("span", { class: "sr" }, ". Differs from the plan, which says " + d)) : dash(v);
   const at = tableEl("Addressing table", ["Device", "Hostname", "Interface", "VLAN", "Planned", "IP address", "Subnet mask", "Default gateway"], A,
     (r, first) => [first ? r.d.name : "", first && r.d.kind !== "isp" ? dash(r.host) : "", r.iface, vpill(r.vlan), planCell(r),
-      flagged(r.ip, r.diff.ip), flagged(r.mask, r.diff.mask), flagged(r.gw, r.diff.gw)], (r) => r.d.id, "addr");
+      r.pend ? h("span", { class: "pend" }, r.ip) : flagged(r.ip, r.diff.ip), r.pend ? h("span", { class: "pend" }, r.mask || "—") : flagged(r.mask, r.diff.mask),
+      r.diff.gw ? h("span", { class: "differs", title: "This gateway is outside the device's subnet" }, r.gw, h("span", { class: "sr" }, ". This gateway is outside the device's subnet")) : dash(r.gw)], (r) => r.d.id, "addr");
   const nd = A.reduce((n, r) => n + Object.keys(r.diff).length, 0);
   const planNote = !HOST ? null
     : !rk ? h("p", { class: "plannote" }, "To see the plan for your rack, enter your rack number on the Team Log cover.")
     : nd ? h("p", { class: "plannote warn" }, `${nd} ${nd === 1 ? "entry differs" : "entries differ"} from the plan, marked in amber. Check the setting on the device. If the device is wrong, correct the device. If the diagram is wrong, correct the diagram.`)
+    : A.some((r) => r.pend) ? h("p", { class: "plannote" }, "A grey address is planned for your rack. The address turns black when you connect the cable or enter a hostname. Gateways are not planned here: use the VLAN plan to find them.")
     : h("p", { class: "plannote" }, "Every entry matches the plan. The table does not check the devices, so test each connection on the rack.");
   const ct = C.length ? tableEl("Connections", ["Device", "Port", "Connects to", "Port", "Mode", "VLANs"], C,
     (r, first) => [r.A.name, dash(r.pa), r.B.name, dash(r.pb), dash(r.mode), r.vl.length ? h("span", {}, r.vl.map((v) => vpill(v)), r.vl.length > 1 ? h("span", { class: "muted" }, " " + r.vlans) : null) : dash(r.vlans)], (r) => r.A.id + r.pa, "conn")
@@ -1352,9 +1427,9 @@ async function exportPng() {
 window.rbPNG = async () => { const c = await renderPng(); return c.toDataURL("image/png"); };
 window.rbShareURL = shareURL;
 window.rbFlow = (a, ap, b, bp) => linkFlow({ a: { device: a, port: ap }, b: { device: b, port: bp } });   // for test/motion.js
-window.rbDoc = () => JSON.parse(JSON.stringify(doc));
+window.rbDoc = () => forHost();
 window.rbHasContent = () => hasContent(doc);
-function hostLoad() { doc = normalize(HOST.load() || blankDoc()); sel = null; assignVlanColors(); hist = [snapshot()]; hi = 0; renderAll(); updateButtons(); }
+function hostLoad() { doc = normalize(HOST.load() || blankDoc()); sel = null; assignVlanColors(); const filled = fillPlan(); hist = [snapshot()]; hi = 0; if (filled) save(); renderAll(); updateButtons(); }
 window.rbReload = () => { if (HOST) hostLoad(); };
 const fileBase = () => ((doc.meta.company || "network").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "network") + "-diagram-" + new Date().toISOString().slice(0, 10);
 function download(blob, name) { const a = h("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -1385,7 +1460,8 @@ $("logofile").addEventListener("change", async (e) => {
   const f = e.target.files[0]; e.target.value = "";
   if (!f) return;
   let d = null;
-  try { d = await readLogo(f); } catch {}
+  // Inside the Report Builder, the logo is cleaned up the same way as on the Team Log cover.
+  try { d = HOST?.readLogo ? await HOST.readLogo(f) : await readLogo(f); } catch (x) { if (HOST) { toast(x.message); return; } }
   if (!d) { toast("That file cannot be used as a logo. Choose a PNG or JPG image."); return; }
   doc.meta.logo = d; commit(); renderAll(); toast("Your logo has been added.");
 });
@@ -1416,8 +1492,8 @@ requestAnimationFrame(waveFrame);
 $("b-motion").onclick = () => setStill(!still, true);
 setStill(still);
 $("b-print").onclick = () => { setView("canvas"); setTimeout(() => print(), 50); };
-$("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This removes every cable and setting."), h("p", { class: "muted" }, "Select Undo to restore the diagram. Earlier versions are also in History.")],
-  [["Cancel"], ["Reset", () => { zoomFit(); const co = doc.meta.company, lg = doc.meta.logo; doc = blankDoc(); doc.meta.company = co; if (lg) doc.meta.logo = lg; sel = null; sharedJSON = null; commit(); renderAll(); }, "danger"]]);
+$("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This removes every cable and setting. The planned addresses for your rack return."), h("p", { class: "muted" }, "Select Undo to restore the diagram. Earlier versions are also in History.")],
+  [["Cancel"], ["Reset", () => { zoomFit(); const co = doc.meta.company, lg = doc.meta.logo; doc = blankDoc(); doc.meta.company = co; if (lg) doc.meta.logo = lg; fillPlan(); sel = null; sharedJSON = null; commit(); renderAll(); }, "danger"]]);
 $("company").addEventListener("input", (e) => { doc.meta.company = e.target.value; });
 $("company").addEventListener("change", commit);
 document.addEventListener("keydown", (e) => {

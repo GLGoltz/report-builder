@@ -43,12 +43,12 @@ const fs = require('fs');
   // the rack number fills the diagram's addressing plan, and entries that differ are flagged
   if (await p.isVisible('.step:has-text("Rack sheet")')) errs.push('rack sheet should be gone');
   await p.fill('input[placeholder="1 to 8"]', '4');
-  await p.evaluate(() => { doc.diagram.devices.find(d => d.id === 'vmweb').gateway = '10.4.40.254'; commit(); });
+  await p.evaluate(() => { doc.diagram.devices.find(d => d.id === 'vmweb').gateway = '10.4.10.254'; commit(); });
   await p.click('[data-tab=diagram]'); await p.waitForTimeout(400); await fr.locator('#t-table').click(); await p.waitForTimeout(200);
   const pl = await fr.locator('table.addr').evaluate((tb) => { const rows = [...tb.querySelectorAll('tbody tr')];
     const web = rows.find(r => r.textContent.includes('10.4.40.10/24'));
     return [rows.length, !!web, web ? web.querySelectorAll('.differs').length : -1, tb.querySelector('.plan.pattern') ? 'pattern' : 'filled', document.querySelector('.plannote').textContent.slice(0, 20)]; });
-  if (pl[1] !== true || pl[2] !== 1 || pl[3] !== 'filled' || !pl[4].startsWith('1 entry differs')) errs.push('addressing plan ' + pl); else t('addressing plan filled for rack 4, gateway mismatch flagged ' + pl);
+  if (pl[1] !== true || pl[2] !== 1 || pl[3] !== 'filled' || !pl[4].startsWith('1 entry differs')) errs.push('addressing plan ' + pl); else t('addressing plan filled for rack 4, gateway outside the subnet flagged ' + pl);
   await fr.locator('#t-canvas').click();
   await p.evaluate(() => { doc.diagram.devices.find(d => d.id === 'vmweb').gateway = '10.4.40.1'; commit(); });
   await p.click('[data-tab=log]');

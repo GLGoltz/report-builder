@@ -240,14 +240,14 @@ window.rbDiagram = {
   rack() { return rackNum(); },
   backup() { backupNow(); },
   stdColors() { return !!doc.meta.stdColors; },
-  gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here. The diagram uses the same logo."); },
+  async readLogo(file) { return (await readLogoX(file, false)).data; },
   // A team that hasn't drawn anything yet still gets its company name and logo on the diagram.
   load() { const d = doc.diagram ? JSON.parse(JSON.stringify(doc.diagram)) : { v: 2, devices: [], links: [], meta: {} };
     d.meta = { ...(d.meta || {}), company: doc.meta.company || "" }; if (doc.meta.logo) d.meta.logo = doc.meta.logo; else delete d.meta.logo; return d; },
   save(d) {
     doc.diagram = d;
     if (typeof d.meta?.company === "string" && d.meta.company) doc.meta.company = d.meta.company;
-    doc.meta.logo = d.meta?.logo || "";
+    if ((d.meta?.logo || "") !== doc.meta.logo) { doc.meta.logo = d.meta?.logo || ""; renderBrand(); applyAccent(doc.meta.logo, doc.meta.stdColors); }
     commit(); return !saveFailed;
   },
 };
@@ -337,16 +337,16 @@ function readLogoX(file, raw = false) {
   });
 }
 function diagramAddressing(d) {
-  const rows = [];
+  const rows = [], skip = new Set(d?.meta?.planned || []);   // planned addresses that are not in place yet
   if (!d || !Array.isArray(d.devices)) return rows;
-  const add = (dev, host, ifn, vlan, a, m, gw) => { if (a) rows.push({ device: dev, hostname: host || "", iface: ifn, vlan: vlan || "", address: a, mask: m || "", gateway: gw || "" }); };
+  const add = (dev, host, ifn, vlan, a, m, gw, key) => { if (a && !skip.has(key)) rows.push({ device: dev, hostname: host || "", iface: ifn, vlan: vlan || "", address: a, mask: m || "", gateway: gw || "" }); };
   for (const x of d.devices) {
-    if (x.kind === "firewall") (x.interfaces || []).forEach((i) => add(x.name, x.hostname, i.name, "", i.address, i.mask, ""));
+    if (x.kind === "firewall") (x.interfaces || []).forEach((i) => add(x.name, x.hostname, i.name, "", i.address, i.mask, "", "fw|" + i.name));
     else if (x.kind === "switch") {
-      if (x.oob) add(x.name, x.hostname, "OOB", "", x.oob.address, x.oob.mask, "");
+      if (x.oob) add(x.name, x.hostname, "OOB", "", x.oob.address, x.oob.mask, "", "sw|OOB");
       (x.svis || []).forEach((s) => add(x.name, x.hostname, "VLAN " + (s.vlan || "?"), s.vlan, s.address, s.mask, ""));
-    } else if (x.kind === "isp") add(x.name, "", "Uplink", "", x.address, x.mask, "");
-    else add(x.name, x.hostname, x.kind === "vm" ? "net0" : "NIC", x.vlanTag || "", x.dhcp ? "DHCP" : x.address, x.mask, x.gateway);
+    } else if (x.kind === "isp") add(x.name, "", "Uplink", "", x.address, x.mask, "", "isp|Uplink");
+    else add(x.name, x.hostname, x.kind === "vm" ? "net0" : "NIC", x.vlanTag || "", x.dhcp ? "DHCP" : x.address, x.mask, x.gateway, x.id);
   }
   return rows;
 }

@@ -18,6 +18,12 @@ The diagram is graded once, as the SSP diagram in Cyber Hub 13. It is also a tro
 
 ## 2. Hard rule: the app never supplies answers
 
+**Exception (Gabriel, Dec 23 2026): planned addresses.** Once the rack number is on the cover, the diagram fills in the planned
+address and mask of each interface (`fillPlan`), shown in grey italics until the device has a cable, a hostname or a VLAN tag.
+An SVI gets its address when the team enters its VLAN number. Gateways are never filled in or shown, because choosing the
+gateway is the learning; the table flags only a gateway outside the device's own subnet. `meta.planRack` keeps the rack number
+used, so a cleared address stays cleared and a corrected rack number updates only untouched addresses. Test: `test/plan.js`.
+
 This rule outranks every feature below. If a feature can't be built without breaking it, drop the feature.
 
 1. **Everything drawn comes from what the team typed.** The one exception (Gabriel's decision, Nov 24 2026) is the
@@ -75,7 +81,7 @@ One JSON document, with a `v` (schema version) field. Everything is optional so 
   firewall is wireless (drawn as a wave that travels away from the laptop).
 - **meta**: `company`, `updated`, and optional `logo`: a small data URL (PNG, JPEG or WebP, at most 40,000 characters),
   shrunk on upload to about 300 by 160 pixels so the share link stays short. Drawn in the diagram's top-right corner and in
-  Export PNG. With no logo, that corner shows an "Upload logo" placeholder on screen only (exports leave it empty);
+  Export PNG. The logo is on the right side of the core switch, and can be uploaded there or on the Team Log cover. With no logo, that space shows an "Upload logo" placeholder on screen only (exports leave it empty);
   selecting the logo offers Change and Remove. Reset diagram keeps the company name and the logo.
 - **Mask fields** store the prefix length alone, such as `24`. The field shows a fixed `/` in front of the box, and a typed
   `/24` or dotted mask is converted to the prefix.
@@ -96,7 +102,7 @@ format hint for something that isn't an address. A format hint is not an answer.
   A click on a switch port or a firewall interface opens that port alone, with a button up to the whole device.
   The drawing fits the space beside the panel. A slider on the left, scroll, pinch, + and - zoom; a drag on an empty area moves a zoomed drawing.
 - **Grid layout.** The drawing sits on a five-column grid (240-unit columns, 40-unit gaps, 40-unit margins): the
-  provider and firewall span two columns, the Internet and guest laptops sit in the fourth, the logo, key and VLAN
+  provider and firewall span two columns, the Internet and guest laptops sit in the fourth, the key and VLAN
   list in the fifth, the switch spans all five, and each host takes one column. Rows are 64 units apart. The SVG
   scales to fit the space left on screen (width and height), so there's nothing to scroll down to 420px of height.
   Phones keep a sideways scroll instead, so the text stays readable.
@@ -296,3 +302,9 @@ Every stopping message in these tests must also pass the section 2 review.
 - **Unplug buttons.** Every port with a cable shows a small ×; selecting it removes that cable (Undo restores it).
 - **Motion.** CSS only, off under prefers-reduced-motion, never in exports: a short fade-in on first load, a new cable
   draws itself in, and the cables of the selected device show traffic flowing.
+
+## Hardware outlines (Dec 23, 2026)
+
+`hardware()` draws each device as a plain front view of the lab model: rack ears on the switch (CBS350-12XT), antennas on the
+firewall (FortiWiFi 60E), a honeycomb bezel on the hypervisor (R440), four drive bays on the NAS (RS816), the pin header and USB
+ports on the Pi 3B, a screen and base on laptops, and rack rails for the ISP. No brand marks. Outlines use `.d-hw`, so exports match.

@@ -94,9 +94,10 @@ table.t input,table.t select{padding:4px 5px}
 .modal textarea{width:100%;height:110px;font:12px ui-monospace,Consolas,monospace}
 .m-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 /* drawing: these rules are also copied into PNG exports */
-.d-box{fill:#f6f6f4;stroke:#d5d5d2;stroke-width:1}
+.d-box{fill:#f6f6f4;stroke:#8a8a86;stroke-width:1.2}
 .d-name{font:700 17px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
 .d-val{font:14px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
+.d-val.plan{fill:#7a7d82;font-style:italic}
 .d-vm{fill:#fff;stroke:#d5d5d2;stroke-width:1}
 .d-vmname{font:700 13.5px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
 .d-vmhost{font:12px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#5f6368}
@@ -118,6 +119,12 @@ table.t input,table.t select{padding:4px 5px}
 .d-div{stroke:#d5d5d2;stroke-width:1}
 .d-title{font:700 20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
 .d-sub{font:13px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#5f6368}
+/* Hardware outlines */
+.d-hw{fill:#fff;stroke:#8a8a86;stroke-width:1.2;stroke-linejoin:miter}
+.d-hw.line{fill:none;stroke:#b4b4af;stroke-width:1.1}
+.d-hw.hole{fill:#8a8a86;stroke:none}
+.d-hw.bay{fill:#f6f6f4;stroke:#8a8a86;stroke-width:1}
+.d-hw.pins{fill:#8a8a86;stroke:none}
 /* interface only, never exported */
 .dev{cursor:pointer}
 .dev.drop .d-box{stroke:var(--sel);stroke-width:3}
@@ -319,3 +326,6 @@ input.vl{border-left:6px solid var(--v)}
 #svg.armed .dev:not(.src) .port:not(.on){cursor:pointer}
 .port:focus-visible .d-port,.port:focus-visible .d-tab{stroke:var(--sel)!important;stroke-width:3.5}
 .panel .wirehint{background:#f6f6f4;border-top:2px solid var(--acc);padding:10px 14px;margin:0 0 14px}
+.logo-slot.empty .logo-ph{fill:#fff;stroke:var(--acc)}.logo-slot.empty:hover .logo-ph{fill:var(--acc-soft);stroke:var(--acc)}.logo-ph-t{fill:var(--acc-t)}
+.d-hw{pointer-events:none}
+table.topo .pend{color:#6b6e73;font-style:italic}
