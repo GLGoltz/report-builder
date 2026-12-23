@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Copy button</title>
+<style>
+/* The Copy button that the lab pages show in the black bar of a terminal block. Canvas removes scripts from its own pages, so
+   the button is a frame. The commands come from snippets.json, never from the address, so a link cannot change what is copied. */
+html,body{margin:0;height:100%;background:#1c1c1c;overflow:hidden}
+button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;margin:0;padding:0 8px;border:0;border-left:1px solid #6b6b6b;border-radius:0;background:#1c1c1c;color:#fff;font:600 14px/1 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+button:hover{background:#3a3a3a}button:active{padding-top:2px}
+button:focus-visible{outline:3px solid #ffbe3d;outline-offset:-3px}
+button.ok{color:#7be099}button.no{color:#ffb38a}
+svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{button{display:none}}
+</style></head>
+<body><button type="button" hidden></button><span class="sr" role="status"></span>
+<script>
+const SNIPPETS = {"lab-routes":{"name":"the lab route commands","lines":["$lab = Get-NetIPAddress -AddressFamily IPv4 | Where-Object IPAddress -like '10.*'","$i = $lab[0].InterfaceIndex","$g = (Get-NetRoute -InterfaceIndex $i -DestinationPrefix 0.0.0.0/0).NextHop","Set-NetIPInterface -InterfaceIndex $i -InterfaceMetric 500","Remove-NetRoute -DestinationPrefix 10.0.0.0/8, 203.0.113.0/24 -Confirm:$false -ErrorAction SilentlyContinue","New-NetRoute -DestinationPrefix 10.0.0.0/8 -InterfaceIndex $i -NextHop $g","New-NetRoute -DestinationPrefix 203.0.113.0/24 -InterfaceIndex $i -NextHop $g"]},"lab-routes-remove":{"name":"the route removal commands","lines":["Remove-NetRoute -DestinationPrefix 10.0.0.0/8, 203.0.113.0/24 -Confirm:$false -ErrorAction SilentlyContinue","Get-NetIPInterface -AddressFamily IPv4 | Set-NetIPInterface -AutomaticMetric Enabled"]}};
+const b = document.querySelector("button"), st = document.querySelector(".sr");
+const TWO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg>', OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>';
+let s, t;
+function show(k) { b.className = k || ""; b.innerHTML = k === "ok" ? OK + "Copied" : k === "no" ? "Not copied" : TWO + "Copy"; }
+function load() { s = SNIPPETS[location.hash.slice(1)]; b.hidden = !s; if (s) b.setAttribute("aria-label", "Copy " + s.name); show(); }
+// Older browsers, and pages that do not pass on the clipboard permission.
+function older(text) { const a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); b.focus(); return ok; }
+b.addEventListener("click", async () => {
+  const text = s.lines.join("\r\n") + "\r\n"; let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch (e) { ok = older(text); }
+  show(ok ? "ok" : "no"); st.textContent = ok ? "Copied" : "Not copied. Select the text and copy it.";
+  clearTimeout(t); t = setTimeout(() => { show(); st.textContent = ""; }, 2500);
+});
+addEventListener("hashchange", load); load();
+</script></body></html>

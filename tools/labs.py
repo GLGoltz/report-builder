@@ -26,3 +26,8 @@ out.insert(1, grab("01", "Cyber Hub 01: Switch Provisioning", goal1.build))
 dest = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "labs.json")
 json.dump(out, open(dest, "w"), indent=1)
 print("labs.json:", len(out), "Cyber Hubs")
+# The commands behind each Copy button on the lab pages (components.codeblock with copy=...).
+import pages_ref
+for page in pages_ref.REF_PAGES: page[-1]()
+json.dump(components.SNIPPETS, open(os.path.join(os.path.dirname(dest), "snippets.json"), "w"), indent=1)
+print("snippets.json:", len(components.SNIPPETS), "Copy buttons")

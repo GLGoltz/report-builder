@@ -7,6 +7,7 @@ Live at https://glgoltz.github.io/report-builder/
 - **Build:** `node build.mjs` writes `index.html` and `diagram.html` (the Diagram tab, from `src/diagram/`). Commit them.
 - **Course data:** `labs.json` holds each Cyber Hub's think questions and deliverables. Regenerate it from the course
   pages with `python3 ../report-builder/tools/labs.py`, run from the cyber-hub repo.
+- `copy.html` is the Copy button that the lab pages show in terminal blocks. `build.mjs` builds it from `src/copy.html` and `snippets.json`, which `tools/labs.py` writes.
 - **Saving:** IndexedDB in the browser, a version history, an optional automatic backup file (Chrome and Edge), and
   team files (`.cyberhub`) the team keeps in Google Drive. Nothing is sent to a server, and there are no accounts.
 - **Hard rule:** the app ships no answers. The only expected values are the addressing plan's patterns students already

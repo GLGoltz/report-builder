@@ -28,3 +28,7 @@ console.log("index.html", html.length, "bytes");
 const dhtml = withIcon(read("src/diagram/shell.html")).replace("{{CSS}}", () => read("src/diagram/style.css")).replace("{{JS}}", () => read("src/shared.js") + "\n" + read("src/diagram/app.js"));
 writeFileSync(join(HERE, "diagram.html"), dhtml);
 console.log("diagram.html", dhtml.length, "bytes");
+// The Copy button that the lab pages show in a terminal block. snippets.json comes from tools/labs.py.
+const chtml = read("src/copy.html").replace("/*SNIPPETS*/{}", () => JSON.stringify(JSON.parse(read("snippets.json"))).replace(/</g, "\\u003c"));
+writeFileSync(join(HERE, "copy.html"), chtml);
+console.log("copy.html", chtml.length, "bytes");

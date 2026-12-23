@@ -1,0 +1,21 @@
+{
+ "lab-routes": {
+  "name": "the lab route commands",
+  "lines": [
+   "$lab = Get-NetIPAddress -AddressFamily IPv4 | Where-Object IPAddress -like '10.*'",
+   "$i = $lab[0].InterfaceIndex",
+   "$g = (Get-NetRoute -InterfaceIndex $i -DestinationPrefix 0.0.0.0/0).NextHop",
+   "Set-NetIPInterface -InterfaceIndex $i -InterfaceMetric 500",
+   "Remove-NetRoute -DestinationPrefix 10.0.0.0/8, 203.0.113.0/24 -Confirm:$false -ErrorAction SilentlyContinue",
+   "New-NetRoute -DestinationPrefix 10.0.0.0/8 -InterfaceIndex $i -NextHop $g",
+   "New-NetRoute -DestinationPrefix 203.0.113.0/24 -InterfaceIndex $i -NextHop $g"
+  ]
+ },
+ "lab-routes-remove": {
+  "name": "the route removal commands",
+  "lines": [
+   "Remove-NetRoute -DestinationPrefix 10.0.0.0/8, 203.0.113.0/24 -Confirm:$false -ErrorAction SilentlyContinue",
+   "Get-NetIPInterface -AddressFamily IPv4 | Set-NetIPInterface -AutomaticMetric Enabled"
+  ]
+ }
+}
