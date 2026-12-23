@@ -278,15 +278,6 @@ button.big{padding:8px 14px;font-weight:600}
 .pcard.resolved .pcard-h{background:#15803d}
 /* backup reminder: the style guide's caution callout */
 #backup{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bkwarn{display:inline-flex;align-items:center;gap:10px;border-left:4px solid #d97706;background:#fffbeb;color:#b45309;padding:4px 10px;border-radius:0;font-weight:600}
-.bkwarn.red{border-color:#b91c1c;background:#fef2f2;color:#991b1b}
-.bkwarn button{font-weight:600}
-/* the backup warning pulses softly in red until the team backs up */
-.bkwarn{border-color:#b91c1c;background:#fef2f2;color:#991b1b}
-@media (prefers-reduced-motion:no-preference){
- .bkwarn{animation:bkpulse 2.4s ease-in-out infinite}
- @keyframes bkpulse{0%,100%{background:#fef2f2;box-shadow:0 0 0 0 rgba(185,28,28,0)}50%{background:#fecaca;box-shadow:0 0 0 4px rgba(185,28,28,.18)}}
-}
 
 /* welcome */
 .modal .card.wide{max-width:680px}
@@ -381,7 +372,6 @@ table.edit tbody tr:nth-child(even) td{background:var(--soft)}
 .doc .card .ch .tag{border-color:#d4d4d0;color:#3a3a38;background:#fff}
 .doc .card .ch code{color:#5c5c58}
 .doc .card{border-radius:0}
-.bkwarn{border-radius:0}
 table.edit th{background:var(--gs-th);color:var(--gs-th-text);border-bottom:2px solid var(--gs-ink)}
 
 /* Evidence and ticket card headers are light gray in Graphite, so their mono label switches from teal light to teal */
@@ -414,8 +404,11 @@ label{font-size:14px;font-weight:700}.hintline{font-size:13px}
 .brand b{font:700 24px/1.1 var(--dl);color:#1c1c1c}.brand small{font-size:13px;margin-top:2px}
 .seg{border-color:var(--form)}.seg button{min-height:42px;font-weight:600}
 .savebar{background:#fff;border-bottom:1px solid var(--line);font-size:14px}.savebar button{min-height:44px;font-size:14px;padding:6px 12px}
-.bkwarn,.bkwarn.red{border-left:0;border-top:2px solid #d55853;background:#fdeeed;color:#b63132;padding:4px 6px 4px 12px;animation:bkp 2s ease-in-out infinite}
-@keyframes bkp{0%,100%{background:#fdf6f5;box-shadow:0 0 0 0 rgba(213,88,83,0)}50%{background:#fbd9d6;box-shadow:0 0 0 5px rgba(213,88,83,.25)}}
+/* No backup: plain text beside one red button. One slow beat every 3.2 seconds, then a rest, and it holds still under the pointer. */
+.bkwarn{display:inline-flex;align-items:center;gap:12px;color:#1c1c1c;font-weight:600}
+.bkwarn button{background:#b63132;border-color:#b63132;color:#fff;padding:6px 16px;white-space:nowrap;animation:beat 3.2s ease-in-out infinite;animation-delay:var(--at,0s)}
+.bkwarn button:hover,.bkwarn button:focus-visible{animation:none;background:#962627;border-color:#962627}
+@keyframes beat{0%,60%,100%{background:#b63132;border-color:#b63132;box-shadow:0 0 0 0 rgba(182,49,50,0)}25%{background:#d03b3b;border-color:#d03b3b;box-shadow:0 0 0 4px rgba(208,59,59,.28)}}
 .menu-list button{border:0;font-weight:400;min-height:44px}.menu-list .mh{font:700 14px/1.3 var(--dl);letter-spacing:.08em;text-transform:uppercase;color:#1c1c1c}
 /* Section list: plain text, with an amber bar on the open section */
 .rail{width:252px;padding:16px 0 30px}

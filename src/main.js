@@ -11,6 +11,8 @@ const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: [
 function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
 const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
 const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
+// The line under the top bar is redrawn while the team types. This keeps the button's beat in step instead of starting over.
+const beatAt = () => `--at:-${Math.round(performance.now() % 3200)}ms`;
 // Refreshes the dots and the facts line in place, so a click that is under way is not lost.
 function refreshStatus() {
   if (state.tab === "diagram") return;
@@ -66,10 +68,10 @@ function renderSaveBar() {
   if (backupState === "on") {
     b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Automatic backup on, last written ${ago(lastBackup)}` : "Automatic backup on"));
   } else if (backupState === "paused") {
-    b.replaceChildren(h("span", { class: "bkwarn" }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
+    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, "Automatic backup is paused.", h("button", { class: "small", onclick: resumeBackup }, "Resume backups")));
   } else if (edited && (!lastBackup || age > 20 * 60e3)) {
     const msg = lastBackup ? `Last backup ${ago(lastBackup)}. Save a new team file.` : "This work has no backup. Save a team file.";
-    b.replaceChildren(h("span", { class: "bkwarn" + (age > 60 * 60e3 ? " red" : "") }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
+    b.replaceChildren(h("span", { class: "bkwarn", style: beatAt() }, msg, h("button", { class: "small", onclick: backupNow }, "Back up now")));
   } else {
     b.replaceChildren(h("span", { class: "bk ok" }, h("i"), lastBackup ? `Backed up ${ago(lastBackup)}` : "Nothing to back up yet"), lastBackup ? h("button", { class: "small", onclick: backupNow }, "Back up now") : null);
   }
