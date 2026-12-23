@@ -115,5 +115,6 @@ async function applyAccent(logo, standard, done) {
   if (accKey !== key) return;                       // a newer logo arrived while this one was loading
   ACC = v;
   for (const n in v) document.documentElement.style.setProperty(n, v[n]);
+  document.documentElement.classList.toggle("logo-colors", v !== ACC_DEFAULT);
   done?.();
 }

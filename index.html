@@ -474,6 +474,8 @@ button.primary{background:var(--acc-fill);border-color:var(--acc);color:var(--ac
 .step{grid-template-columns:22px minmax(0,1fr) auto}.step .n:empty+span{grid-column:1/3}.step[aria-current=true]{background:var(--band)}
 .dotw{display:inline-flex;align-items:center}.dot{width:12px;height:12px;border-radius:50%;border:2px solid #9d69d2;flex:none;display:inline-block}
 .dot.part{border-color:#cf630c;background:linear-gradient(90deg,#cf630c 50%,transparent 50%)}.dot.done{border-color:#20a04e;background:#20a04e}
+/* With logo colors, all three dots use the logo's color. The shape shows the status: empty, half, full. */
+.logo-colors .dot{border-color:var(--acc)}.logo-colors .dot.part{background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}.logo-colors .dot.done{background:var(--acc)}
 .dotkey{display:grid;gap:6px;margin:18px 16px 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#5f6368}.dotkey span{display:flex;align-items:center;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .req{color:#b63132}
@@ -731,6 +733,7 @@ async function applyAccent(logo, standard, done) {
   if (accKey !== key) return;                       // a newer logo arrived while this one was loading
   ACC = v;
   for (const n in v) document.documentElement.style.setProperty(n, v[n]);
+  document.documentElement.classList.toggle("logo-colors", v !== ACC_DEFAULT);
   done?.();
 }
 

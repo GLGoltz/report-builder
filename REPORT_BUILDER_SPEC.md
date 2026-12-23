@@ -203,6 +203,8 @@ Explanations go in the line under a heading, kept to one sentence where possible
 
 ## Logo and colors (Dec 23, 2026)
 
+Status dots use the logo color too (`html.logo-colors`); with standard colors they stay purple, orange and green.
+
 The team's logo and company name lead the top bar on every tab. The accent colors come from the logo (`src/shared.js`,
 used by both pages): its main color for rules, labels and tints, and its second color for the main button. A black, grey
 or white logo gets a dark slate blue. A red button keeps a deeper red than the backup warning. With no logo, the amber of
