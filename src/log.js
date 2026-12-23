@@ -39,7 +39,7 @@ function logCover() {
   drawSigns();
   return [
     h("h2", {}, "Cover and team agreement"),
-    h("div", { class: "card" },
+    h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
         field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
@@ -93,16 +93,16 @@ function logoWell() {
   draw(); return box;
 }
 
-// Counts at the top of each lab, in the color of what they count, and green when finished.
+// The line of facts at the top of each lab, in the same outlined tags the lab page uses.
 function hubTiles(l) {
-  const d = hubData(l.num), tile = (n, of, label, kind) => h("div", { class: "tile " + (of !== null && n >= of ? "done" : kind) }, h("b", {}, of === null ? String(n) : `${n} of ${of}`), h("span", {}, label));
+  const d = hubData(l.num), tag = (label, val, c) => h("span", { class: "fact" }, h("b", { class: c || "" }, label + ":"), " " + val);
   const ev = l.deliverables.filter((x) => !SEPARATE[`${l.num}-${x.n}`]), open = d.problems.filter((p) => p.status !== "resolved").length;
-  const said = d.sessions.filter((s) => (s.who || "").trim()).length;
-  return h("div", { class: "tiles", id: "tiles" },
-    h("div", { class: "tile rec" }, h("b", {}, String(said)), h("span", {}, "Sessions recorded")),
-    NO_TICKETS.includes(l.num) ? null : h("div", { class: "tile " + (open ? "open" : "rec") }, h("b", {}, String(open)), h("span", {}, "Open tickets")),
-    l.questions.length ? tile(l.questions.filter((q, i) => (d.answers[i] || "").trim()).length, l.questions.length, "Questions answered", "ask") : null,
-    ev.length ? tile(ev.filter((x) => (d.deliv[x.n]?.images || []).length).length, ev.length, "Evidence added", "ev") : null);
+  const said = d.sessions.filter((s) => (s.who || "").trim()).length, count = (n, of) => (n >= of ? `${of} of ${of}, complete` : `${n} of ${of}`);
+  return h("div", { class: "facts", id: "tiles" },
+    tag("Sessions", said),
+    NO_TICKETS.includes(l.num) ? null : tag("Open tickets", open, open ? "open" : ""),
+    l.questions.length ? tag("Questions", count(l.questions.filter((q, i) => (d.answers[i] || "").trim()).length, l.questions.length), "ask") : null,
+    ev.length ? tag("Evidence", count(ev.filter((x) => (d.deliv[x.n]?.images || []).length).length, ev.length), "ev") : null);
 }
 function logHub(l) {
   const d = hubData(l.num);
@@ -133,7 +133,7 @@ function logHub(l) {
   out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add screenshots and notes beyond the required evidence."),
     imageWell(d.shots, { prompt: "Add a screenshot", label: "Additional evidence" }), field("", d, "notes", { area: true, placeholder: "Notes" }));
   if (l.questions.length) {
-    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, h("p", { class: "boxlabel" }, "Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
+    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, boxLabel("Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
       h("p", { class: "q" }, h("span", { class: "qn" }, `Q${i + 1}`), q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
   }
   out.push(h("h3", {}, "Evidence"));
@@ -144,11 +144,10 @@ function logHub(l) {
     out.push(h("div", { class: "deliv" },
       h("header", {}, h("b", {}, h("span", { class: "evn" }, "Evidence " + String(x.n).padStart(2, "0")), x.title), h("span", {}, x.role)),
       h("div", { class: "in" },
-        h("p", { class: "kind" }, x.kind),
-        h("p", {}, x.instr),
-        x.checks.length ? h("ul", { class: "checks" }, x.checks.map(([k, v]) => h("li", {}, h("b", {}, k + ": "), v))) : null,
+        h("p", {}, h("b", {}, x.kind + ": "), x.instr),
+        x.checks.length ? h("div", { class: "grading" }, boxLabel("Grading checklist"), h("ul", { class: "checks" }, x.checks.map(([k, v]) => h("li", {}, h("b", {}, k + ": "), v)))) : null,
         sep ? (sep[0] === "link" ? field("Slides link", dv, "link", { placeholder: "https://docs.google.com/presentation/…", hint: "Before you submit, share the slides with your instructor as a Viewer." }) : h("p", { class: "note" + (sep[0] === "none" ? " warn" : "") }, sep[1]))
-            : [imageWell(dv.images, { prompt: x.kind === "Photo" ? "Add the photo" : "Add the screenshot", label: x.title })])));
+            : [imageWell(dv.images, { prompt: x.kind === "Photo" ? "Add the photo" : "Add the screenshot", label: x.title, kind: x.kind === "Photo" ? "Photo" : "Screenshot" })])));
   }
   out.push(h("div", { class: "tools" }, h("button", { class: "primary", onclick: () => exportDoc("log-hub", l.num) }, `Export Cyber Hub ${l.num} as PDF`)));
   return out;
@@ -171,7 +170,7 @@ function ticketLog(p) {
 function workLog(p, redraw) {
   const log = ticketLog(p);
   const rows = log.map((e, j) => h("div", { class: "wl-entry o-" + (e.outcome || "Untested").replace(" ", "-").toLowerCase() },
-    h("div", { class: "wl-h" }, h("b", {}, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
+    h("div", { class: "wl-h" }, h("b", { class: "boxlabel" }, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
       h("select", { "aria-label": `Entry ${j + 1} outcome`, onchange: (ev) => { e.outcome = ev.target.value; commit(); redraw(); } }, OUTCOMES.map((o) => h("option", { value: o, selected: (e.outcome || "Untested") === o ? "" : null }, o))),
       !e.hypothesis && !e.test && !e.result ? h("button", { class: "small ghost", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, "Remove") : null),
     h("div", { class: "grid3" },
@@ -187,14 +186,14 @@ function problemList(list, num) {
   const draw = () => box.replaceChildren(
     ...list.map((p, i) => { if (!p.images) p.images = []; if (!p.status) p.status = "open"; ticketLog(p);
       return h("div", { class: "pcard" + (p.status === "resolved" ? " resolved" : "") },
-        h("div", { class: "pcard-h" }, h("b", {}, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
+        h("div", { class: "pcard-h" }, h("b", { class: "boxlabel" }, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
           h("button", { class: "small ghost", onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, "Delete")),
         field("Issue", p, "broke", { area: true, wide: true, placeholder: "Symptom, location, start time" }),
         workLog(p, draw),
         h("div", { class: "grid2" },
           field("Resolution", p, "fixed", { area: true, placeholder: "Change made" }),
           field("Verification", p, "verify", { area: true, placeholder: "Test and result" })),
-        h("div", { class: "pcard-f" }, h("label", {}, "Screenshots"), imageWell(p.images, { prompt: "Add a screenshot", label: "Ticket screenshots" }),
+        h("div", { class: "pcard-f" }, imageWell(p.images, { prompt: "Add a screenshot", label: "Ticket screenshots" }),
           h("div", { class: "field" }, h("label", {}, "Status"), seg(TICKET_STATUS, p.status, (x) => { p.status = x; commit(); draw(); renderRail(); })))); }),
     h("button", { class: "small", onclick: () => { list.push({ broke: "", log: [], fixed: "", verify: "", status: "open", images: [] }); commit(); draw(); box.querySelectorAll(".pcard")[list.length - 1]?.querySelector("textarea")?.focus(); } }, "+ Open a ticket"));
   draw(); return box;

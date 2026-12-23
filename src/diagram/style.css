@@ -236,7 +236,7 @@ a{color:var(--link)}
 .lk.down .d-link{stroke:#c9c9c5!important}
 
 /* Controls and panel, as in the rest of the Report Builder */
-body{font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#ededeb}
+body{font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#ededeb}
 button{min-height:44px;padding:8px 14px;border-color:#8a8a86;color:#1c1c1c;font-weight:600}button:hover{background:#eeeeeb}button:active{transform:translateY(1px)}
 button.small{min-height:44px;font-size:14px;padding:8px 12px}button.danger{color:#b63132;border-color:#d55853}button.primary{color:#fff}
 .menu-list button{font-weight:400}
@@ -244,8 +244,8 @@ input,select{border-color:#8a8a86;min-height:40px}input[type=checkbox]{min-heigh
 .viewtabs{border-color:#8a8a86}.viewtabs button{color:#1c1c1c}.viewtabs button[aria-selected=true]{color:#fff}
 #svg{border-color:#d5d5d2}
 .panel h2,.list h2,.modal h2,.tableview h2{font:700 24px/1.2 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;color:#1c1c1c;margin:0 0 8px}
-.panel .kind,.f>span{font-size:14px;color:#3a3a38}
-.sec{font:700 19px/1.25 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:0;text-transform:none;color:#1c1c1c;border-bottom:2px solid #b67800;padding-bottom:4px;margin:26px 0 10px}
+.panel .kind{font-size:15px;color:#3a3a38}.f>span{font-size:14px;font-weight:700;color:#1c1c1c}
+.sec{font:700 21px/1.3 "Bahnschrift Condensed","Bahnschrift SemiBold Condensed",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:0;text-transform:none;color:#1c1c1c;border-bottom:2px solid #b67800;padding-bottom:4px;margin:26px 0 10px}
 .card-b{border-color:#8a8a86}.card-b h3{font-size:15px}
 table.t{font-size:14px}table.t th{font-size:14px;color:#1c1c1c;font-weight:700}
 table.topo{font-size:14px}table.topo thead th{background:#f4f4f2;font-size:14px;letter-spacing:0;text-transform:none;border-bottom:2px solid #d5d5d2}
@@ -259,6 +259,7 @@ table.topo .differs{background:#fff;border:1px solid #cf630c;color:#9c4700}
 /* Color: amber for titles, the open tab and the main button, as in the rest of the design language */
 button.primary{background:#ffbe3d;border-color:#b67800;color:#1c1c1c}button.primary:hover{background:#ffcd66}
 .viewtabs{border:0;gap:4px}.viewtabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:#5f6368}.viewtabs button:hover{background:transparent;border-bottom-color:#c9c9c5}.viewtabs button[aria-selected=true],.viewtabs button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:#b67800}
-.panel h2,.list h2,.modal h2,.tableview h2{color:#815b04}
-.card-b{border-top:2px solid #008fd4}
+.panel h2,.list h2,.modal h2,.tableview h2{font-size:26.4px;line-height:1.3}
 table.keys{margin:0 0 14px}
+table.topo th,table.topo td{border:1px solid #d5d5d2}table.topo thead th{border-bottom:1px solid #d5d5d2}
+.f>span input,.f>span select,.pfx input{font-weight:400}

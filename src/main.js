@@ -11,7 +11,7 @@ const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: [
 function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
 const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
 const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
-// Refreshes the dots and the count tiles in place, so a click that is under way is not lost.
+// Refreshes the dots and the facts line in place, so a click that is under way is not lost.
 function refreshStatus() {
   if (state.tab === "diagram") return;
   const fresh = railItems();
@@ -28,10 +28,10 @@ function renderRail() {
 }
 function renderWork() {
   const w = $("work");
-  const parts = state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp();
-  // One white page on the grey background, like a Canvas page.
-  const page = h("div", { class: "sheet" }, ...[].concat(parts).flat(Infinity).filter(Boolean));
-  w.replaceChildren(page);
+  const parts = [].concat(state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp()).flat(Infinity).filter(Boolean);
+  // One white page on the grey background with the page title above it, the way Canvas shows a lab page.
+  const title = parts[0]?.tagName === "H2" ? parts.shift() : null, page = h("div", { class: "sheet" }, ...parts);
+  w.replaceChildren(h("div", { class: "pagewrap" + (page.querySelector("table.edit th:nth-child(6)") ? " wide" : "") }, title, page));
   if (state.tab === "log") page.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
 }
 function renderPanel() {
@@ -120,8 +120,8 @@ $("b-setup").addEventListener("click", () => {
 });
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
 const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "3";
-// The Canvas style guide's callout box: colored left rule, tinted background, colored title.
-const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, h("p", { class: "ct" }, title), ...kids);
+// The lab pages' callout: a colored rule across the top, the label with its icon, then the title.
+const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, boxLabel(kind[0].toUpperCase() + kind.slice(1)), h("p", { class: "ct" }, title), ...kids);
 function welcomeBody() {
   const b = (s) => h("b", {}, s), li = (...k) => h("li", {}, ...k);
   return [

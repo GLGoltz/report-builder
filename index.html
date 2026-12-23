@@ -428,7 +428,6 @@ label{font-size:14px;font-weight:700}.hintline{font-size:13px}
 .step[aria-current=true]{background:var(--fill);border-left-color:var(--amber)}.step[aria-current=true] b{font-weight:700;color:#1c1c1c}.step[aria-current=true] .n{color:var(--amber-t)}
 /* The page */
 .work{padding:24px}
-.work > .sheet{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--line);padding:28px 32px 36px}
 .work h2{font:700 30px/1.2 var(--dl);border:0;padding:0;margin:0 0 8px}
 .work h3{font:700 23px/1.25 var(--dl);color:#1c1c1c;border-bottom:2px solid var(--amber);padding-bottom:6px;margin:36px 0 14px}
 .sub{font-size:15px;color:#3a3a38;max-width:none}
@@ -459,7 +458,7 @@ table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(
 .doc h1.s,.doc h2.s{font-family:var(--dl)}.doc h1.s{font-size:18pt;border-bottom:1.5pt solid var(--amber)}.doc h2.s{font-size:14pt}
 .doc .cov .band{background:var(--amber)}.doc .cov .kick,.doc .runhead{color:var(--amber-t);font-family:var(--dl)}
 .doc thead th{background:#f4f4f2;border-bottom:1.5pt solid var(--line)}.doc .card .ch{background:#f4f4f2}
-@media (max-width:820px){.work{padding:0}.work > .sheet{border:0;padding:20px 16px 32px}.rail{width:auto;padding:8px}.step{border-left:0;border-bottom:3px solid transparent}.step[aria-current=true]{border-bottom-color:var(--amber)}}
+@media (max-width:820px){.work{padding:0}.rail{width:auto;padding:8px}.step{border-left:0;border-bottom:3px solid transparent}.step[aria-current=true]{border-bottom-color:var(--amber)}}
 .step small{font-weight:400;color:#5f6368}
 .ctrl{padding:18px 20px}.work .ctrl h3,.work .card h3{font:700 17px/1.35 var(--gs-sans);border:0;padding:0;margin:0 0 4px}.ctrl .rq{font-size:15px;margin:0 0 12px}
 .brand small{max-width:300px}
@@ -470,9 +469,9 @@ table.edit td{border-bottom:1px solid var(--line)}table.edit tbody tr:nth-child(
 .doc tbody tr:nth-child(even) td{background:#fff}.doc table.form th{background:#f4f4f2!important}
 @media print{html,body{background:#fff!important}}
 
-/* ---- Color, each with one meaning: amber = titles, the open tab, main buttons and questions; blue = records;
-   purple = evidence and not started; orange = open or in progress; green = finished; red = danger. */
-.brand b,.work h2,.modal h2,.panel h2{color:var(--amber-t)}
+/* ---- Color: amber = app name, the open tab, main buttons and questions; purple = evidence and not started;
+   orange = open or in progress; green = finished; red = danger. */
+.brand b{color:var(--amber-t)}
 button.primary{background:#ffbe3d;border-color:var(--amber);color:#1c1c1c}button.primary:hover{background:#ffcd66;border-color:var(--amber)}
 .seg{border:0;gap:4px}.seg button{border:0;border-bottom:3px solid transparent;color:#5f6368;padding:8px 14px}.seg button:hover{background:transparent;border-bottom-color:#c9c9c5}
 .seg button[aria-selected=true],.seg button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:var(--amber)}
@@ -483,18 +482,62 @@ button.primary{background:#ffbe3d;border-color:var(--amber);color:#1c1c1c}button
 .dot.part{border-color:#cf630c;background:linear-gradient(90deg,#cf630c 50%,transparent 50%)}.dot.done{border-color:#20a04e;background:#20a04e}
 .dotkey{display:grid;gap:6px;margin:18px 16px 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#5f6368}.dotkey span{display:flex;align-items:center;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin:14px 0 0}
-.tile{background:var(--fill);border-top:3px solid var(--k);padding:10px 14px}.tile b{display:block;font:700 26px/1.15 var(--dl);color:var(--kt);white-space:nowrap}.tile span{font-size:13px;color:#3a3a38}
-.tile.rec{--k:#008fd4;--kt:#026a9d}.tile.ask{--k:#b67800;--kt:#815b04}.tile.ev{--k:#9d69d2;--kt:#8048b6}.tile.open{--k:#cf630c;--kt:#9c4700}.tile.done{--k:#20a04e;--kt:#007132}
-.work .tbox,.work .card{border-top:3px solid #008fd4}.work .card.ask{border-top-color:var(--amber)}table.edit th{background:#eef7fc}
-.work .deliv{border-top-width:4px}.deliv header > span{background:#f6effd}
-.pcard,.pcard.resolved{border-top:3px solid #cf630c}.pcard-h{background:#fdf3ec}.pcard.resolved{border-top-color:#20a04e}.pcard.resolved .pcard-h{background:#eef8f1}
-.tstat{font:700 13px/1.4 var(--dl);letter-spacing:.07em;text-transform:uppercase;padding:1px 9px;border:1px solid #cf630c;color:#9c4700;background:#fff}.pcard.resolved .tstat{border-color:#20a04e;color:#007132}
 .req{color:#b63132}
+
+/* ---- The page itself: the lab pages' components with the same sizes (cyber-hub components.py). Title above a
+   720px white page, 16px text, 40/16 around section headings, 24 between boxes, even borders, one grey fill. */
+.work{font-size:16px;line-height:1.6}
+.work > .pagewrap{max-width:720px;margin:0 auto}.work > .pagewrap.wide{max-width:1000px}
+.pagewrap > h2{font:400 28px/1.25 var(--gs-sans);color:#1c1c1c;margin:0 0 20px}
+.sheet{background:#fff;border:1px solid var(--line);padding:32px}.sheet > :first-child{margin-top:0}.sheet > :last-child{margin-bottom:0}
+.work h3{font-size:26.4px;line-height:1.3;padding-bottom:8px;margin:40px 0 16px}
+.sub{font-size:16px;margin:0 0 16px}.sheet > .sub:first-child{font-size:18px;color:#1c1c1c;margin-bottom:24px}
+.boxlabel,.work b.boxlabel{font:700 15.2px/1.3 var(--dl);letter-spacing:.08em;text-transform:uppercase;color:#1c1c1c;margin:0 0 8px}
+.boxlabel svg{margin-right:8px;vertical-align:-4px}
+.facts{margin:0 0 16px}.fact{display:inline-block;margin:0 8px 8px 0;padding:2px 10px;border:1px solid var(--line);font-size:14px}
+.fact b{color:#1c1c1c}.fact b.ev{color:var(--ev)}.fact b.ask{color:var(--amber-t)}.fact b.open{color:#9c4700}
+/* Fill-in boxes: white, one thin outline. Fields right under a section heading need no box. */
+.work .card,.ctrl,.pcard,.pcard.resolved{border:1px solid var(--form);padding:16px 20px;margin:24px 0;background:#fff;overflow:visible}
+.work .card.ask{border-color:var(--amber)}.work .ask .boxlabel{color:var(--amber-t)}
+.work h3 + .card:not(.ask){border:0;padding:0;margin:0}
+.grid2 > .boxlabel{grid-column:1/-1}
+.work .card h3,.work .ctrl h3{font:700 17.6px/1.3 var(--gs-sans);margin:-4px 0 0;padding:0;border:0}.ctrl .rq{font-size:16px;color:var(--gs-text);margin:8px 0 16px}
+.qa p.q{color:var(--gs-text);grid-template-columns:32px 1fr}
+/* Tables: thin lines around every cell, grey header row */
+.tbox{border:0}table.edit{font-size:16px}
+table.edit th,table.edit td{border:1px solid var(--line)!important}table.edit th{background:#f4f4f2;padding:8px 12px;font-size:16px}table.edit td{padding:2px 3px}table.edit th.rowacts,table.edit td.rowacts{width:46px;padding:0}
+table.edit .fixed{padding:9px}
+/* Evidence and screenshots */
+.deliv{border:2px solid var(--ev);margin:0 0 24px;overflow:visible}.deliv header{padding:16px 20px 0}.deliv header b{font-size:17.6px;line-height:1.3}
+.deliv header .evn,.evn{font-size:15.2px;margin:0 0 2px}.deliv header > span{background:#f9f5ff;border-color:#d9c6e6;color:#5a3c7a;font-size:14px;padding:2px 8px}
+.deliv .in{padding:8px 20px 20px}.deliv .in p{font-size:16px;margin:0 0 16px}.deliv .in p.boxlabel{font-size:15.2px;margin:0 0 8px}
+.grading{background:#f4f4f2;padding:16px;margin:0 0 16px}.grading .checks{background:none;padding:0 0 0 20px;margin:0;font-size:16px}
+.well{border:1px dashed var(--ev);padding:16px 20px;gap:10px}.well .boxlabel{flex:0 0 100%;color:var(--ev);margin:0!important}.deliv .in .well .boxlabel{margin:0}.wellhint{font-size:15px}
+/* Tickets: an outlined box, with each work log entry on the grey fill */
+.pcard > :not(.pcard-h){margin-left:0;margin-right:0}.plist{gap:0;margin:0}.plist .pcard{margin:0 0 24px}
+.pcard-h,.pcard.resolved .pcard-h{background:none;border:0;padding:0;color:inherit}.pcard-h .boxlabel{color:#9c4700;margin:0 auto 0 0!important}.pcard.resolved .pcard-h .boxlabel{color:#007132}
+.pcard > .pcard-h + *{margin-top:4px}.pcard-h .ghost{color:#1c1c1c}.pcard-h .ghost:hover{background:#eeeeeb}
+.tstat{font:700 14px/1.5 var(--gs-sans);padding:2px 8px;border:1px solid #cf630c;color:#9c4700;background:#fff}.pcard.resolved .tstat{border-color:#20a04e;color:#007132}
+.pcard-f{margin-bottom:0}.pcard-f .well{margin-bottom:16px}.pcard-f .field{margin:0}
+.wl-entry{border:0;background:#f4f4f2;padding:12px 16px 16px;margin:0 0 12px}.wl-h .boxlabel{margin:0!important}
+/* Callouts and notes */
+.callout,.note,.main .work .note{background:#f6f6f4;padding:16px 20px;font-size:16px;margin:24px 0}.callout .boxlabel{color:var(--ct);margin:0}.callout .ct{color:#1c1c1c;font-size:17.6px;line-height:1.3;margin:4px 0 8px}
+.field .note,.card .note{margin:8px 0}
+.flist{gap:12px}.empty{font-size:15px;border:1px dashed var(--form)}
+.panel h2,.modal h2{color:#1c1c1c;font-size:26.4px}
+.work .sheet > :first-child{margin-top:0}.work h3 + .card.ask{margin-top:0}
+.work .pcard-h b.boxlabel{color:#9c4700}.work .pcard.resolved .pcard-h b.boxlabel{color:#007132}
+/* PDFs: evidence and ticket cards as on the pages */
+.doc .card .ch{background:#fff;border-bottom:0;padding:8pt 10pt 4pt}.doc h2.s{border-bottom:1pt solid #b67800;padding-bottom:3pt}.doc .card:has(.evn) .ch .tag{background:#f9f5ff;border-color:#d9c6e6;color:#5a3c7a}
+/* Chosen options and the open finding are amber, the same as the open section */
+.opts button[aria-pressed=true]{background:#fff3d9;color:#1c1c1c;box-shadow:inset 0 0 0 1px var(--amber)}.frow[aria-current=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.metric{grid-template-columns:1fr;gap:4px;margin:10px 0}.metric span{font-weight:700;color:#1c1c1c}.cvss{background:#f4f4f2;border:0;padding:16px}.panel .grid2:has(.seg3){grid-template-columns:2fr 3fr}
 /* The introduction fits one screen: two columns, short text */
 .modal .card.wide{max-width:900px;max-height:94vh;padding:20px 24px}.wcols{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:stretch}.wcols .callout{margin:0}
-.modal .callout{margin:14px 0 0;font-size:14.5px}.modal .callout ul{margin:0;padding-left:18px;list-style:square}.modal .callout li{margin:0 0 4px}.modal .callout p{margin:0 0 6px}.modal .m-acts{margin-top:14px}
-@media (max-width:820px){.wcols{grid-template-columns:1fr}.tiles{grid-auto-flow:row;grid-template-columns:1fr 1fr}.dotkey{display:none}.step{grid-template-columns:auto auto auto}.step .n:empty+span{grid-column:auto}}
+.modal .callout{margin:14px 0 0;font-size:15px;padding:12px 16px}.modal .callout ul{margin:0;padding-left:18px;list-style:square}.modal .callout li{margin:0 0 4px}.modal .callout p{margin:0 0 6px}.modal .m-acts{margin-top:14px}
+@media (max-width:820px){.wcols{grid-template-columns:1fr}.pagewrap > h2{padding:16px 16px 0;margin-bottom:12px;font-size:24px}.sheet{border-left:0;border-right:0;padding:20px 16px 32px}.dotkey{display:none}.step{grid-template-columns:auto auto auto}.step .n:empty+span{grid-column:auto}}
+.modal .card.wide{padding:16px 24px}.modal .wide .callout{padding:10px 16px}.modal .wide .callout .ct{margin:2px 0 4px}.modal .wide .m-acts{margin-top:12px}
+.tally span:not(:has(i)){border:0;padding:3px 0;flex-basis:100%}
 </style></head><body>
 <header class="bar">
  <div class="brand"><b>Report Builder</b><small id="brand-co">Cyber Hub</small></div>
@@ -1035,11 +1078,26 @@ function cellInput(r, k, co) {
   t.value = r[k] ?? ""; if (co.area) autosize(t); return t;
 }
 
+// The label at the top of a box, as on the lab pages: condensed capitals, with an icon only on callouts and screenshots.
+const ICONS = {
+  Tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
+  Note: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',
+  Caution: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>',
+  Danger: '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>',
+  Screenshot: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+};
+ICONS.Photo = ICONS.Screenshots = ICONS.Screenshot;
+function boxLabel(t) {
+  const p = h("p", { class: "boxlabel" });
+  if (ICONS[t]) p.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]}</svg>`;
+  p.append(t); return p;
+}
+
 // Image well: thumbnails plus add by click, drop or paste
 function imageWell(list, o = {}) {
   const wrap = h("div", { class: "well", tabindex: "0", "aria-label": (o.label || "Images") + ". Click, drop or paste an image." });
   const draw = () => {
-    wrap.replaceChildren(
+    wrap.replaceChildren(boxLabel(o.kind || "Screenshots"),
       ...list.map((id, i) => h("figure", { class: "thumb" }, images[id] ? h("img", { src: images[id], alt: "" }) : h("span", { class: "missing" }, "Image missing"),
         h("button", { class: "small ghost x", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, "✕"))),
       h("button", { class: "small addimg", onclick: () => pick() }, list.length ? "+ Add" : (o.prompt || "Add a screenshot")), h("span", { class: "wellhint" }, "or drop or paste it here"));
@@ -1125,7 +1183,7 @@ function logCover() {
   drawSigns();
   return [
     h("h2", {}, "Cover and team agreement"),
-    h("div", { class: "card" },
+    h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
         field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => ($("brand-co").textContent = doc.meta.company || "Cyber Hub") }),
         field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
@@ -1179,16 +1237,16 @@ function logoWell() {
   draw(); return box;
 }
 
-// Counts at the top of each lab, in the color of what they count, and green when finished.
+// The line of facts at the top of each lab, in the same outlined tags the lab page uses.
 function hubTiles(l) {
-  const d = hubData(l.num), tile = (n, of, label, kind) => h("div", { class: "tile " + (of !== null && n >= of ? "done" : kind) }, h("b", {}, of === null ? String(n) : `${n} of ${of}`), h("span", {}, label));
+  const d = hubData(l.num), tag = (label, val, c) => h("span", { class: "fact" }, h("b", { class: c || "" }, label + ":"), " " + val);
   const ev = l.deliverables.filter((x) => !SEPARATE[`${l.num}-${x.n}`]), open = d.problems.filter((p) => p.status !== "resolved").length;
-  const said = d.sessions.filter((s) => (s.who || "").trim()).length;
-  return h("div", { class: "tiles", id: "tiles" },
-    h("div", { class: "tile rec" }, h("b", {}, String(said)), h("span", {}, "Sessions recorded")),
-    NO_TICKETS.includes(l.num) ? null : h("div", { class: "tile " + (open ? "open" : "rec") }, h("b", {}, String(open)), h("span", {}, "Open tickets")),
-    l.questions.length ? tile(l.questions.filter((q, i) => (d.answers[i] || "").trim()).length, l.questions.length, "Questions answered", "ask") : null,
-    ev.length ? tile(ev.filter((x) => (d.deliv[x.n]?.images || []).length).length, ev.length, "Evidence added", "ev") : null);
+  const said = d.sessions.filter((s) => (s.who || "").trim()).length, count = (n, of) => (n >= of ? `${of} of ${of}, complete` : `${n} of ${of}`);
+  return h("div", { class: "facts", id: "tiles" },
+    tag("Sessions", said),
+    NO_TICKETS.includes(l.num) ? null : tag("Open tickets", open, open ? "open" : ""),
+    l.questions.length ? tag("Questions", count(l.questions.filter((q, i) => (d.answers[i] || "").trim()).length, l.questions.length), "ask") : null,
+    ev.length ? tag("Evidence", count(ev.filter((x) => (d.deliv[x.n]?.images || []).length).length, ev.length), "ev") : null);
 }
 function logHub(l) {
   const d = hubData(l.num);
@@ -1219,7 +1277,7 @@ function logHub(l) {
   out.push(h("h3", {}, "Additional evidence"), h("p", { class: "sub" }, "Add screenshots and notes beyond the required evidence."),
     imageWell(d.shots, { prompt: "Add a screenshot", label: "Additional evidence" }), field("", d, "notes", { area: true, placeholder: "Notes" }));
   if (l.questions.length) {
-    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, h("p", { class: "boxlabel" }, "Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
+    out.push(h("h3", {}, "Questions"), h("div", { class: "card ask" }, boxLabel("Before you continue"), l.questions.map((q, i) => h("div", { class: "qa" },
       h("p", { class: "q" }, h("span", { class: "qn" }, `Q${i + 1}`), q), field("", d.answers, String(i), { area: true, placeholder: "Answer", aria: "Answer: " + q })))));
   }
   out.push(h("h3", {}, "Evidence"));
@@ -1230,11 +1288,10 @@ function logHub(l) {
     out.push(h("div", { class: "deliv" },
       h("header", {}, h("b", {}, h("span", { class: "evn" }, "Evidence " + String(x.n).padStart(2, "0")), x.title), h("span", {}, x.role)),
       h("div", { class: "in" },
-        h("p", { class: "kind" }, x.kind),
-        h("p", {}, x.instr),
-        x.checks.length ? h("ul", { class: "checks" }, x.checks.map(([k, v]) => h("li", {}, h("b", {}, k + ": "), v))) : null,
+        h("p", {}, h("b", {}, x.kind + ": "), x.instr),
+        x.checks.length ? h("div", { class: "grading" }, boxLabel("Grading checklist"), h("ul", { class: "checks" }, x.checks.map(([k, v]) => h("li", {}, h("b", {}, k + ": "), v)))) : null,
         sep ? (sep[0] === "link" ? field("Slides link", dv, "link", { placeholder: "https://docs.google.com/presentation/…", hint: "Before you submit, share the slides with your instructor as a Viewer." }) : h("p", { class: "note" + (sep[0] === "none" ? " warn" : "") }, sep[1]))
-            : [imageWell(dv.images, { prompt: x.kind === "Photo" ? "Add the photo" : "Add the screenshot", label: x.title })])));
+            : [imageWell(dv.images, { prompt: x.kind === "Photo" ? "Add the photo" : "Add the screenshot", label: x.title, kind: x.kind === "Photo" ? "Photo" : "Screenshot" })])));
   }
   out.push(h("div", { class: "tools" }, h("button", { class: "primary", onclick: () => exportDoc("log-hub", l.num) }, `Export Cyber Hub ${l.num} as PDF`)));
   return out;
@@ -1257,7 +1314,7 @@ function ticketLog(p) {
 function workLog(p, redraw) {
   const log = ticketLog(p);
   const rows = log.map((e, j) => h("div", { class: "wl-entry o-" + (e.outcome || "Untested").replace(" ", "-").toLowerCase() },
-    h("div", { class: "wl-h" }, h("b", {}, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
+    h("div", { class: "wl-h" }, h("b", { class: "boxlabel" }, `Entry ${j + 1}`), e.date ? h("span", { class: "hintline" }, fmtDate(e.date)) : null,
       h("select", { "aria-label": `Entry ${j + 1} outcome`, onchange: (ev) => { e.outcome = ev.target.value; commit(); redraw(); } }, OUTCOMES.map((o) => h("option", { value: o, selected: (e.outcome || "Untested") === o ? "" : null }, o))),
       !e.hypothesis && !e.test && !e.result ? h("button", { class: "small ghost", "aria-label": `Remove empty entry ${j + 1}`, onclick: () => { log.splice(j, 1); commit(); redraw(); } }, "Remove") : null),
     h("div", { class: "grid3" },
@@ -1273,14 +1330,14 @@ function problemList(list, num) {
   const draw = () => box.replaceChildren(
     ...list.map((p, i) => { if (!p.images) p.images = []; if (!p.status) p.status = "open"; ticketLog(p);
       return h("div", { class: "pcard" + (p.status === "resolved" ? " resolved" : "") },
-        h("div", { class: "pcard-h" }, h("b", {}, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
+        h("div", { class: "pcard-h" }, h("b", { class: "boxlabel" }, `Ticket ${ticketId(num, i)}`), h("span", { class: "tstat" }, p.status === "resolved" ? "Resolved" : "Open"),
           h("button", { class: "small ghost", onclick: () => ask("Delete this ticket?", [h("p", {}, p.broke || "Untitled ticket")], [["Cancel"], ["Delete", () => { list.splice(i, 1); commit(); draw(); }, "danger"]]) }, "Delete")),
         field("Issue", p, "broke", { area: true, wide: true, placeholder: "Symptom, location, start time" }),
         workLog(p, draw),
         h("div", { class: "grid2" },
           field("Resolution", p, "fixed", { area: true, placeholder: "Change made" }),
           field("Verification", p, "verify", { area: true, placeholder: "Test and result" })),
-        h("div", { class: "pcard-f" }, h("label", {}, "Screenshots"), imageWell(p.images, { prompt: "Add a screenshot", label: "Ticket screenshots" }),
+        h("div", { class: "pcard-f" }, imageWell(p.images, { prompt: "Add a screenshot", label: "Ticket screenshots" }),
           h("div", { class: "field" }, h("label", {}, "Status"), seg(TICKET_STATUS, p.status, (x) => { p.status = x; commit(); draw(); renderRail(); })))); }),
     h("button", { class: "small", onclick: () => { list.push({ broke: "", log: [], fixed: "", verify: "", status: "open", images: [] }); commit(); draw(); box.querySelectorAll(".pcard")[list.length - 1]?.querySelector("textarea")?.focus(); } }, "+ Open a ticket"));
   draw(); return box;
@@ -1474,7 +1531,7 @@ function viewVar() {
 function varCover() {
   const c = V().cover;
   return [h("h2", {}, "Cover"),
-    h("div", { class: "card grid2" },
+    h("div", { class: "card grid2" }, boxLabel("Report details"),
       h("div", { class: "field" }, h("label", {}, "Prepared by (your company)"), h("div", {}, doc.meta.company || h("span", { class: "hintline" }, "Set it on the Team Log cover."))),
       h("div", { class: "field" }, h("label", {}, "Logo"), doc.meta.logo ? h("img", { src: doc.meta.logo, alt: "", style: "max-height:40px" }) : h("span", { class: "hintline" }, "Upload it on the Team Log cover.")),
       field("Client company", c, "client", { req: true }), field("Client's rack", c, "clientRack", { placeholder: "1 to 8", oninput: () => { fillScope(); commit(); } }),
@@ -1808,7 +1865,7 @@ function sspIdent() {
   if (!i.name && doc.meta.company) i.name = `${doc.meta.company} network${doc.log.cover.rack ? ", Rack " + doc.log.cover.rack : ""}`;
   if (!i.location && doc.log.cover.rack) i.location = "CIS lab, Rack " + doc.log.cover.rack;
   return [h("h2", {}, "System identification"), h("p", { class: "sub" }, "Describe only what is configured on your rack. An auditor should be able to check every sentence in this plan."),
-    h("div", { class: "card grid2" },
+    h("div", { class: "card grid2" }, boxLabel("System details"),
       field("System name", i, "name", { req: true }), field("Location", i, "location", { req: true }),
       field("Purpose", i, "purpose", { wide: true, area: true, req: true, placeholder: "Business function, one or two sentences" }),
       field("Operational status", i, "status", { options: ["Operational", "Under development", "Under major change"] }),
@@ -1867,7 +1924,7 @@ function sspControls() {
     CONTROLS.map(([id, name, req, guide]) => {
       if (!s.controls[id]) s.controls[id] = { how: "", status: "" };
       const c = s.controls[id];
-      return h("div", { class: "ctrl" }, h("h3", {}, `${id} ${name}`), h("p", { class: "rq" }, req),
+      return h("div", { class: "ctrl" }, boxLabel(id), h("h3", {}, name), h("p", { class: "rq" }, req),
         field("Implementation", c, "how", { area: true, rows: 3, placeholder: guide, oninput: () => renderRail() }),
         h("div", { class: "field" }, h("label", {}, "Status"), seg(CONTROL_STATUS.map((x) => [x, x]), c.status, (x) => { c.status = x; commit(); renderAll(); })));
     })];
@@ -1913,7 +1970,7 @@ function sspApproval() {
   const sign = (on) => { a.signature = on ? a.owner : ""; a.date = on ? today() : ""; commit(); renderAll(); };
   const signed = a.signature && a.signature === a.owner && a.date;
   return [h("h2", {}, "Approval"), h("p", { class: "sub" }, "By signing, the system owner confirms that this plan describes the system as it was built and accepts the risks in it."),
-    h("div", { class: "card" },
+    h("div", { class: "card" }, boxLabel("System owner"),
       names.length ? h("div", { class: "grid2" },
         field("System owner", a, "owner", { req: true, options: [["", "Choose a team member"], ...names.map((n) => [n, n])], onchange: () => { if (a.signature && a.signature !== a.owner) { a.signature = ""; a.date = ""; } commit(); renderAll(); } }),
         field("Role", a, "role", { placeholder: "Team lead" }))
@@ -1981,7 +2038,7 @@ function hubHTML(l) {
   if (d.extra.roe) { const r = d.extra.roe; s += `<h2 class="s">Rules of engagement</h2>${form([["Target team", r.target], ["Assessing team", r.assessing], ["Scope", r.scope], ["Session", r.session], ["Agreed by", r.agreed]])}`; }
   if (!NO_TICKETS.includes(l.num)) s += `<h2 class="s">Troubleshooting tickets</h2>` + (d.problems.length ? d.problems.map((x, i) => `<div class="card"><div class="ch"><b>Ticket ${ticketId(l.num, i)}</b><span class="tag">${x.status === "resolved" ? "Resolved" : "Open"}</span></div>${form([["Issue", x.broke]])}<p class="lbl">Work log</p>${tbl(["#", "Date", "Hypothesis", "Test", "Result", "Outcome"], ticketLog(x).map((e, j) => [String(j + 1), e.date, e.hypothesis, e.test, e.result, e.outcome || "Untested"]), "worklog")}${form([["Resolution", x.fixed], ["Verification", x.verify]])}${(x.images || []).map((id) => img(id, "")).join("")}</div>`).join("") : `<p class="blank">No tickets.</p>`);
   if ((d.shots || []).length || (d.notes || "").trim()) s += `<h2 class="s">Additional evidence</h2>${(d.notes || "").trim() ? `<p>${esc(d.notes)}</p>` : ""}${(d.shots || []).map((id) => img(id, "")).join("")}`;
-  if (l.questions.length) s += `<h2 class="s">Before you continue</h2>` + l.questions.map((q, i) => `<p><b>${esc(q)}</b></p><p>${T(d.answers[i])}</p>`).join("");
+  if (l.questions.length) s += `<h2 class="s">Before you continue</h2>` + l.questions.map((q, i) => `<p><b><span style="color:#815b04">Q${i + 1}</span>&nbsp; ${esc(q)}</b></p><p>${T(d.answers[i])}</p>`).join("");
   if (l.deliverables.length) s += `<h2 class="s">Evidence</h2>`;
   for (const x of l.deliverables) {
     const sep = SEPARATE[`${l.num}-${x.n}`], dv = d.deliv[x.n] || { images: [], note: "", link: "" };
@@ -2102,7 +2159,7 @@ const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: [
 function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
 const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
 const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
-// Refreshes the dots and the count tiles in place, so a click that is under way is not lost.
+// Refreshes the dots and the facts line in place, so a click that is under way is not lost.
 function refreshStatus() {
   if (state.tab === "diagram") return;
   const fresh = railItems();
@@ -2119,10 +2176,10 @@ function renderRail() {
 }
 function renderWork() {
   const w = $("work");
-  const parts = state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp();
-  // One white page on the grey background, like a Canvas page.
-  const page = h("div", { class: "sheet" }, ...[].concat(parts).flat(Infinity).filter(Boolean));
-  w.replaceChildren(page);
+  const parts = [].concat(state.tab === "log" ? viewLog() : state.tab === "var" ? viewVar() : viewSsp()).flat(Infinity).filter(Boolean);
+  // One white page on the grey background with the page title above it, the way Canvas shows a lab page.
+  const title = parts[0]?.tagName === "H2" ? parts.shift() : null, page = h("div", { class: "sheet" }, ...parts);
+  w.replaceChildren(h("div", { class: "pagewrap" + (page.querySelector("table.edit th:nth-child(6)") ? " wide" : "") }, title, page));
   if (state.tab === "log") page.append(h("div", { class: "tools", style: "margin-top:24px" }, h("button", { onclick: () => exportDoc("log") }, "Export the whole Team Log as PDF")));
 }
 function renderPanel() {
@@ -2211,8 +2268,8 @@ $("b-setup").addEventListener("click", () => {
 });
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
 const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "3";
-// The Canvas style guide's callout box: colored left rule, tinted background, colored title.
-const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, h("p", { class: "ct" }, title), ...kids);
+// The lab pages' callout: a colored rule across the top, the label with its icon, then the title.
+const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, boxLabel(kind[0].toUpperCase() + kind.slice(1)), h("p", { class: "ct" }, title), ...kids);
 function welcomeBody() {
   const b = (s) => h("b", {}, s), li = (...k) => h("li", {}, ...k);
   return [

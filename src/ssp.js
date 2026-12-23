@@ -39,7 +39,7 @@ function sspIdent() {
   if (!i.name && doc.meta.company) i.name = `${doc.meta.company} network${doc.log.cover.rack ? ", Rack " + doc.log.cover.rack : ""}`;
   if (!i.location && doc.log.cover.rack) i.location = "CIS lab, Rack " + doc.log.cover.rack;
   return [h("h2", {}, "System identification"), h("p", { class: "sub" }, "Describe only what is configured on your rack. An auditor should be able to check every sentence in this plan."),
-    h("div", { class: "card grid2" },
+    h("div", { class: "card grid2" }, boxLabel("System details"),
       field("System name", i, "name", { req: true }), field("Location", i, "location", { req: true }),
       field("Purpose", i, "purpose", { wide: true, area: true, req: true, placeholder: "Business function, one or two sentences" }),
       field("Operational status", i, "status", { options: ["Operational", "Under development", "Under major change"] }),
@@ -98,7 +98,7 @@ function sspControls() {
     CONTROLS.map(([id, name, req, guide]) => {
       if (!s.controls[id]) s.controls[id] = { how: "", status: "" };
       const c = s.controls[id];
-      return h("div", { class: "ctrl" }, h("h3", {}, `${id} ${name}`), h("p", { class: "rq" }, req),
+      return h("div", { class: "ctrl" }, boxLabel(id), h("h3", {}, name), h("p", { class: "rq" }, req),
         field("Implementation", c, "how", { area: true, rows: 3, placeholder: guide, oninput: () => renderRail() }),
         h("div", { class: "field" }, h("label", {}, "Status"), seg(CONTROL_STATUS.map((x) => [x, x]), c.status, (x) => { c.status = x; commit(); renderAll(); })));
     })];
@@ -144,7 +144,7 @@ function sspApproval() {
   const sign = (on) => { a.signature = on ? a.owner : ""; a.date = on ? today() : ""; commit(); renderAll(); };
   const signed = a.signature && a.signature === a.owner && a.date;
   return [h("h2", {}, "Approval"), h("p", { class: "sub" }, "By signing, the system owner confirms that this plan describes the system as it was built and accepts the risks in it."),
-    h("div", { class: "card" },
+    h("div", { class: "card" }, boxLabel("System owner"),
       names.length ? h("div", { class: "grid2" },
         field("System owner", a, "owner", { req: true, options: [["", "Choose a team member"], ...names.map((n) => [n, n])], onchange: () => { if (a.signature && a.signature !== a.owner) { a.signature = ""; a.date = ""; } commit(); renderAll(); } }),
         field("Role", a, "role", { placeholder: "Team lead" }))

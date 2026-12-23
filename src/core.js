@@ -438,11 +438,26 @@ function cellInput(r, k, co) {
   t.value = r[k] ?? ""; if (co.area) autosize(t); return t;
 }
 
+// The label at the top of a box, as on the lab pages: condensed capitals, with an icon only on callouts and screenshots.
+const ICONS = {
+  Tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
+  Note: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',
+  Caution: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>',
+  Danger: '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>',
+  Screenshot: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+};
+ICONS.Photo = ICONS.Screenshots = ICONS.Screenshot;
+function boxLabel(t) {
+  const p = h("p", { class: "boxlabel" });
+  if (ICONS[t]) p.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]}</svg>`;
+  p.append(t); return p;
+}
+
 // Image well: thumbnails plus add by click, drop or paste
 function imageWell(list, o = {}) {
   const wrap = h("div", { class: "well", tabindex: "0", "aria-label": (o.label || "Images") + ". Click, drop or paste an image." });
   const draw = () => {
-    wrap.replaceChildren(
+    wrap.replaceChildren(boxLabel(o.kind || "Screenshots"),
       ...list.map((id, i) => h("figure", { class: "thumb" }, images[id] ? h("img", { src: images[id], alt: "" }) : h("span", { class: "missing" }, "Image missing"),
         h("button", { class: "small ghost x", "aria-label": "Remove image", onclick: (e) => { e.stopPropagation(); list.splice(i, 1); commit(); draw(); } }, "✕"))),
       h("button", { class: "small addimg", onclick: () => pick() }, list.length ? "+ Add" : (o.prompt || "Add a screenshot")), h("span", { class: "wellhint" }, "or drop or paste it here"));
