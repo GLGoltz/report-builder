@@ -604,7 +604,7 @@ function drawLegend(root, ui) {
   text(g, x, y0, "d-legh", "VLANs", "start");
   vs.forEach((v, i) => {
     const y = y0 + 12 + i * step, svi = dev("sw").svis.find((s) => vnum(s.vlan) === v);
-    const r = el("g", { class: "leg", "data-leg": v, ...(ui ? { tabindex: 0, role: "button", "aria-label": `VLAN ${v}. Hover to highlight it.` } : {}) }, g);
+    const r = el("g", { class: "leg", "data-leg": v, ...(ui ? { tabindex: 0, role: "button", "aria-label": `VLAN ${v}. Highlights its cables.` } : {}) }, g);
     el("rect", { x, y, width: 14, height: 14, fill: vcolor(v) }, r);
     text(r, x + 22, y + 11.5, "d-legt", "VLAN " + v + (svi && svi.address ? "   " + netOf(svi.address, svi.mask) : ""), "start");
   });
@@ -652,8 +652,8 @@ function unplug(key) {
 svg.addEventListener("click", (e) => { const u = e.target.closest("[data-unplug]"); if (u) unplug(u.dataset.unplug); });
 svg.addEventListener("keydown", (e) => { const u = e.target.closest?.("[data-unplug]"); if (u && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); unplug(u.dataset.unplug); } });
 function focusVlan(v) {
-  svg.classList.toggle("vfocus", !!v);
-  svg.querySelectorAll("[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
+  // Only the cables of that VLAN change. Everything else stays as it is.
+  svg.querySelectorAll(".lk[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
   svg.querySelectorAll("[data-leg]").forEach((n) => n.classList.toggle("hl", n.dataset.leg === v));
 }
 svg.addEventListener("pointerover", (e) => { const l = e.target.closest?.("[data-leg]"); if (l) focusVlan(l.dataset.leg); });
@@ -876,7 +876,7 @@ function help() {
     sec("Enter settings"),
     h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
-    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a moving stripe in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
+    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a moving stripe in the color of each of its VLANs. To highlight the cables of one VLAN, point to its name in the legend."),
     sec("Remove a cable"),
     h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then select Delete cable. Undo restores the cable."),
     sec("Your logo"),

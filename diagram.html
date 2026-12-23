@@ -186,9 +186,9 @@ table.topo.conn td:nth-child(2),table.topo.conn td:nth-child(4),table.topo.conn 
 .d-legh{font:700 14px "Bahnschrift Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif;fill:#1c1c1c;letter-spacing:.08em;text-transform:uppercase}
 .d-legt{font:13px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
 .leg{cursor:default}
-.leg:focus-visible{outline:none}.leg:focus-visible .d-legt{font:13px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
-#svg [data-vl],#svg .dev{transition:opacity .2s ease}
-#svg.vfocus .lk:not(.hl),#svg.vfocus .dev:not(.hl):not(:has(.hl)),#svg.vfocus .k-switch .port:not(.hl),#svg.vfocus .vm:not(.hl),#svg.vfocus .leg:not(.hl){opacity:.16}
+.leg:focus{outline:none}.leg.hl .d-legt{font-weight:700;fill:#1c1c1c}
+.d-link{transition:stroke-width .15s ease}
+.lk.hl .d-link{stroke-width:8}.lk.hl .d-case{stroke-width:13}
 /* Motion: CSS only */
 .lk.fresh .d-link:not(.stripe){animation:drawin .7s ease-out}
 @keyframes drawin{from{stroke-dasharray:2000;stroke-dashoffset:2000}to{stroke-dasharray:2000;stroke-dashoffset:0}}
@@ -902,7 +902,7 @@ function drawLegend(root, ui) {
   text(g, x, y0, "d-legh", "VLANs", "start");
   vs.forEach((v, i) => {
     const y = y0 + 12 + i * step, svi = dev("sw").svis.find((s) => vnum(s.vlan) === v);
-    const r = el("g", { class: "leg", "data-leg": v, ...(ui ? { tabindex: 0, role: "button", "aria-label": `VLAN ${v}. Hover to highlight it.` } : {}) }, g);
+    const r = el("g", { class: "leg", "data-leg": v, ...(ui ? { tabindex: 0, role: "button", "aria-label": `VLAN ${v}. Highlights its cables.` } : {}) }, g);
     el("rect", { x, y, width: 14, height: 14, fill: vcolor(v) }, r);
     text(r, x + 22, y + 11.5, "d-legt", "VLAN " + v + (svi && svi.address ? "   " + netOf(svi.address, svi.mask) : ""), "start");
   });
@@ -950,8 +950,8 @@ function unplug(key) {
 svg.addEventListener("click", (e) => { const u = e.target.closest("[data-unplug]"); if (u) unplug(u.dataset.unplug); });
 svg.addEventListener("keydown", (e) => { const u = e.target.closest?.("[data-unplug]"); if (u && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); unplug(u.dataset.unplug); } });
 function focusVlan(v) {
-  svg.classList.toggle("vfocus", !!v);
-  svg.querySelectorAll("[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
+  // Only the cables of that VLAN change. Everything else stays as it is.
+  svg.querySelectorAll(".lk[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
   svg.querySelectorAll("[data-leg]").forEach((n) => n.classList.toggle("hl", n.dataset.leg === v));
 }
 svg.addEventListener("pointerover", (e) => { const l = e.target.closest?.("[data-leg]"); if (l) focusVlan(l.dataset.leg); });
@@ -1174,7 +1174,7 @@ function help() {
     sec("Enter settings"),
     h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
-    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a moving stripe in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
+    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a moving stripe in the color of each of its VLANs. To highlight the cables of one VLAN, point to its name in the legend."),
     sec("Remove a cable"),
     h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then select Delete cable. Undo restores the cable."),
     sec("Your logo"),
