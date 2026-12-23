@@ -91,6 +91,7 @@ function logoWell() {
       h("button", { class: "small", onclick: async () => { const f = await pickFile("image/png,image/jpeg,image/webp"); if (f) use(f, false); } }, doc.meta.logo ? "Change logo" : "Upload logo"),
       last ? h("button", { class: "small ghost", onclick: () => use(last, true) }, "Keep the original instead") : null,
       doc.meta.logo ? h("button", { class: "small trash", title: "Remove the logo", "aria-label": "Remove the logo", onclick: () => { doc.meta.logo = ""; last = null; commit(); draw(); reloadDiagram(); recolor(); } }, ico("trash")) : null),
+    h("p", { class: "hintline", style: "margin:0;flex-basis:100%" }, "Preferred size: 800 × 400 pixels or larger, wider than tall. Use a PNG with a transparent background, or a JPG."),
     doc.meta.logo ? h("div", { class: "swatches" }, h("i", { style: "background:var(--acc)" }), h("i", { style: "background:var(--acc-fill)" }),
       h("span", { class: "hintline" }, doc.meta.stdColors ? "The Report Builder uses its standard colors." : "The Report Builder's colors come from your logo."),
       h("button", { class: "small", onclick: () => { doc.meta.stdColors = !doc.meta.stdColors; commit(); draw(); recolor(); reloadDiagram(); } }, doc.meta.stdColors ? "Use logo colors" : "Use standard colors")) : null].filter(Boolean));

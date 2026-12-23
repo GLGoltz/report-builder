@@ -1144,10 +1144,10 @@ function drawInto(root, ui) {
 function drawLogo(root, ui) {
   const sw = dev("sw"), { w, h } = boxSize(sw), lw = 190, lh = Math.min(120, h - 30), x = sw.x + w - lw - 20, y = sw.y + 4 + (h - 4 - lh) / 2, logo = doc.meta.logo;
   if (!logo && !ui) return;
-  const g = el("g", ui ? { "data-logo": "1", class: "logo-slot" + (logo ? "" : " empty"), tabindex: 0, role: "button", "aria-label": logo ? "Company logo. Select to change or remove the logo." : "Upload logo PNG or JPG" } : {}, root);
+  const g = el("g", ui ? { "data-logo": "1", class: "logo-slot" + (logo ? "" : " empty"), tabindex: 0, role: "button", ...(logo ? { "aria-label": "Company logo. Select to change or remove the logo." } : {}) } : {}, root);
   if (logo) { el("image", { href: logo, x, y, width: lw, height: lh, preserveAspectRatio: "xMidYMid meet", class: "d-logo" }, g); if (ui) el("rect", { x: x - 6, y: y - 4, width: lw + 12, height: lh + 8, class: "logo-hit" }, g); return; }
   el("rect", { x, y, width: lw, height: lh, class: "logo-ph" }, g);
-  text(g, x + lw / 2, y + lh / 2 - 2, "logo-ph-t", "Upload logo", "middle"); text(g, x + lw / 2, y + lh / 2 + 17, "logo-ph-s", "PNG or JPG", "middle");
+  text(g, x + lw / 2, y + lh / 2 - 12, "logo-ph-t", "Upload logo", "middle"); text(g, x + lw / 2, y + lh / 2 + 7, "logo-ph-s", "PNG or JPG", "middle"); text(g, x + lw / 2, y + lh / 2 + 23, "logo-ph-s", "800 × 400 pixels or larger", "middle");
 }
 // ---- hardware outlines: each device drawn as a plain front view of the model in the rack, with no brand marks.
 const FACE = 34;   // height of a rack unit's front panel, at the bottom of the hypervisor and the NAS
@@ -1291,7 +1291,7 @@ function dropTarget(e, from) {
 }
 function logoClick() {
   if (!doc.meta.logo) { $("logofile").click(); return; }
-  ask("Company logo", [h("img", { src: doc.meta.logo, alt: "Your company logo", class: "logoprev" })],
+  ask("Company logo", [h("img", { src: doc.meta.logo, alt: "Your company logo", class: "logoprev" }), h("p", {}, "Preferred size: 800 × 400 pixels or larger, wider than tall. Use a PNG with a transparent background, or a JPG.")],
     [["Cancel"], ["Remove logo", () => { delete doc.meta.logo; commit(); renderAll(); }, "danger"], ["Change logo", () => $("logofile").click(), "primary"]]);
 }
 svg.addEventListener("click", (e) => { if (e.target.closest("[data-logo]")) logoClick(); });
@@ -1579,7 +1579,7 @@ function help() {
     sec("Zoom"),
     h("p", {}, "To zoom, scroll over the diagram or move the slider beside the diagram. To move around a zoomed diagram, drag an empty area. To see the whole diagram again, select the percentage."),
     sec("Your logo"),
-    h("p", {}, "Select Upload logo on the switch and choose a PNG or JPG. To change or remove the logo, select it. The Team Log cover shows the same logo, and you can also upload the logo there."),
+    h("p", {}, "Select Upload logo on the switch and choose a PNG or JPG, preferably 800 × 400 pixels or larger and wider than tall. To change or remove the logo, select it. The Team Log cover shows the same logo, and you can also upload the logo there."),
     sec("Save and share"),
     h("p", {}, "The diagram is saved in your team file and appears in every Cyber Hub export. To export a picture, or to send a view-only link, select File at the top of the page."),
     sec("The addressing plan"),
