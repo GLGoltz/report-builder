@@ -291,9 +291,9 @@
   "num": "05",
   "title": "Switch Ports and DHCP",
   "questions": [
-   "What would happen to the Proxmox host's own traffic if XG3's untagged VLAN were 20?",
-   "Before you test: if the switch's default route were missing, which row would fail first, and why?",
-   "After you test: what does each passing row prove? Explain any result that didn't match your prediction."
+   "A team sets the untagged VLAN on XG3 to 20. What happens to the Proxmox host's own traffic, and why?",
+   "Answer before you test. Suppose the switch has no default route. Which row of the connectivity checkpoint fails first, and why?",
+   "Answer after you test. What does each passing row prove? Explain any result that didn't match your prediction."
   ],
   "deliverables": [
    {
@@ -305,7 +305,7 @@
     "checks": [
      [
       "Trunk",
-      "XG3 with the right untagged and tagged VLANs"
+      "XG3 with the correct untagged and tagged VLANs"
      ],
      [
       "Access",
