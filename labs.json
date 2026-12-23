@@ -243,15 +243,19 @@
     "title": "Management services",
     "role": "Core switch",
     "kind": "Screenshot",
-    "instr": "Show the switch's management services page, with the status of each service.",
+    "instr": "Show the status of each management service beside the active access rule.",
     "checks": [
      [
-      "Enabled",
-      "SSH and HTTPS"
+      "On",
+      "SSH, HTTPS and HTTP"
      ],
      [
-      "Disabled",
-      "Telnet and HTTP"
+      "Off",
+      "Telnet"
+     ],
+     [
+      "Access rule",
+      "HTTP is allowed only from 192.168.1.0/24"
      ]
     ]
    },
