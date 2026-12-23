@@ -299,3 +299,16 @@ input.vl{border-left:6px solid var(--v)}
 @media (prefers-reduced-motion:reduce){.panel,.main.open .panel{transition:none}}
 @media (max-width:900px){.main{overflow:visible}.panel{width:auto;margin:0;display:none}.main.open .panel{display:block}}
 @media (min-width:901px) and (max-width:1180px){.panel{width:340px;margin-right:-340px}.viewrow{gap:8px}.tools{gap:6px;flex-wrap:nowrap}.viewtabs button{padding:8px 9px}.ib{width:40px}#b-fit{min-width:54px}.tg:last-child{gap:6px}}
+/* Zoom: a slider down the left side of the drawing */
+.canrow{flex:1 1 auto;min-height:0;display:flex}.canrow #svg{flex:1 1 0;min-width:0;width:auto}
+.zoombar{flex:none;width:48px;display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #d5d5d2;border-right:0}
+.zoombar button,.zoombar button:disabled{width:100%;border:0;min-width:0;padding:0;flex:none;min-height:44px}.zoombar #b-fit{font-size:13px;border-top:1px solid #d5d5d2;min-width:0}
+#zoom{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;flex:1 1 0;min-height:80px;max-height:260px;width:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+#zoom::-webkit-slider-runnable-track{width:6px;background:linear-gradient(to top,var(--acc) var(--f,0%),#d5d5d2 var(--f,0%))}
+#zoom::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:14px;margin-left:-9px;background:#fff;border:2px solid var(--acc)}
+#zoom:hover::-webkit-slider-thumb,#zoom:active::-webkit-slider-thumb{background:var(--acc-fill)}
+#zoom::-moz-range-track{width:6px;background:#d5d5d2}#zoom::-moz-range-progress{width:6px;background:var(--acc)}#zoom::-moz-range-thumb{width:20px;height:10px;border:2px solid var(--acc);border-radius:0;background:#fff}
+/* While a cable is being drawn, every interface is outlined as a place to drop it */
+#svg.wiring .dev:not(.src) .d-port,#svg.wiring .dev:not(.src) .d-tab{stroke:var(--acc)!important;stroke-width:2.2}#svg.wiring .dev:not(.src) .port.drop .d-port,#svg.wiring .dev:not(.src) .port.drop .d-tab{stroke-width:4;fill:var(--acc-soft)!important}
+@media (max-width:820px){.zoombar{display:none}}
+@media print{.zoombar{display:none}}

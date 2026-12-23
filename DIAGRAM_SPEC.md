@@ -93,7 +93,7 @@ format hint for something that isn't an address. A format hint is not an answer.
   angles. To record a cable, drag from a port, an interface tab or the dot on top of a device to the other end.
   Click a device or cable to edit it in the side panel, which slides in when something is selected and out again on Esc, Close or a click on an empty area.
   A click on a switch port or a firewall interface opens that port alone, with a button up to the whole device.
-  The drawing fits the space beside the panel. Scroll, pinch, + and - zoom; a drag on an empty area moves a zoomed drawing.
+  The drawing fits the space beside the panel. A slider on the left, scroll, pinch, + and - zoom; a drag on an empty area moves a zoomed drawing.
 - **Grid layout.** The drawing sits on a five-column grid (240-unit columns, 40-unit gaps, 40-unit margins): the
   provider and firewall span two columns, the Internet and guest laptops sit in the fourth, the logo, key and VLAN
   list in the fifth, the switch spans all five, and each host takes one column. Rows are 64 units apart. The SVG

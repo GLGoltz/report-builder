@@ -708,7 +708,7 @@ function renderSvg() {
   if (view === "table") renderTable();
   const gx = colX(4);
   const tips = hasContent() ? []
-    : ["To add a cable, drag from a", "labeled port to another device.", "", "To enter settings, select", "a device."];
+    : ["To add a cable, drag from a", "port to a port on another device.", "", "To enter settings, select", "a device."];
   const g = el("g", {}, svg);
   tips.forEach((s, i) => text(g, gx, 228 + i * 22, "ghint", s));
 }
@@ -716,12 +716,19 @@ function renderSvg() {
 // ------------------------------------------------------------------ canvas interaction
 const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
 let drag = null;
-function dropTarget(e) {
-  const t = document.elementFromPoint(e.clientX, e.clientY);
-  const p = t?.closest?.("[data-port]"), g = t?.closest?.("[data-dev]");
-  if (!g) return null;
-  const d = dev(g.dataset.dev);
-  return { device: d.id, port: p && portsFor(d).length ? p.dataset.port : "" };
+// A cable ends on an interface, never on the device itself. The nearest interface within reach of the pointer counts, so
+// the small tabs are easy to hit. "from" is left out: a cable cannot loop back to its own device.
+const REACH = 8;   // screen pixels
+function dropTarget(e, from) {
+  let best = null, near = REACH;
+  for (const n of svg.querySelectorAll("[data-port]")) {
+    if (n.dataset.pdev === from.device) continue;
+    const b = n.querySelector(".d-port,.d-tab").getBoundingClientRect(), gap = Math.hypot(Math.max(b.left - e.clientX, 0, e.clientX - b.right), Math.max(b.top - e.clientY, 0, e.clientY - b.bottom));
+    if (gap < near || (gap === 0 && near > 0)) { near = gap; best = n; }
+  }
+  if (!best) return null;
+  const d = dev(best.dataset.pdev);
+  return { device: d.id, port: portsFor(d).length ? best.dataset.port : "", node: best };
 }
 function logoClick() {
   if (HOST) { HOST.gotoCover?.(); return; }   // in the Report Builder the logo is added once, on the Team Log cover
@@ -785,18 +792,16 @@ svg.addEventListener("pointermove", (e) => {
   if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
   const p = toSvg(e);
   svg.querySelectorAll(".drop").forEach((n) => n.classList.remove("drop"));
-  const t = document.elementFromPoint(e.clientX, e.clientY);
-  const target = t?.closest?.("[data-port]") || t?.closest?.("[data-dev]");
-  const to = target && (target.dataset.dev || target.dataset.pdev) !== drag.from.device ? target : null;
-  if (to) to.classList.add("drop");
-  drawGhost(p, to && dropTarget(e));
+  svg.classList.add("wiring"); svg.querySelector(`[data-dev="${drag.from.device}"]`)?.classList.add("src");
+  const to = dropTarget(e, drag.from); to?.node.classList.add("drop");
+  drawGhost(p, to);
 });
 // The cable as it will look, from the port to the pointer. Over a device it snaps to the port it would use.
 function drawGhost(p, to) {
   const { from, g } = drag, A = dev(from.device), B = to && dev(to.device);
   const pa = anchor(A, from.port, B || [p.x, p.y]), sa = stubEnd(pa), wifi = isWifi({ a: from, b: to || {} });
   let pts, end = null;
-  if (B) { end = anchor(B, to.port || (B.kind === "isp" ? portsFor(B).find((q) => !occupied({ device: B.id, port: q }).length) : ""), A); pts = [pa, ...astar(sa, stubEnd(end), DIR[pa.side], blocks()), end]; }
+  if (B) { end = anchor(B, to.port, A); pts = [pa, ...astar(sa, stubEnd(end), DIR[pa.side], blocks()), end]; }
   else pts = DIR[pa.side][0] ? [pa, sa, { x: sa.x, y: p.y }, p] : [pa, sa, { x: p.x, y: sa.y }, p];
   pts = simplify(pts);
   g.replaceChildren();
@@ -809,11 +814,13 @@ function drawGhost(p, to) {
 const endDrag = (e) => {
   if (!drag) return;
   const dr = drag; drag = null;
-  dr.g.remove();
+  dr.g.remove(); svg.classList.remove("wiring"); svg.querySelector(".src")?.classList.remove("src");
   if (e.type === "pointercancel") { renderSvg(); return; }
   if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 6) { select({ type: "dev", id: dr.from.device, ...(["sw", "fw"].includes(dr.from.device) && dr.from.port ? { port: dr.from.port } : {}) }); return; }
-  const to = dropTarget(e);
-  if (to && to.device !== dr.from.device) addLink(dr.from, to); else renderSvg();
+  const to = dropTarget(e, dr.from);
+  if (to) { addLink(dr.from, { device: to.device, port: to.port }); return; }
+  renderSvg();
+  if (document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-dev]")) toast("Drop the cable on an interface, such as a labeled port.");
 };
 svg.addEventListener("pointerup", endDrag);
 svg.addEventListener("pointercancel", endDrag);
@@ -979,7 +986,7 @@ function editor(d) {
 }
 function portSelect(l, end) {
   const D = dev(end.device), ports = portsFor(D);
-  if (!ports.length) return h("span", { class: "muted" }, "Its network port");
+  if (!ports.length) return h("span", { class: "muted" }, nicOf(D));
   return h("select", { "aria-label": D.name + " port", onchange: (ev) => { setPort(l, end, ev.target.value); rerenderForms(); } },
     h("option", { value: "" }, "Choose…"), ports.map((p) => h("option", { value: p, selected: end.port === p }, p)));
 }
@@ -992,7 +999,7 @@ function help() {
   ask("How to use the Network Diagram", [
     h("p", {}, "The diagram is your team's record of the network on your rack. Near the end of each lab, a box titled “Update your network diagram” lists what to add."),
     sec("Record a cable"),
-    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the device at the other end. The cable follows the pointer. To record the port on that device, drop the cable on the port. If the port already has a cable, the new cable replaces the old cable."),
+    h("p", {}, "Drag from a labeled port, such as a switch port or a firewall interface, to the port on the device at the other end. The cable follows the pointer, and every port that can take the cable is outlined. If the port already has a cable, the new cable replaces the old cable."),
     sec("Enter settings"),
     h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. To see the settings of one port on the switch or the firewall, select the port. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
@@ -1005,7 +1012,7 @@ function help() {
     h("h3", {}, "Keyboard shortcuts"),
     h("table", { class: "topo keys" }, h("thead", {}, h("tr", {}, h("th", {}, "Keys"), h("th", {}, "Action"))), h("tbody", {}, [["Delete or Backspace", "Remove the selected cable"], ["Ctrl + Z", "Undo"], ["Ctrl + Y", "Redo"], ["Ctrl + S", "Save the team file"], ["+ and -", "Zoom in and out"], ["0", "Fit the whole diagram"], ["Esc", "Close the side panel"]].map(([k, v]) => h("tr", {}, h("td", {}, h("b", {}, k)), h("td", {}, v))))),
     sec("Zoom"),
-    h("p", {}, "Scroll over the diagram to zoom, or select the magnifying glasses. To move around a zoomed diagram, drag an empty area. To see the whole diagram again, select the percentage."),
+    h("p", {}, "To zoom, scroll over the diagram or move the slider beside the diagram. To move around a zoomed diagram, drag an empty area. To see the whole diagram again, select the percentage."),
     sec("Your logo"),
     h("p", {}, HOST ? "You can add or change your logo on the Team Log cover." : "Select Upload logo in the top corner of the diagram and choose a PNG or JPG. Select your logo again to change or remove it."),
     sec("Save and share"),
@@ -1033,7 +1040,7 @@ function portEditor(d, name) {
   const l = doc.links.find((x) => [x.a, x.b].some((e) => e.device === d.id && e.port === name)), o = l && (l.a.device === d.id && l.a.port === name ? l.b : l.a);
   out.push(sec("Cable"), l ? h("div", { class: "cabrow" }, h("span", {}, "Connected to ", h("b", {}, dev(o.device).name + (o.port ? " " + o.port : ""))),
     h("button", { class: "small trash", title: "Remove the cable", "aria-label": "Remove the cable", onclick: () => unplug(d.id + "|" + name) }, ico("trash")))
-    : h("p", { class: "muted" }, "No cable. Drag from the port to the device at the other end."));
+    : h("p", { class: "muted" }, "No cable. Drag from this port to the port on the device at the other end."));
   return out.filter(Boolean);
 }
 // The panel slides in when something is selected and out again when nothing is. The last contents stay while it slides out.
@@ -1065,13 +1072,16 @@ function applyZoom() {
   zoom.x = Math.min(VB.w - w, Math.max(0, zoom.x)); zoom.y = Math.min(VB.h - ht, Math.max(0, zoom.y));
   svg.setAttribute("viewBox", `${zoom.x} ${zoom.y} ${w} ${ht}`); svg.classList.toggle("zoomed", zoom.k > 1);
   $("b-fit").textContent = Math.round(zoom.k * 100) + "%"; $("b-out").disabled = $("b-fit").disabled = zoom.k <= 1; $("b-in").disabled = zoom.k >= 5;
+  // The slider is even in feel: each step multiplies the zoom by the same amount.
+  const s = $("zoom"); s.value = Math.round(Math.log(zoom.k) / Math.log(5) * 100); s.setAttribute("aria-valuetext", Math.round(zoom.k * 100) + "%"); s.style.setProperty("--f", s.value + "%");
 }
 function zoomBy(f, at) {
   const p = at || { x: zoom.x + VB.w / zoom.k / 2, y: zoom.y + VB.h / zoom.k / 2 }, k0 = zoom.k, k = Math.min(5, Math.max(1, k0 * f));
   zoom.x = p.x - (p.x - zoom.x) * k0 / k; zoom.y = p.y - (p.y - zoom.y) * k0 / k; zoom.k = k; applyZoom();
 }
+const ZSTEP = 1.1;   // one press of + or -
 const zoomFit = () => { zoom.k = 1; applyZoom(); };
-svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? 0.012 : 0.004)), toSvg(e)); }, { passive: false });
+svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? 0.008 : 0.0016)), toSvg(e)); }, { passive: false });
 // Drag an empty area to move a zoomed drawing. A press without a drag clears the selection. On a tablet, two fingers zoom.
 let pan = null; const touches = new Map();
 function startPan(e) { pan = { p: toSvg(e), sx: e.clientX, sy: e.clientY, moved: false }; svg.setPointerCapture(e.pointerId); }
@@ -1230,7 +1240,7 @@ let view = "canvas";
 function setView(v) {
   view = v;
   $("t-canvas").setAttribute("aria-selected", v === "canvas"); $("t-table").setAttribute("aria-selected", v === "table");
-  $("v-canvas").hidden = v !== "canvas"; tableView.hidden = v !== "table"; $("zoomtools").hidden = $("motiontools").hidden = v !== "canvas";
+  $("v-canvas").hidden = v !== "canvas"; tableView.hidden = v !== "table"; $("motiontools").hidden = v !== "canvas";
   renderSvg(); renderPanel();
 }
 let introDone = false;
@@ -1380,7 +1390,8 @@ function setStill(on, keep) {
   if (keep) try { localStorage.setItem(STILL_KEY, on ? "1" : "0"); } catch {}
 }
 for (const b of document.querySelectorAll("[data-i]")) b.innerHTML = uiIcon(b.dataset.i);
-$("b-in").onclick = () => zoomBy(1.4); $("b-out").onclick = () => zoomBy(1 / 1.4); $("b-fit").onclick = zoomFit;
+$("b-in").onclick = () => zoomBy(ZSTEP); $("b-out").onclick = () => zoomBy(1 / ZSTEP); $("b-fit").onclick = zoomFit;
+$("zoom").addEventListener("input", (e) => zoomBy(5 ** (e.target.value / 100) / zoom.k));
 requestAnimationFrame(waveFrame);
 $("b-motion").onclick = () => setStill(!still, true);
 setStill(still);
@@ -1391,12 +1402,12 @@ $("company").addEventListener("input", (e) => { doc.meta.company = e.target.valu
 $("company").addEventListener("change", commit);
 document.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
-  if (e.target.closest?.("input,textarea,select") && !((e.ctrlKey || e.metaKey) && k === "s")) return;
+  if (e.target.closest?.("input:not([type=range]),textarea,select") && !((e.ctrlKey || e.metaKey) && k === "s")) return;
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   if ((e.ctrlKey || e.metaKey) && k === "s" && HOST?.backup) { e.preventDefault(); HOST.backup(); }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); }
   if (e.key === "Escape" && sel && $("modal").hidden) select(null);
-  if (!e.ctrlKey && !e.metaKey && !e.altKey && view === "canvas") { if (k === "+" || k === "=") zoomBy(1.4); if (k === "-") zoomBy(1 / 1.4); if (k === "0") zoomFit(); }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && view === "canvas") { if (k === "+" || k === "=") zoomBy(ZSTEP); if (k === "-") zoomBy(1 / ZSTEP); if (k === "0") zoomFit(); }
   if ((e.key === "Delete" || e.key === "Backspace") && sel?.type === "link" && $("modal").hidden) { e.preventDefault(); deleteCable(sel.id); }
 });
 window.addEventListener("hashchange", () => start());

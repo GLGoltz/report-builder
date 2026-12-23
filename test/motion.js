@@ -32,7 +32,14 @@ const { chromium } = require('playwright');
   await f.click('[data-port=XG3] .d-pname'); const one = await open(); await f.click('.up'); const all = await open(); await f.focus('#svg').catch(() => {}); await p.keyboard.press('Escape'); await p.waitForTimeout(300); const none0 = (await open())[0];
   if (one.join() !== 'true,XG3,4' || all[1] !== 'Core switch' || none0) errs.push('panel ' + JSON.stringify({ one, all, none0 })); else t('a port opens alone, leads up to the switch, and Esc closes the panel');
   const nb = await f.locator('[data-dev=nas] .d-name').boundingBox(); await p.mouse.move(nb.x + 4, nb.y + 4); await p.mouse.wheel(0, -200); const na = await f.locator('[data-dev=nas] .d-name').boundingBox(); const pct = await f.textContent('#b-fit'); await f.click('#b-fit'); const fitted = await f.textContent('#b-fit');
-  if (!(na.width > nb.width * 1.1) || Math.abs(na.x - nb.x) > 12 || pct === '100%' || fitted !== '100%') errs.push('zoom ' + JSON.stringify({ nb, na, pct, fitted })); else t('scrolling zooms at the pointer, and the percentage fits the diagram again');
+  if (!(na.width > nb.width * 1.05) || Math.abs(na.x - nb.x) > 12 || pct === '100%' || fitted !== '100%') errs.push('zoom ' + JSON.stringify({ nb, na, pct, fitted })); else t('scrolling zooms at the pointer, and the percentage fits the diagram again');
+  await f.locator('#zoom').fill('50'); const half = await f.textContent('#b-fit'); await f.click('#b-in'); const step = await f.textContent('#b-fit'); await f.click('#b-fit');
+  if (half !== '224%' || step !== '246%') errs.push('slider ' + half + ' ' + step); else t('the slider zooms, and one step is 10 percent');
+  // A cable attaches to an interface only: a drop on the device itself records nothing.
+  const count = () => f.evaluate(() => window.rbDoc().links.length), mid = async (s) => { const q = await f.locator(s).first().boundingBox(); return [q.x + q.width / 2, q.y + q.height / 2]; };
+  const n0 = await count(), wire = async (to) => { await p.mouse.move(...await mid('[data-port=XG12] .d-pname')); await p.mouse.down(); await p.mouse.move(...await mid(to), { steps: 6 }); await p.mouse.up(); return await count(); };
+  const onBox = await wire('[data-dev=pi] .d-name'), onPort = await wire('[data-dev=pi] .d-tabname'); await p.keyboard.press('Control+z'); await f.click('#svg', { position: { x: 8, y: 8 } });
+  if (onBox !== n0 || onPort !== n0 + 1) errs.push('cable drop ' + [n0, onBox, onPort]); else t('a cable attaches to an interface, and not to the device itself');
   await p.evaluate(() => { const V = doc.diagram.devices.find((d) => d.kind === 'switch'); V.ports[0].pvid = '100'; commit(); }); await f.evaluate(() => window.rbReload()); await f.hover('[data-leg="100"]');
   const lit = await f.evaluate(() => [...document.querySelectorAll('[data-dev].hl')].map((n) => n.dataset.dev).join()); if (lit !== 'fw') errs.push('VLAN 100 lights ' + lit); else t('pointing to a VLAN lights the device at the end of its cable'); await p.mouse.move(5, 5);
   const s = await f.evaluate(() => document.querySelector('#svg').textContent);

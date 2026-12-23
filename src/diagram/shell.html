@@ -26,14 +26,21 @@
    </div>
    <div class="tools" role="toolbar" aria-label="Diagram tools">
     <span class="tg"><button id="b-undo" class="ib" data-i="undo" title="Undo (Ctrl+Z)" aria-label="Undo"></button><button id="b-redo" class="ib" data-i="redo" title="Redo (Ctrl+Y)" aria-label="Redo"></button></span>
-    <span class="tg" id="zoomtools"><button id="b-out" class="ib" data-i="zoomout" title="Zoom out (-)" aria-label="Zoom out"></button><button id="b-fit" title="Fit the whole diagram (0)">100%</button><button id="b-in" class="ib" data-i="zoomin" title="Zoom in (+)" aria-label="Zoom in"></button></span>
     <span class="tg" id="motiontools"><button id="b-motion" class="ib"></button></span>
     <span class="tg"><button id="b-help" class="ib helpb" data-i="help" title="How to use the diagram" aria-label="How to use the diagram"></button><button id="b-reset" class="ib trash" data-i="trash" title="Reset the diagram" aria-label="Reset the diagram"></button></span>
    </div>
   </div>
   <div id="v-canvas">
    <p class="scrollhint">Scroll sideways to see the whole diagram.</p>
-   <svg id="svg" viewBox="0 0 1600 800" role="application" aria-label="Network diagram. Select a device to edit it."></svg>
+   <div class="canrow">
+    <div class="zoombar" role="group" aria-label="Zoom">
+     <button id="b-in" class="ib" data-i="plus" title="Zoom in (+)" aria-label="Zoom in"></button>
+     <input type="range" id="zoom" min="0" max="100" step="1" value="0" orient="vertical" aria-label="Zoom" aria-orientation="vertical">
+     <button id="b-out" class="ib" data-i="minus" title="Zoom out (-)" aria-label="Zoom out"></button>
+     <button id="b-fit" title="Fit the whole diagram (0)">100%</button>
+    </div>
+ <svg id="svg" viewBox="0 0 1600 800" role="application" aria-label="Network diagram. Select a device to edit it."></svg>
+   </div>
   </div>
   <div id="v-table" class="tableview" hidden></div>
  </section>
