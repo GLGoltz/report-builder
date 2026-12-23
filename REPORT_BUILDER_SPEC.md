@@ -205,6 +205,8 @@ Explanations go in the line under a heading, kept to one sentence where possible
 
 Every export has the logo at the top: on the cover page, above a single Cyber Hub or diagram PDF (`runTop`), and beside the title of the diagram PNG.
 
+The top bar shows the company name, with "Report Builder · Rack 4" under it, as the team types. With no company name it shows "Report Builder".
+
 Status dots use the logo color too (`html.logo-colors`); with standard colors they stay purple, orange and green.
 
 The team's logo and company name lead the top bar on every tab. The accent colors come from the logo (`src/shared.js`,

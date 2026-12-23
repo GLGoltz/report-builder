@@ -42,7 +42,7 @@ function logCover() {
     h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
         field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => (renderBrand()) }),
-        field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
+        field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => { renderRail(); renderBrand(); } }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
     h("h3", {}, "Team roster"),

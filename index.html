@@ -1365,7 +1365,7 @@ function logCover() {
     h("div", { class: "card" }, boxLabel("Company details"),
       h("div", { class: "grid2" },
         field("Company name", doc.meta, "company", { req: true, wide: true, oninput: () => (renderBrand()) }),
-        field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => renderRail() }),
+        field("Rack number", c, "rack", { req: true, placeholder: "1 to 8", oninput: () => { renderRail(); renderBrand(); } }),
         field("Semester", c, "semester", { placeholder: "Spring 2027" })),
       h("label", {}, "Logo"), logoWell()),
     h("h3", {}, "Team roster"),
@@ -2389,9 +2389,9 @@ function renderPanel() {
 // The team's logo and name lead every tab, in the space the app's name takes until there is a logo.
 function renderBrand() {
   const go = () => { state.tab = "log"; state.log = "cover"; state.sel = null; renderAll(); $("work").scrollTop = 0; }, b = $("brand"), { logo, company } = doc.meta;
-  const key = logo + "|" + company; if (b.dataset.key === key) return; b.dataset.key = key;
+  const rack = rackNum(), key = [logo, company, rack].join("|"); if (b.dataset.key === key) return; b.dataset.key = key;
   b.replaceChildren(...[logo ? h("button", { class: "brandlogo", title: "Go to the cover page", "aria-label": `${company || "Company"} logo. Go to the cover page.`, onclick: go }, h("img", { src: logo, alt: "" })) : null,
-    h("div", { class: "brandtx" }, h("b", {}, logo && company ? company : "Report Builder"), h("small", {}, logo && company ? "Report Builder" : company || "Cyber Hub"))].filter(Boolean));
+    h("div", { class: "brandtx" }, h("b", { title: company || null }, company || "Report Builder"), h("small", {}, (company ? "Report Builder" : "Cyber Hub") + (rack ? " · Rack " + rack : "")))].filter(Boolean));
 }
 function renderAll() {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === state.tab));
