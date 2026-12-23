@@ -670,10 +670,10 @@ function hardware(g, d, w, h) {
   } else if (d.kind === "switch") {
     ears(0, h);
   } else if (d.kind === "firewall") {
-    // A small desktop unit with feet, status lights, and one antenna on a hinge at the left side. The antenna stands
-    // in the margin and reaches up beside the ISP, never over the ISP.
+    // A small desktop unit with feet, status lights, and one antenna on a hinge at the left side. The antenna leans
+    // slightly left in the margin and reaches up beside the ISP, never over the ISP.
     R(-9, 26, 9, 16); R(-21, 22, 12, 24);
-    P("M-20,22L-19,-128Q-15,-134 -11,-128L-10,22Z", "d-hw"); P("M-20,8H-10");
+    P("M-20,22L-32,-127Q-28,-133 -24,-128L-10,22Z", "d-hw"); P("M-21,9L-11,8");
     R(w - 60, h, 26, 5); R(150, h, 26, 5);
     for (let i = 0; i < 5; i++) R(w - 92 + i * 14, 18, 8, 4, "d-hw hole");
   } else if (d.kind === "isp") {
