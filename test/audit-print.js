@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const OUT = process.argv[2];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
-  await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '2'); } catch {} });
+  await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '3'); } catch {} });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(500);
   await p.evaluate(() => { doc.meta.company = 'Northwind Security Consulting Group'; Object.assign(doc.log.cover, { rack: '4', semester: 'Spring 2027', chat: 'Discord and a group text' });
     doc.log.cover.roster = [['Ana Ramos-Villanueva', 'aramos@student.chaffey.edu'], ['Jay Lee', 'jlee@student.chaffey.edu'], ['Priya Natarajan', 'pnatarajan@student.chaffey.edu'], ['Marcus Okafor-Williams', 'mokafor@student.chaffey.edu']].map(([n, e]) => ({ name: n, email: e }));

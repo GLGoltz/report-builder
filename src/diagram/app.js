@@ -165,8 +165,8 @@ function select(s) { sel = s; renderSvg(); renderPanel(); }
 // ------------------------------------------------------------------ VLAN colors
 // Each VLAN number gets the next free color the first time it appears and keeps it, so colors never shuffle as
 // a team adds VLANs. Colors are only ever derived from what the team entered.
-const VPAL = ["#008fd4", "#cf630c", "#9d69d2", "#20a04e", "#c65b93", "#b67800", "#1d9999", "#d55853"];
-const VPAL_TEXT = ["#026a9d", "#9c4700", "#8048b6", "#007132", "#8e3665", "#815b04", "#016869", "#b63132"];   // behind white text
+const VPAL = ["#008fd4", "#cf630c", "#9d69d2", "#20a04e", "#c65b93", "#1d9999", "#d55853", "#b67800"];
+const VPAL_TEXT = ["#026a9d", "#9c4700", "#8048b6", "#007132", "#8e3665", "#016869", "#b63132", "#815b04"];   // behind white text
 const vnum = (v) => { const s = String(v ?? "").trim(); return /^\d{1,4}$/.test(s) && +s >= 1 && +s <= 4094 ? String(+s) : ""; };
 function portVlans(p) {
   if (!p || p.shutdown) return [];
@@ -208,10 +208,31 @@ function assignVlanColors() {
 }
 const vpick = (v, pal, none) => { const i = doc.meta.vlanColors?.[v]; return i === undefined ? none : pal[i % pal.length]; };
 const vcolor = (v) => vpick(v, VPAL, "#5f6368"), vtext = (v) => vpick(v, VPAL_TEXT, "#5f6368");
+const tint = (hex) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.13 + 255 * 0.87).toString(16).padStart(2, "0")).join("");
 // The VLANs a cable carries: those of the switch port at either end.
 function linkVlans(l) {
   for (const e of [l.a, l.b]) if (e.device === "sw" && e.port) return portVlans(dev("sw").ports.find((p) => p.name === e.port));
   return [];
+}
+// Which side of a cable starts connections: ab is l.a toward l.b, ba the reverse. Replies always travel back, so the
+// arrows show who may start, as a firewall policy does. The firewall's cables follow the policies the team entered;
+// until there is one, both directions are shown.
+function linkFlow(l) {
+  const A = dev(l.a.device), B = dev(l.b.device), out = (fromA, fromB) => ({ ab: fromA, ba: fromB });
+  const fwA = A.kind === "firewall", fw = fwA ? A : B.kind === "firewall" ? B : null;
+  if (fw) {
+    const port = fwA ? l.a.port : l.b.port, set = fw.policies.filter((p) => p.from && p.to);
+    if (!set.length || !port) return out(true, true);
+    const enters = set.some((p) => p.from === port);
+    // The firewall itself contacts the ISP for DNS and time.
+    const leaves = set.some((p) => p.to === port) || (fwA ? B : A).kind === "isp";
+    return fwA ? out(leaves, enters) : out(enters, leaves);
+  }
+  if (A.kind === "laptop") return out(true, false);     // a laptop is a client
+  if (B.kind === "laptop") return out(false, true);
+  if (A.kind === "nas") return out(false, true);        // storage answers, and does not start connections
+  if (B.kind === "nas") return out(true, false);
+  return out(true, true);
 }
 // A device's own VLAN: the access port it plugs into, else the SVI subnet its address falls in.
 function devVlan(d) {
@@ -281,22 +302,30 @@ function portRect(sw, name) {
   return { x, y: sw.y + (h - PORT_H) / 2, w: PORT_W, h: PORT_H, cx: x + PORT_W / 2 };
 }
 // Firewall interface tabs and the provider's Uplink and Internet Wi-Fi tabs sit on the box edges
+// These tabs line up with switch ports XG1 and XG2 below, so the planned cables run straight.
+const TAB_X = 20 + PORT_W / 2 - TAB_W / 2;
+// A host's plug sits under its switch port when that port is above the host, so the cable runs straight. Otherwise it is centered.
+function nicX(d) {
+  const { w } = boxSize(d), mid = d.x + w / 2, l = doc.links.find((x) => (x.a.device === d.id && x.b.device === "sw") || (x.b.device === d.id && x.a.device === "sw"));
+  const p = l && portRect(dev("sw"), (l.a.device === "sw" ? l.a : l.b).port);
+  return p && p.cx >= d.x + 45 && p.cx <= d.x + w - 45 ? p.cx : mid;
+}
 function tabRect(d, name) {
   const { w, h } = boxSize(d);
   if (d.kind === "isp") {
-    if (name === "Uplink") return { x: d.x + 30, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
+    if (name === "Uplink") return { x: d.x + TAB_X, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
     if (name === "Internet Wi-Fi") return { x: d.x + w - 50, y: d.y + h / 2 - TAB_H / 2, w: 100, h: TAB_H, side: "right" };
     return null;
   }
   if (ENDPOINT.has(d.kind) && d.kind !== "vm") {
     const tw = 74;
     if (d.id === "isplap" || d.id === "guest") return { x: d.x - tw + 32, y: d.y + h / 2 - TAB_H / 2, w: tw, h: TAB_H, side: "left" };
-    return { x: d.x + w / 2 - tw / 2, y: d.y - TAB_H / 2, w: tw, h: TAB_H, side: "top" };
+    return { x: nicX(d) - tw / 2, y: d.y - TAB_H / 2, w: tw, h: TAB_H, side: "top" };
   }
   if (d.kind !== "firewall") return null;
-  if (name === "wan1") return { x: d.x + 30, y: d.y - TAB_H / 2, w: TAB_W, h: TAB_H, side: "top" };
-  if (name === "lan") return { x: d.x + 30, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
-  if (name === "dmz") return { x: d.x + 30 + PITCH, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
+  if (name === "wan1") return { x: d.x + TAB_X, y: d.y - TAB_H / 2, w: TAB_W, h: TAB_H, side: "top" };
+  if (name === "lan") return { x: d.x + TAB_X, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
+  if (name === "dmz") return { x: d.x + TAB_X + PITCH, y: d.y + h - TAB_H / 2, w: TAB_W, h: TAB_H, side: "bottom" };
   if (name === "guest Wi-Fi") return { x: d.x + w - 45, y: d.y + h / 2 - TAB_H / 2, w: 90, h: TAB_H, side: "right" };
   return null;
 }
@@ -408,7 +437,7 @@ function routeAll() {
     const [s, o] = l.a.device === "sw" ? [l.a, l.b] : l.b.device === "sw" ? [l.b, l.a] : [null, null];
     if (!s || !hostSet.has(o.device)) continue;
     const pr = portRect(sw, s.port), od = dev(o.device);
-    const from = pr ? pr.cx : swR.x + swR.w / 2, to = od.x + HOST_W / 2;
+    const from = pr ? pr.cx : swR.x + swR.w / 2, to = nicX(od);
     down.push({ l, from, to, lo: Math.min(from, to), hi: Math.max(from, to), left: to < from });
   }
   const order = [...down.filter((c) => c.left).sort((a, b) => a.to - b.to), ...down.filter((c) => !c.left).sort((a, b) => b.to - a.to)];
@@ -447,6 +476,15 @@ function routeAll() {
   svg.setAttribute("viewBox", `0 0 ${VB.w} ${VB.h}`);
 }
 const SWX_END = () => M + CW + M;
+// The same right-angle path, moved q units to the right of its direction of travel.
+function shift(pts, q) {
+  if (!q) return pts;
+  const nor = (a, b) => ({ x: -Math.sign(Math.round(b.y - a.y)) * q, y: Math.sign(Math.round(b.x - a.x)) * q });
+  return pts.map((p, i) => {
+    const m = i ? nor(pts[i - 1], p) : null, n = i < pts.length - 1 ? nor(p, pts[i + 1]) : null;
+    return { x: p.x + ((m?.x || 0) || (n?.x || 0)), y: p.y + ((m?.y || 0) || (n?.y || 0)) };
+  });
+}
 function pathOf(pts) {
   let d = `M${pts[0].x},${pts[0].y}`;
   for (let i = 1; i < pts.length - 1; i++) {
@@ -466,11 +504,11 @@ function portMode(p) {
   return ["", ""];
 }
 // A plug where a cable meets a port or a device
-function plug(g, a, wifi) {
+function plug(g, a, wifi, lv) {
   if (wifi) { el("circle", { cx: a.x, cy: a.y, r: 4.5, class: "d-plug" }, g); return; }
   const [dx, dy] = DIR[a.side], v = dx === 0;
   const w = v ? 16 : 11, h = v ? 11 : 16;
-  el("rect", { x: a.x - w / 2 + dx * 3, y: a.y - h / 2 + dy * 3, width: w, height: h, class: "d-plug" }, g);
+  el("rect", { x: a.x - w / 2 + dx * 3, y: a.y - h / 2 + dy * 3, width: w, height: h, class: "d-plug", style: lv.length === 1 ? `fill:${vtext(lv[0])}` : null }, g);
 }
 
 function drawInto(root, ui) {
@@ -508,8 +546,8 @@ function drawInto(root, ui) {
       transform: `translate(${d.x},${d.y})`, ...(nests ? {} : a11y) }, gd);
     el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, nests && ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
     const lines = valueLines(d);
-    // One rule across the top, the same as every read-it box: the device's VLAN color, or ink when it has no single VLAN.
-    el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : "#1c1c1c" }, g);
+    // One rule across the top, the same as every read-it box: the device's VLAN color, or amber when it has no single VLAN.
+    el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : "#b67800" }, g);
     if (d.kind === "switch") {
       const tx = w - SW_TEXT_W + 6;
       el("line", { x1: tx - 14, y1: 14, x2: tx - 14, y2: h - 14, class: "d-div" }, g);
@@ -518,8 +556,8 @@ function drawInto(root, ui) {
       for (const p of d.ports) {
         const r = portRect(d, p.name), [mode, vl] = portMode(p), on = connected.has(d.id + "|" + p.name);
         const pg = el("g", { class: "port" + (p.shutdown ? " off" : "") + (on ? " on" : ""), ...(ui ? { "data-port": p.name, "data-pdev": d.id } : {}) }, g);
-        el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, class: "d-port" }, pg);
         const pv = portVlans(p);
+        el("rect", { x: r.x - d.x, y: r.y - d.y, width: r.w, height: r.h, class: "d-port", style: pv.length === 1 ? `fill:${tint(vcolor(pv[0]))};stroke:${on ? vtext(pv[0]) : vcolor(pv[0])}` : null }, pg);
         if (pv.length) {
           pg.setAttribute("data-vl", pv.join(" "));
           const bw = (r.w - 8) / pv.length;
@@ -561,7 +599,8 @@ function drawInto(root, ui) {
     for (const name of tabs) {
       const t = tabRect(d, name), on = single ? doc.links.some((l) => l.a.device === d.id || l.b.device === d.id) : connected.has(d.id + "|" + name);
       const tg = el("g", { class: "port" + (on ? " on" : ""), ...(ui ? { "data-port": name, "data-pdev": d.id } : {}) }, g);
-      el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, class: "d-tab" }, tg);
+      const tl = on && doc.links.find((l) => [l.a, l.b].some((e) => e.device === d.id && (single || e.port === name))), tv = tl ? linkVlans(tl) : [];
+      el("rect", { x: t.x - d.x, y: t.y - d.y, width: t.w, height: t.h, class: "d-tab", style: tv.length === 1 ? `fill:${tint(vcolor(tv[0]))};stroke:${vtext(tv[0])}` : null }, tg);
       text(tg, t.x - d.x + t.w / 2, t.y - d.y + 15, "d-tabname", name, "middle");
       if (ui && on) ux.push([t.x + t.w - 1, t.y + 1, d.id, single ? "" : name, `${d.name} ${name}`]);
     }
@@ -576,19 +615,39 @@ function drawInto(root, ui) {
       "data-link": l.id, ...(lv.length ? { "data-vl": lv.join(" ") } : {}) }, gl);
     const down = [l.a, l.b].some((e) => e.device === "sw" && dev("sw").ports.find((p) => p.name === e.port)?.shutdown);
     if (down) g.classList.add("down");
+    // Every cable looks the same: its VLAN color, with one row of arrows for each direction that can start a connection.
+    const f = linkFlow(l), rev = [...r.pts].reverse(), two = f.ab && f.ba && !wifi;
+    const lanes = (two ? [shift(r.pts, 2.5), shift(rev, 2.5)] : [f.ba && !f.ab ? rev : r.pts]).map(pathOf);
     if (!wifi) el("path", { d: path, class: "d-case" }, g);
     if (lv.length === 1) el("path", { d: path, class: "d-link", style: `stroke:${vcolor(lv[0])}` }, g);
     else if (lv.length > 1) {
-      // A trunk: one dash per VLAN, repeating along the cable.
-      const seg = 14, gap = seg * (lv.length - 1);
-      lv.forEach((v, i) => el("path", { d: path, class: "d-link stripe", style: `stroke:${vcolor(v)};stroke-dasharray:${seg} ${gap};stroke-dashoffset:${-i * seg};stroke-linecap:butt;--from:${-i * seg}px;--to:${-(i + lv.length) * seg}px;--dur:${(lv.length * seg / 45).toFixed(2)}s` }, g));
+      // A trunk: a fixed band in the color of each VLAN, repeating along the cable. The arrows are the same as on any cable.
+      const seg = 22, gap = seg * (lv.length - 1);
+      lv.forEach((v, i) => el("path", { d: path, class: "d-link stripe", style: `stroke:${vcolor(v)};stroke-dasharray:${seg} ${gap};stroke-dashoffset:${-i * seg};stroke-linecap:butt` }, g));
     } else el("path", { d: path, class: "d-link" + (wifi ? " wifi" : "") }, g);
-    if (ui && !down && !wifi && lv.length < 2) el("path", { d: path, class: "flow" }, g);
-    r.ends.forEach((a) => plug(g, a, wifi));
+    if (!down && (f.ab || f.ba)) lanes.forEach((lane, i) => arrows(g, lane, wifi ? "air" : two ? "" : "one", ui, i * 0.5));
+    r.ends.forEach((a) => plug(g, a, wifi, lv));
     if (ui) el("path", { d: path, class: "hit" }, g);
   }
   if (ux.length) { const gu = el("g", { class: "unplugs" }, root); for (const a of ux) unplugBtn(gu, ...a); }
+  // The key sits under the logo, on screen and in exports.
+  ["Solid: cable.  Dashed: Wi-Fi.", "Arrows: who starts a connection."].forEach((s, i) => text(root, colX(4), 172 + i * 19, "d-sub", s));
   drawLegend(root, ui);
+}
+const SPEED = 40, STEP = 26;   // units a second, and units between arrows
+// Arrows along one lane. On screen each arrow moves one gap and starts again; in an export they stand still.
+function arrows(g, d, kind, ui, lag = 0) {
+  const track = document.createElementNS(NS, "path"); track.setAttribute("d", d);
+  const len = track.getTotalLength(), n = Math.max(1, Math.round(len / STEP)), gap = len / n;
+  for (let i = 0; i < n; i++) {
+    const at = { d: kind === "air" ? "M-3,-4L2,0L-3,4" : kind === "one" ? "M-2,-2.6L1.4,0L-2,2.6" : "M-1.5,-1.8L1,0L-1.5,1.8", class: "d-arr " + kind };
+    if (ui) at.style = `offset-path:path("${d}");--from:${(i * gap).toFixed(2)}px;--to:${((i + 1) * gap).toFixed(2)}px;--dur:${(gap / SPEED).toFixed(3)}s;--lag:${(-lag * gap / SPEED).toFixed(3)}s`;
+    else {
+      const q = (i + 0.5 + lag * 0.8) * gap, a = track.getPointAtLength(q - 0.5), b = track.getPointAtLength(q + 0.5);
+      at.transform = `translate(${((a.x + b.x) / 2).toFixed(2)},${((a.y + b.y) / 2).toFixed(2)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI).toFixed(1)})`;
+    }
+    el("path", at, g);
+  }
 }
 function unplugBtn(g, cx, cy, devId, port, label) {
   const b = el("g", { class: "unplug", "data-unplug": devId + "|" + port, tabindex: 0, role: "button", "aria-label": "Remove the cable from " + label }, g);
@@ -599,7 +658,7 @@ function drawLegend(root, ui) {
   const vs = vlansInUse();
   if (!vs.length) return;
   // Under the logo, in the fifth column, below the one-line hint.
-  const x = colX(4), y0 = 36 + 110 + 64, step = vs.length > 9 ? 17 : 21;
+  const x = colX(4), y0 = 36 + 110 + 78, step = vs.length > 9 ? 17 : 21;
   const g = el("g", { class: "legend" }, root);
   text(g, x, y0, "d-legh", "VLANs", "start");
   vs.forEach((v, i) => {
@@ -616,10 +675,10 @@ function renderSvg() {
   drawInto(svg, true);
   if (view === "table") renderTable();
   const gx = colX(4);
-  const tips = hasContent() ? ["Solid: cable.  Dashed: Wi-Fi."]
-    : ["Solid: cable.  Dashed: Wi-Fi.", "", "To add a cable, drag from a", "labeled port to another device.", "", "To enter settings, select", "a device."];
+  const tips = hasContent() ? []
+    : ["To add a cable, drag from a", "labeled port to another device.", "", "To enter settings, select", "a device."];
   const g = el("g", {}, svg);
-  tips.forEach((s, i) => text(g, gx, 36 + 110 + 30 + i * 22, "ghint", s));
+  tips.forEach((s, i) => text(g, gx, 228 + i * 22, "ghint", s));
 }
 
 // ------------------------------------------------------------------ canvas interaction
@@ -651,6 +710,10 @@ function unplug(key) {
 }
 svg.addEventListener("click", (e) => { const u = e.target.closest("[data-unplug]"); if (u) unplug(u.dataset.unplug); });
 svg.addEventListener("keydown", (e) => { const u = e.target.closest?.("[data-unplug]"); if (u && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); unplug(u.dataset.unplug); } });
+function deleteCable(id) {
+  doc.links = doc.links.filter((l) => l.id !== id);
+  commit(); select(null); toast("Cable removed. Select Undo to restore the cable.");
+}
 function focusVlan(v) {
   svg.classList.toggle("vfocus", !!v);
   svg.querySelectorAll("[data-vl]").forEach((n) => n.classList.toggle("hl", !!v && n.dataset.vl.split(" ").includes(v)));
@@ -876,9 +939,14 @@ function help() {
     sec("Enter settings"),
     h("p", {}, "Select a device, or a virtual machine inside the hypervisor, to enter its settings. The Addressing table tab compares your entries with the addressing plan for your rack."),
     sec("See your VLANs"),
-    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a moving stripe in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
+    h("p", {}, "Each VLAN has its own color, which its ports, cables, VMs and devices share. A trunk cable has a band in the color of each of its VLANs. To highlight one VLAN, point to its name in the legend."),
+    h("h3", {}, "Traffic direction"),
+    h("p", {}, "The arrows on a cable show which device starts a connection. Two rows of arrows mean that a device at either end can start a connection. Replies always travel back, so the diagram does not show them."),
+    h("p", {}, "The arrows on the firewall's cables follow the policies you enter for the firewall. If a cable has no arrows, no policy allows traffic on that interface. Until you enter a policy, the firewall's cables show both directions."),
     sec("Remove a cable"),
-    h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then select Delete cable. Undo restores the cable."),
+    h("p", {}, "Select the × on a port that has a cable. You can also select the cable, then press Delete. Undo restores the cable."),
+    h("h3", {}, "Keyboard shortcuts"),
+    h("table", { class: "topo keys" }, h("thead", {}, h("tr", {}, h("th", {}, "Keys"), h("th", {}, "Action"))), h("tbody", {}, [["Delete or Backspace", "Remove the selected cable"], ["Ctrl + Z", "Undo"], ["Ctrl + Y", "Redo"], ["Ctrl + S", "Save the team file"], ["Esc", "Clear the selection"]].map(([k, v]) => h("tr", {}, h("td", {}, h("b", {}, k)), h("td", {}, v))))),
     sec("Your logo"),
     h("p", {}, HOST ? "You can add or change your logo on the Team Log cover." : "Select Upload logo in the top corner of the diagram and choose a PNG or JPG. Select your logo again to change or remove it."),
     sec("Save and share"),
@@ -905,7 +973,7 @@ function renderPanel() {
   } else {
     kids.push(h("h2", {}, "Cable"), h("p", { class: "kind" }, `${dev(s.a.device)?.name} to ${dev(s.b.device)?.name}`));
     kids.push(...linkEditor(s));
-    kids.push(h("div", { class: "foot" }, h("button", { class: "danger", onclick: () => { doc.links = doc.links.filter((x) => x !== s); commit(); select(null); } }, "Delete cable")));
+    kids.push(h("div", { class: "foot" }, h("button", { class: "danger", onclick: () => deleteCable(s.id) }, "Delete cable")));
   }
   panel.replaceChildren(...kids);
   panel.scrollTop = top;
@@ -1136,6 +1204,7 @@ async function exportPng() {
 // Used by the Report Builder: the diagram as an image for the PDFs and the SSP, the share link, and a reload.
 window.rbPNG = async () => { const c = await renderPng(); return c.toDataURL("image/png"); };
 window.rbShareURL = shareURL;
+window.rbFlow = (a, ap, b, bp) => linkFlow({ a: { device: a, port: ap }, b: { device: b, port: bp } });   // for test/motion.js
 window.rbDoc = () => JSON.parse(JSON.stringify(doc));
 window.rbHasContent = () => hasContent(doc);
 function hostLoad() { doc = normalize(HOST.load() || blankDoc()); sel = null; assignVlanColors(); hist = [snapshot()]; hi = 0; renderAll(); updateButtons(); }
@@ -1201,11 +1270,13 @@ $("b-reset").onclick = () => ask("Reset the diagram?", [h("p", {}, "This removes
 $("company").addEventListener("input", (e) => { doc.meta.company = e.target.value; });
 $("company").addEventListener("change", commit);
 document.addEventListener("keydown", (e) => {
-  if (e.target.closest?.("input,textarea,select")) return;
   const k = e.key.toLowerCase();
+  if (e.target.closest?.("input,textarea,select") && !((e.ctrlKey || e.metaKey) && k === "s")) return;
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+  if ((e.ctrlKey || e.metaKey) && k === "s" && HOST?.backup) { e.preventDefault(); HOST.backup(); }
   if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); }
   if (e.key === "Escape" && sel) select(null);
+  if ((e.key === "Delete" || e.key === "Backspace") && sel?.type === "link" && $("modal").hidden) { e.preventDefault(); deleteCable(sel.id); }
 });
 window.addEventListener("hashchange", () => start());
 

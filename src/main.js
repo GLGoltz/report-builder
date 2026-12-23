@@ -4,11 +4,26 @@
 function stepBtn(tab, key, title, sub, status, num) {
   return h("button", { class: "step", "aria-current": String(state[tab] === key), onclick: () => { state[tab] = key; state.sel = null; renderAll(); $("work").scrollTop = 0; } },
     h("span", { class: "n", "aria-hidden": "true" }, num || ""),
-    h("span", {}, h("b", {}, title), sub ? h("small", {}, sub) : null));
+    h("span", {}, h("b", {}, title), sub ? h("small", {}, sub) : null), statusDot(status));
 }
+// Status differs by shape as well as color: hollow, half, filled.
+const STATUS = { "": ["", "Not started"], part: ["part", "In progress"], done: ["done", "Complete"] };
+function statusDot(s) { const [c, t] = STATUS[s] || STATUS[""]; return h("span", { class: "dotw" }, h("i", { class: "dot " + c, "aria-hidden": "true" }), h("span", { class: "sr" }, ", " + t.toLowerCase())); }
+const dotKey = () => h("div", { class: "dotkey", "aria-hidden": "true" }, Object.values(STATUS).map(([c, t]) => h("span", {}, h("i", { class: "dot " + c }), t)));
+const railItems = () => [...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat(), dotKey()];
+// Refreshes the dots and the count tiles in place, so a click that is under way is not lost.
+function refreshStatus() {
+  if (state.tab === "diagram") return;
+  const fresh = railItems();
+  [...$("rail").children].forEach((c, i) => { const a = c.querySelector(".dotw"), b = fresh[i]?.querySelector?.(".dotw"); if (a && b && a.innerHTML !== b.innerHTML) a.replaceWith(b); });
+  const tiles = $("tiles"), l = state.tab === "log" && LABS.find((x) => x.num === state.log);
+  if (tiles && l) tiles.replaceWith(hubTiles(l));
+}
+for (const ev of ["change", "click"]) document.addEventListener(ev, (e) => { if (e.target.closest?.("#work, #modal")) setTimeout(refreshStatus, 60); });
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); backupNow(); } });
 function renderRail() {
   const r = $("rail"), y = r.scrollTop;
-  r.replaceChildren(...(state.tab === "log" ? railLog() : state.tab === "var" ? railVar() : railSsp()).flat());
+  r.replaceChildren(...railItems());
   r.scrollTop = y;
 }
 function renderWork() {
@@ -104,31 +119,29 @@ $("b-setup").addEventListener("click", () => {
     [["Cancel"], ["Choose the file", setupBackup, "primary"]]);
 });
 // ---- welcome: shown once per browser (and again when WELCOME_V changes), and from the menu
-const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "2";
+const WELCOME_KEY = "cyberhub-reports-welcome", WELCOME_V = "3";
 // The Canvas style guide's callout box: colored left rule, tinted background, colored title.
 const callout = (kind, title, ...kids) => h("div", { class: "callout " + kind, role: kind === "danger" ? "note" : null }, h("p", { class: "ct" }, title), ...kids);
 function welcomeBody() {
-  const sec = (t, ...kids) => h("div", { class: "wsec" }, h("h3", {}, t), ...kids);
+  const b = (s) => h("b", {}, s), li = (...k) => h("li", {}, ...k);
   return [
-    h("p", { class: "wlead" }, "The Report Builder holds your team's project records: the Team Log, the network diagram, the vulnerability assessment report (VAR) and the system security plan (SSP). You fill in the forms, and the Report Builder formats every PDF you submit."),
-    sec("Reporting platforms in industry", h("p", {}, "Security assessors and compliance teams enter their work in a reporting platform, and the software produces the final document. The Report Builder follows the same process.")),
-    sec("Tabs", h("ul", {},
-      h("li", {}, h("b", {}, "Team Log: "), "your cover page, your signed team agreement, and a section for each Cyber Hub. Each section holds your sessions, configuration changes, troubleshooting tickets, answers and evidence."),
-      h("li", {}, h("b", {}, "Diagram: "), "a drawing of the network on your rack. Each lab page tells you what to add, and every export includes the diagram."),
-      h("li", {}, h("b", {}, "VAR: "), "the report you write in Cyber Hub 12 about another team's network."),
-      h("li", {}, h("b", {}, "SSP: "), "the plan you write in Cyber Hub 13 for your own network."))),
-    callout("caution", "Saving your work", h("ul", {},
-      h("li", {}, "The Report Builder saves your work as you type, but only in this browser on this laptop."),
-      h("li", {}, h("b", {}, "Back up at the end of every session: "), "select ", h("b", {}, "Save and export > Save team file"), ", and upload the file to your team's Google Drive folder. The team file is your official copy."),
-      h("li", {}, h("b", {}, "On a different laptop: "), "at the start of the session, open the newest team file with ", h("b", {}, "Save and export > Open team file"), "."),
-      h("li", {}, h("b", {}, "In Chrome or Edge: "), "select ", h("b", {}, "Save and export > Set up automatic backup"), " to keep a backup file up to date. A red warning at the top of the page means that your latest work has no backup."),
-      h("li", {}, h("b", {}, "Several laptops: "), "one person keeps the team file. Teammates draft on their own laptops and send that person their files, which ", h("b", {}, "Save and export > Add from a teammate's file"), " adds to the team file."))),
-    callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor. Do not use an \"Anyone with the link\" setting.")),
+    h("p", { class: "wlead" }, "The Report Builder holds your team's project records. You fill in the forms, and the Report Builder formats every PDF you submit."),
+    h("div", { class: "wcols" },
+      callout("note", "Tabs", h("ul", {},
+        li(b("Team Log: "), "cover page, team agreement, and a section for each Cyber Hub"),
+        li(b("Diagram: "), "a drawing of the network on your rack"),
+        li(b("VAR: "), "your report about another team's network, in Cyber Hub 12"),
+        li(b("SSP: "), "the security plan for your own network, in Cyber Hub 13"))),
+      callout("caution", "Saving your work", h("p", {}, "Your work is saved only in this browser on this laptop."), h("ul", {},
+        li(b("End of every session: "), "select ", b("Save and export > Save team file"), ", and upload the file to your team's Drive folder."),
+        li(b("On another laptop: "), "select ", b("Save and export > Open team file"), "."),
+        li(b("In Chrome or Edge: "), "select ", b("Set up automatic backup"), " in the same menu.")))),
+    callout("danger", "Keep the VAR confidential", h("p", {}, "Your VAR describes how to attack another team's network. Share the VAR only with that team and your instructor.")),
   ];
 }
 function showWelcome(first) {
-  ask(first ? "Welcome to the Report Builder" : "About the Report Builder", welcomeBody(),
-    first ? [["I understand", () => { try { localStorage.setItem(WELCOME_KEY, WELCOME_V); } catch {} }, "primary"]] : [["Close", null, "primary"]]);
+  ask(first ? "Welcome to the Report Builder" : "About the Report Builder", welcomeBody(), [[first ? "I understand" : "Close", null, "primary"]]);
+  if (first) modalClosed = () => { try { localStorage.setItem(WELCOME_KEY, WELCOME_V); } catch {} };
   $("modal").querySelector(".card").classList.add("wide");
 }
 $("b-help").addEventListener("click", () => showWelcome(false));

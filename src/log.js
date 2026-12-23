@@ -7,7 +7,7 @@ function hubStatus(l) {
   const dl = l.deliverables.every((x) => SEPARATE[`${l.num}-${x.n}`] || (d.deliv[x.n]?.images || []).length);
   const any = d.sessions.length || d.commands.trim() || d.problems.length || (d.shots || []).length || Object.values(d.answers).some((a) => a.trim()) || Object.values(d.deliv).some((x) => (x.images || []).length);
   const rs = l.num === "15" ? restoreStatusSync(restoreData()) : "signed";
-  return qs && dl && d.sessions.length && rs === "signed" ? "done" : any || rs !== "open" ? "part" : "";
+  return qs && dl && d.sessions.length && rs === "signed" ? "done" : any || (l.num === "15" && rs !== "open") ? "part" : "";
 }
 function coverStatus() {
   const c = doc.log.cover;
@@ -93,11 +93,22 @@ function logoWell() {
   draw(); return box;
 }
 
+// Counts at the top of each lab, in the color of what they count, and green when finished.
+function hubTiles(l) {
+  const d = hubData(l.num), tile = (n, of, label, kind) => h("div", { class: "tile " + (of !== null && n >= of ? "done" : kind) }, h("b", {}, of === null ? String(n) : `${n} of ${of}`), h("span", {}, label));
+  const ev = l.deliverables.filter((x) => !SEPARATE[`${l.num}-${x.n}`]), open = d.problems.filter((p) => p.status !== "resolved").length;
+  const said = d.sessions.filter((s) => (s.who || "").trim()).length;
+  return h("div", { class: "tiles", id: "tiles" },
+    h("div", { class: "tile rec" }, h("b", {}, String(said)), h("span", {}, "Sessions recorded")),
+    NO_TICKETS.includes(l.num) ? null : h("div", { class: "tile " + (open ? "open" : "rec") }, h("b", {}, String(open)), h("span", {}, "Open tickets")),
+    l.questions.length ? tile(l.questions.filter((q, i) => (d.answers[i] || "").trim()).length, l.questions.length, "Questions answered", "ask") : null,
+    ev.length ? tile(ev.filter((x) => (d.deliv[x.n]?.images || []).length).length, ev.length, "Evidence added", "ev") : null);
+}
 function logHub(l) {
   const d = hubData(l.num);
   const out = [h("h2", {}, `Cyber Hub ${l.num}: ${l.title}`),
-    h("p", { class: "sub" }, "Add one entry for each session your team spends on this Cyber Hub.")];
-  out.push(h("h3", {}, "Sessions"),
+    hubTiles(l)];
+  out.push(h("h3", {}, "Sessions"), h("p", { class: "sub" }, "Add one entry for each session your team spends on this Cyber Hub."),
     rowsTable(d.sessions, [["date", "Date", { type: "date", w: "150px" }], ["who", "Contributions", { area: true, placeholder: "Name: task" }]],
       { addLabel: "Add session", blank: () => ({ date: today(), who: "" }) }));
   // Cyber Hub 00 is setup and paperwork, so it has no commands; 00 and 14 have nothing to troubleshoot.

@@ -231,6 +231,7 @@ async function restoreBackupHandle() {
 const LOGO_MAX = 40000;   // the diagram's limit: its share link carries the logo
 window.rbDiagram = {
   rack() { return rackNum(); },
+  backup() { backupNow(); },
   gotoCover() { state.tab = "log"; state.log = "cover"; renderAll(); toast("Add your logo here. The diagram uses the same logo."); },
   // A team that hasn't drawn anything yet still gets its company name and logo on the diagram.
   load() { const d = doc.diagram ? JSON.parse(JSON.stringify(doc.diagram)) : { v: 2, devices: [], links: [], meta: {} };
@@ -472,8 +473,13 @@ function ask(title, body, acts) {
   $("m-acts").replaceChildren(...acts.map(([t, fn, cls, keep]) => h("button", { class: cls || "", onclick: () => { if (!keep) closeModal(); fn && fn(); } }, t)));
   $("modal").hidden = false; $("modal").querySelector(".card").scrollTop = 0; ($("m-acts").lastElementChild || $("m-acts")).focus({ preventScroll: true });
 }
-function closeModal() { $("modal").hidden = true; $("modal").querySelector(".card").classList.remove("wide"); }
+let modalClosed = null;   // runs once, however the window is closed
+function closeModal() { const f = modalClosed; modalClosed = null; f && f(); $("modal").hidden = true; $("modal").querySelector(".card").classList.remove("wide"); }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("modal").hidden) closeModal(); });
+// A click outside a window closes it. The press must also start outside, so selecting text and letting go outside does not.
+let pressedOut = false;
+$("modal").addEventListener("pointerdown", (e) => { pressedOut = e.target === $("modal"); });
+$("modal").addEventListener("click", (e) => { if (e.target === $("modal") && pressedOut) closeModal(); });
 
 function pickFile(accept) {
   return new Promise((res) => { const i = h("input", { type: "file", accept, onchange: (e) => res(e.target.files[0] || null) }); i.click(); });

@@ -41,7 +41,7 @@ const full = () => {
   const b = await chromium.launch(); const out = [];
   for (const [label, logo] of [["no logo", false], ["logo", true]]) {
     const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-    await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '2'); } catch {} });
+    await p.addInitScript(() => { try { localStorage.setItem('cyberhub-reports-welcome', '3'); } catch {} });
     await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(400);
     await p.evaluate(([d, logo]) => { doc.diagram = d; doc.meta.company = d.meta.company; doc.log.cover.rack = "4";
       if (logo) { const c = document.createElement('canvas'); c.width = 300; c.height = 120; const x = c.getContext('2d'); x.fillStyle = '#036'; x.fillRect(0, 0, 300, 120); doc.meta.logo = c.toDataURL('image/png'); }

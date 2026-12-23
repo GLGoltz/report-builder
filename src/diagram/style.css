@@ -99,10 +99,13 @@ table.t input,table.t select{padding:4px 5px}
 .d-vm{fill:#fff;stroke:#d5d5d2;stroke-width:1}
 .d-vmname{font:700 13.5px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
 .d-vmhost{font:12px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#5f6368}
-.d-case{stroke:#fff;stroke-width:9;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
-.d-link{stroke:#5f6368;stroke-width:4;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
+.d-case{stroke:#fff;stroke-width:14;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
+.d-arr{fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:square;stroke-linejoin:miter}
+.d-arr.one{stroke-width:1.6}
+.d-arr.air{stroke:#1c1c1c;stroke-width:1.8}
+.d-link{stroke:#5f6368;stroke-width:10;fill:none;stroke-linecap:butt;stroke-linejoin:miter}
 .d-link.wifi{stroke-width:2.25;stroke-dasharray:7 6}
-.d-plug{fill:#1c1c1c;stroke:#fff;stroke-width:1.5}
+.d-plug{fill:#5f6368;stroke:#fff;stroke-width:1.5}
 .d-port{fill:#fff;stroke:#8a8a86;stroke-width:1}
 .port.on .d-port{fill:#fff;stroke:#1c1c1c;stroke-width:1.4}
 .port.off .d-port{fill:#eeeeeb;stroke:#d5d5d2}
@@ -110,7 +113,7 @@ table.t input,table.t select{padding:4px 5px}
 .d-pmode{font:10.5px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#5f6368}
 .d-pvl{font:10.5px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
 .d-pvl.sm{font-size:9px}
-.d-tab{fill:#fff;stroke:#1c1c1c;stroke-width:1.2}
+.d-tab{fill:#fff;stroke:#8a8a86;stroke-width:1.2}
 .d-tabname{font:700 11.5px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
 .d-div{stroke:#d5d5d2;stroke-width:1}
 .d-title{font:700 20px "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;fill:#1c1c1c}
@@ -128,7 +131,7 @@ table.t input,table.t select{padding:4px 5px}
 .port:hover .d-port{stroke:var(--sel);stroke-width:2}
 .port:hover .d-tab{fill:#f6f6f4;stroke:var(--sel)}
 .port.drop .d-port{stroke:var(--sel);stroke-width:2.5}
-.lk.sel .d-link:not(.wifi),.lk.near .d-link:not(.wifi){stroke-width:6}.lk.sel .d-link.wifi,.lk.near .d-link.wifi{stroke-width:3.2}
+.lk.sel .d-case{stroke:var(--sel)}.lk.near .d-case{stroke:#1c1c1c}.lk.sel .d-link.wifi,.lk.near .d-link.wifi{stroke-width:3.2}
 .lk.sel .d-plug{fill:var(--sel)}
 .temp{stroke:var(--sel);stroke-width:2;stroke-dasharray:4 4;fill:none;pointer-events:none}
 .drop .d-box{stroke:var(--sel);stroke-width:3}
@@ -224,14 +227,12 @@ table.topo td{position:relative}
 a{color:var(--link)}
 
 
-/* Traffic: moving gaps in a one-VLAN cable, and moving stripes on a trunk. Runs all the time unless paused. */
-.flow{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 29;pointer-events:none;animation:flow .8s linear infinite;animation-delay:var(--now,0s)}
-@keyframes flow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
-.d-link.stripe{animation:stripe var(--dur) linear infinite;animation-delay:var(--now,0s)}
-@keyframes stripe{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}
-#svg .d-link.wifi{animation:wifi .7s linear infinite;animation-delay:var(--now,0s)}
+/* Traffic: arrows move from the side that starts the connection. Runs all the time unless paused. */
+.d-arr:not([transform]){offset-rotate:auto;pointer-events:none;animation:arr var(--dur) linear infinite;animation-delay:calc(var(--now,0s) + var(--lag,0s))}
+@keyframes arr{from{offset-distance:var(--from)}to{offset-distance:var(--to)}}
+#svg .d-link.wifi{animation:wifi .325s linear infinite;animation-delay:var(--now,0s)}
 @keyframes wifi{from{stroke-dashoffset:13}to{stroke-dashoffset:0}}
-#svg.still .flow,#svg.still .d-link.stripe,#svg.still .d-link.wifi{animation-play-state:paused}
+#svg.still .d-arr,#svg.still .d-link.wifi{animation-play-state:paused}
 .lk.down .d-link{stroke:#c9c9c5!important}
 
 /* Controls and panel, as in the rest of the Report Builder */
@@ -254,3 +255,10 @@ table.topo .differs{background:#fff;border:1px solid #cf630c;color:#9c4700}
 .rowx{width:44px}
 #svg:focus{outline:none}#svg:focus-visible{outline:2px solid #b67800;outline-offset:2px}
 .dev:focus,.vm:focus,.port:focus{outline:none}.dev:focus-visible .d-box,.vm:focus-visible .d-vm{stroke:#b67800;stroke-width:3}
+
+/* Color: amber for titles, the open tab and the main button, as in the rest of the design language */
+button.primary{background:#ffbe3d;border-color:#b67800;color:#1c1c1c}button.primary:hover{background:#ffcd66}
+.viewtabs{border:0;gap:4px}.viewtabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:#5f6368}.viewtabs button:hover{background:transparent;border-bottom-color:#c9c9c5}.viewtabs button[aria-selected=true],.viewtabs button[aria-selected=true]:hover{background:transparent;color:#1c1c1c;border-bottom-color:#b67800}
+.panel h2,.list h2,.modal h2,.tableview h2{color:#815b04}
+.card-b{border-top:2px solid #008fd4}
+table.keys{margin:0 0 14px}
