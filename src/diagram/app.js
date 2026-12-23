@@ -299,7 +299,7 @@ const VM_H = 42, PORT_W = 60, PORT_H = 54, PITCH = 66, OOB_GAP = 16, TAB_W = 64,
 // Everything sits on one grid: five columns 240 wide with 40 between them, inside a 40 margin. The provider and
 // firewall span two columns, the two laptops beside them sit in the fourth, the key, hints and legend in the fifth,
 // the switch spans all five, and each host takes one column, so every gap in the drawing is the same.
-const M = 40, COL = 240, GAP = 40, CPITCH = COL + GAP, CW = 5 * COL + 4 * GAP;
+const M = 86, MR = 40, COL = 240, GAP = 40, CPITCH = COL + GAP, CW = 5 * COL + 4 * GAP;
 const colX = (i) => M + i * CPITCH;
 const SW_W = CW, SW_TEXT_W = SW_W - (20 + 12 * PITCH + OOB_GAP + PORT_W + 26);
 const LAP_W = 200, LAP_H = 124;   // a laptop screen, 16:10, centered in its column
@@ -498,7 +498,7 @@ function routeAll() {
   }
   applyZoom();
 }
-const SWX_END = () => M + CW + M;
+const SWX_END = () => M + CW + MR;   // the left margin is wider, for the firewall's antenna
 // The same right-angle path, moved q units to the right of its direction of travel.
 function shift(pts, q) {
   if (!q) return pts;
@@ -671,9 +671,11 @@ function hardware(g, d, w, h) {
     ears(0, h);
   } else if (d.kind === "firewall") {
     // A small desktop unit with feet, status lights, and one antenna on a hinge at the left side. The antenna leans
-    // slightly left in the margin and reaches up beside the ISP, never over the ISP.
-    R(-9, 26, 9, 16); R(-21, 22, 12, 24);
-    P("M-20,22L-32,-127Q-28,-133 -24,-128L-10,22Z", "d-hw"); P("M-21,9L-11,8");
+    // 25 degrees left in the margin and reaches up beside the ISP, never over the ISP.
+    R(-9, 26, 9, 16);
+    const lean = { transform: "rotate(-25 -15 26)" };
+    el("path", { d: "M-20,24L-19,-122Q-15,-128 -11,-122L-10,24Z", class: "d-hw", ...lean }, g); el("path", { d: "M-20,10H-10", class: "d-hw line", ...lean }, g);
+    R(-21, 22, 12, 24);
     R(w - 60, h, 26, 5); R(150, h, 26, 5);
     for (let i = 0; i < 5; i++) R(w - 92 + i * 14, 18, 8, 4, "d-hw hole");
   } else if (d.kind === "isp") {
