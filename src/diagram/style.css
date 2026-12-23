@@ -185,9 +185,9 @@ table.topo.conn td:nth-child(2),table.topo.conn td:nth-child(4),table.topo.conn 
 .d-legh{font:700 14px "Bahnschrift Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif;fill:#1c1c1c;letter-spacing:.08em;text-transform:uppercase}
 .d-legt{font:13px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
 .leg{cursor:default}
-.leg:focus{outline:none}.leg.hl .d-legt{font-weight:700;fill:#1c1c1c}
-.d-link{transition:stroke-width .15s ease}
-.lk.hl .d-link{stroke-width:8}.lk.hl .d-case{stroke-width:13}
+.leg:focus-visible{outline:none}.leg:focus-visible .d-legt{font:13px Consolas,Menlo,Monaco,"Courier New",monospace;fill:#3a3a38}
+#svg [data-vl],#svg .dev{transition:opacity .2s ease}
+#svg.vfocus .lk:not(.hl),#svg.vfocus .dev:not(.hl):not(:has(.hl)),#svg.vfocus .k-switch .port:not(.hl),#svg.vfocus .vm:not(.hl),#svg.vfocus .leg:not(.hl){opacity:.16}
 /* Motion: CSS only */
 .lk.fresh .d-link:not(.stripe){animation:drawin .7s ease-out}
 @keyframes drawin{from{stroke-dasharray:2000;stroke-dashoffset:2000}to{stroke-dasharray:2000;stroke-dashoffset:0}}
