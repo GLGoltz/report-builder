@@ -62,7 +62,7 @@ One JSON document, with a `v` (schema version) field. Everything is optional so 
 
 - **devices[]**: `id`, `kind`, `name`, `x`, `y`, plus kind-specific fields.
   - The device set is fixed, because every rack is built the same way: provider (the instructor rack), Internet laptop, firewall, guest
-    laptop, core switch, hypervisor with three VM slots (web server, FTP server, scanner), NAS, admin laptop,
+    laptop, core switch, hypervisor with three VM slots (web server, FTP server, scanner), NAS,
     vulnerable Pi and team laptop. Nothing is added, deleted or moved.
   - **Endpoint** (laptop, NAS, Pi, hypervisor host, VM): `hostname`, `address`, `mask`, `gateway`, `dhcp`.
     A VM also has `vlanTag` (blank means untagged).
