@@ -813,6 +813,7 @@ function boxSize(d) {
   if (d.kind === "firewall") return { w: FW_W, h: Math.max(110, 66 + lines * 19) };
   let h = 42 + lines * 19 + (lines ? 8 : 0);
   if (d.kind === "hypervisor") h += vmsOf(d.id).length * (VM_H + 6) + 6;
+  if (d.kind === "pi") return { w: HOST_W, h: 144 + Math.max(0, lines - 1) * 19 };
   if (d.kind === "laptop") return { w: LAP_W, h: LAP_H };
   return { w: d.kind === "isp" ? FW_W : HOST_W, h: Math.max(h, 80) + faceOf(d) };
 }
@@ -1049,11 +1050,13 @@ function drawInto(root, ui) {
     const a11y = ui ? { tabindex: 0, role: "button", "aria-label": `${d.name}, ${KINDS[d.kind]}` } : {};
     const g = el("g", { class: "dev k-" + d.kind + (ui && sel?.type === "dev" && sel.id === d.id && !sel.port ? " sel" : ""), "data-dev": d.id,
       transform: `translate(${d.x},${d.y})` }, gd);
-    el("rect", { width: w, height: h, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
+    // The Pi's case is seen from the front and slightly above, so its lid narrows toward the back.
+    const pi = d.kind === "pi", shape = pi ? { d: `M36,0H${w - 36}Q${w - 30},0 ${w - 27},5L${w - 2},50Q${w},54 ${w},58V${h - 8}Q${w},${h} ${w - 8},${h}H8Q0,${h} 0,${h - 8}V58Q0,54 2,50L27,5Q30,0 36,0Z` } : { width: w, height: h };
+    el(pi ? "path" : "rect", { ...shape, class: "d-box" + (d.kind === "isp" ? " fixed" : "") }, ui ? el("g", { class: "hvfocus", ...a11y }, g) : g);
     hardware(g, d, w, h);
     const lines = valueLines(d);
     // One rule across the top, the same as every read-it box: the device's VLAN color, or amber when it has no single VLAN.
-    el("rect", { width: w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : ACC["--acc"] }, g);
+    el("rect", { x: pi ? 32 : 0, width: pi ? w - 64 : w, height: 4, class: "d-rule", fill: devVlan(d) ? vcolor(devVlan(d)) : ACC["--acc"] }, g);
     if (d.kind === "switch") {
       const tx = w - SW_TEXT_W + 6;
       el("line", { x1: tx - 14, y1: 14, x2: tx - 14, y2: h - 14, class: "d-div" }, g);
@@ -1080,12 +1083,12 @@ function drawInto(root, ui) {
     const dv = devVlan(d);
     if (dv) {
       g.setAttribute("data-vl", dv);
-      const pw = 16 + dv.length * 7.5, w0 = w, inset = d.kind === "laptop" ? 4 : 0;
-      el("rect", { x: w0 - inset - pw - 10, y: 16, width: pw, height: 17, fill: vtext(dv) }, g);
-      text(g, w0 - inset - pw / 2 - 10, 28.5, "d-vpill", dv, "middle");
+      const pw = 16 + dv.length * 7.5, w0 = w, inset = d.kind === "laptop" ? 4 : 0, py = pi ? 60 : 0;
+      el("rect", { x: w0 - inset - pw - 10, y: 16 + py, width: pw, height: 17, fill: vtext(dv) }, g);
+      text(g, w0 - inset - pw / 2 - 10, 28.5 + py, "d-vpill", dv, "middle");
     }
-    // A laptop's text is centered on its screen. The Pi's text sits beside the fan.
-    const nx = d.kind === "pi" ? 132 : d.id === "isplap" || d.id === "guest" ? w / 2 + 12 : w / 2, ny = alone ? (h - faceOf(d)) / 2 + 6 : d.kind === "laptop" ? h / 2 - 1 : 30;
+    // A laptop's text is centered on its screen. The Pi's text is on the front of its case.
+    const nx = d.id === "isplap" || d.id === "guest" ? w / 2 + 12 : w / 2, ny = pi ? (alone ? 101 : 90) : alone ? (h - faceOf(d)) / 2 + 6 : d.kind === "laptop" ? h / 2 - 1 : 30;
     text(g, nx, ny, "d-name", d.name, "middle");
     lines.forEach((s, i) => text(g, nx, ny + 23 + i * 19, "d-val" + (s.grey ? " plan" : ""), String(s), "middle"));
     if (d.kind === "hypervisor") {
@@ -1157,7 +1160,7 @@ function drawLogo(root, ui) {
 // ---- hardware outlines: each device drawn as a plain front view of the model in the rack, with no brand marks.
 const FACE = 34;   // height of a rack unit's front panel, at the bottom of the hypervisor and the NAS
 const LID = 12;    // height of a laptop's base, below its screen
-const faceOf = (d) => (["hypervisor", "nas"].includes(d.kind) ? FACE : d.kind === "pi" ? 30 : 0);
+const faceOf = (d) => (["hypervisor", "nas"].includes(d.kind) ? FACE : 0);
 function hardware(g, d, w, h) {
   const R = (x, y, ww, hh, c = "d-hw") => el("rect", { x, y, width: ww, height: hh, class: c }, g), P = (p, c = "d-hw line") => el("path", { d: p, class: c }, g), O = (cx, cy, r, c = "d-hw") => el("circle", { cx, cy, r, class: c }, g);
   // Rack ears, with the mounting holes
@@ -1192,13 +1195,13 @@ function hardware(g, d, w, h) {
     for (let row = 0; row < 3; row++) for (let x = 32 + (row % 2) * dx / 2; x < w - 10; x += dx) { const cy = y + 7.5 + row * r * 1.5; p += "M" + [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 6 + k * Math.PI / 3; return (x + (r - 0.8) * Math.cos(a)).toFixed(1) + "," + (cy + (r - 0.8) * Math.sin(a)).toFixed(1); }).join("L") + "Z"; }
     P(p);
   } else if (d.kind === "pi") {
-    // The Pi in its case: the lid with its fan, seen from above, over the side with the power and display ports
-    const y = h - 30, cx = 38, cy = 46;
-    P(`M0,${y}H${w}M0,${y + 5}H${w}`, "d-hw line");
-    O(cx, cy, 25);
-    let p = ""; for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7, q = a + 0.35, z = a + 0.8, f = (rr, k) => `${(cx + rr * Math.cos(k)).toFixed(1)},${(cy + rr * Math.sin(k)).toFixed(1)}`; p += `M${f(8, a)}Q${f(16, q)} ${f(22, z)}`; }
-    P(p); O(cx, cy, 8);
-    for (const [x, ww] of [[30, 26], [84, 18], [122, 18]]) { P(`M${x - 5},${h}V${y + 11}H${x + ww + 5}V${h}`); R(x, y + 14, ww, 6, "d-hw hole"); }
+    // The case: a fan in the lid, the lid's front edge, the seam below, and the power and display ports along the front
+    const cx = w / 2, cy = 33, sq = 0.38, f = (rr, k) => `${(cx + rr * Math.cos(k)).toFixed(1)},${(cy + rr * sq * Math.sin(k)).toFixed(1)}`;
+    P(`M1,54Q3,57 9,57H${w - 9}Q${w - 3},57 ${w - 1},54`); P(`M0,66H${w}M0,69H${w}`);
+    el("ellipse", { cx, cy, rx: 48, ry: 48 * sq, class: "d-hw" }, g);
+    let p = ""; for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9; p += `M${f(15, a)}Q${f(31, a + 0.2)} ${f(44, a + 0.6)}`; }
+    P(p); el("ellipse", { cx, cy, rx: 15, ry: 15 * sq, class: "d-hw" }, g);
+    for (const [x, ww] of [[34, 28], [106, 20], [152, 20]]) { P(`M${x - 6},${h}V${h - 21}H${x + ww + 6}V${h}`, "d-hw"); el("rect", { x, y: h - 17, width: ww, height: 7, rx: 2.5, class: "d-hw hole" }, g); }
   }
 }
 // Wi-Fi is drawn as a radio wave that travels from the device that starts the connection. The wave narrows at both ends to meet
