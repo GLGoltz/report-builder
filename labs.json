@@ -291,6 +291,7 @@
   "num": "05",
   "title": "Switch Ports and DHCP",
   "questions": [
+   "What would happen to the Proxmox host's own traffic if XG3's untagged VLAN were 20?",
    "Before you test: if the switch's default route were missing, which row would fail first, and why?",
    "After you test: what does each passing row prove? Explain any result that didn't match your prediction."
   ],
@@ -308,7 +309,7 @@
      ],
      [
       "Access",
-      "Every other port matches the port map"
+      "Every other port matches your approved port plan"
      ],
      [
       "Parking",
