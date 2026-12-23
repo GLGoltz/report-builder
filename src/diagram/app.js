@@ -302,7 +302,8 @@ const VM_H = 42, PORT_W = 60, PORT_H = 54, PITCH = 66, OOB_GAP = 16, TAB_W = 64,
 const M = 40, COL = 240, GAP = 40, CPITCH = COL + GAP, CW = 5 * COL + 4 * GAP;
 const colX = (i) => M + i * CPITCH;
 const SW_W = CW, SW_TEXT_W = SW_W - (20 + 12 * PITCH + OOB_GAP + PORT_W + 26);
-const HOST_W = COL, HOST_PITCH = CPITCH, FW_W = 2 * COL + GAP, SIDE_W = COL;
+const LAP_W = 200, LAP_H = 124;   // a laptop screen, 16:10, centered in its column
+const HOST_W = COL, HOST_PITCH = CPITCH, FW_W = 2 * COL + GAP;
 const HOSTS = ["hv", "nas", "admin", "pi", "lap"];
 function boxSize(d) {
   const lines = valueLines(d).length;
@@ -310,7 +311,8 @@ function boxSize(d) {
   if (d.kind === "firewall") return { w: FW_W, h: Math.max(110, 66 + lines * 19) };
   let h = 42 + lines * 19 + (lines ? 8 : 0);
   if (d.kind === "hypervisor") h += vmsOf(d.id).length * (VM_H + 6) + 6;
-  return { w: d.kind === "isp" ? FW_W : d.id === "isplap" || d.id === "guest" ? SIDE_W : HOST_W, h: Math.max(h, 80) + faceOf(d) };
+  if (d.kind === "laptop") return { w: LAP_W, h: LAP_H };
+  return { w: d.kind === "isp" ? FW_W : HOST_W, h: Math.max(h, 80) + faceOf(d) };
 }
 const rectOf = (d) => { const { w, h } = boxSize(d); return { x: d.x, y: d.y, w, h }; };
 const center = (d) => { const r = rectOf(d); return [r.x + r.w / 2, r.y + r.h / 2]; };
@@ -359,12 +361,12 @@ const ROW_GAP = 64;   // the same vertical gap between the provider, the firewal
 function layout() {
   const put = (id, x, y) => { const d = dev(id); if (d) { d.x = x; d.y = y; } };
   const isp = dev("isp"), fw = dev("fw");
-  put("isp", colX(0), 36);
+  put("isp", colX(0), 44);
   put("fw", colX(0), isp.y + roomOf(isp) + ROW_GAP);
-  const besides = (id, ref) => { const d = dev(id); d.x = colX(3); d.y = ref.y + (boxSize(ref).h - boxSize(d).h) / 2; };
+  const besides = (id, ref) => { const d = dev(id); d.x = colX(3) + (COL - LAP_W) / 2; d.y = ref.y + (boxSize(ref).h - boxSize(d).h) / 2; };
   besides("isplap", isp); besides("guest", fw);
   put("sw", colX(0), fw.y + roomOf(fw) + ROW_GAP);
-  HOSTS.forEach((id, i) => put(id, colX(i), 0));
+  HOSTS.forEach((id, i) => put(id, colX(i) + (dev(id)?.kind === "laptop" ? (COL - LAP_W) / 2 : 0), 0));
   routeAll();
 }
 
@@ -576,12 +578,14 @@ function drawInto(root, ui) {
     const dv = devVlan(d);
     if (dv) {
       g.setAttribute("data-vl", dv);
-      const pw = 16 + dv.length * 7.5, w0 = w, inset = { pi: 34, laptop: 6 }[d.kind] || 0;
-      el("rect", { x: w0 - inset - pw - 10, y: d.kind === "pi" ? 9 : 16, width: pw, height: 17, fill: vtext(dv) }, g);
-      text(g, w0 - inset - pw / 2 - 10, d.kind === "pi" ? 21.5 : 28.5, "d-vpill", dv, "middle");
+      const pw = 16 + dv.length * 7.5, w0 = w, inset = d.kind === "laptop" ? 4 : 0;
+      el("rect", { x: w0 - inset - pw - 10, y: 16, width: pw, height: 17, fill: vtext(dv) }, g);
+      text(g, w0 - inset - pw / 2 - 10, 28.5, "d-vpill", dv, "middle");
     }
-    text(g, w / 2, alone ? (h - faceOf(d)) / 2 + 6 : 30, "d-name", d.name, "middle");
-    lines.forEach((s, i) => text(g, w / 2, 53 + i * 19, "d-val" + (s.grey ? " plan" : ""), String(s), "middle"));
+    // A laptop's text is centered on its screen. The Pi's text sits beside the fan.
+    const nx = d.kind === "pi" ? 132 : d.id === "isplap" || d.id === "guest" ? w / 2 + 12 : w / 2, ny = alone ? (h - faceOf(d)) / 2 + 6 : d.kind === "laptop" ? h / 2 - 1 : 30;
+    text(g, nx, ny, "d-name", d.name, "middle");
+    lines.forEach((s, i) => text(g, nx, ny + 23 + i * 19, "d-val" + (s.grey ? " plan" : ""), String(s), "middle"));
     if (d.kind === "hypervisor") {
       let y = 44 + lines.length * 19 + (lines.length ? 8 : 0) + 2;
       for (const v of vmsOf(d.id)) {
@@ -651,7 +655,7 @@ function drawLogo(root, ui) {
 // ---- hardware outlines: each device drawn as a plain front view of the model in the rack, with no brand marks.
 const FACE = 34;   // height of a rack unit's front panel, at the bottom of the hypervisor and the NAS
 const LID = 12;    // height of a laptop's base, below its screen
-const faceOf = (d) => (["hypervisor", "nas"].includes(d.kind) ? FACE : d.kind === "pi" ? 24 : 0);
+const faceOf = (d) => (["hypervisor", "nas"].includes(d.kind) ? FACE : d.kind === "pi" ? 30 : 0);
 function hardware(g, d, w, h) {
   const R = (x, y, ww, hh, c = "d-hw") => el("rect", { x, y, width: ww, height: hh, class: c }, g), P = (p, c = "d-hw line") => el("path", { d: p, class: c }, g), O = (cx, cy, r, c = "d-hw") => el("circle", { cx, cy, r, class: c }, g);
   // Rack ears, with the mounting holes
@@ -663,8 +667,8 @@ function hardware(g, d, w, h) {
   } else if (d.kind === "switch") {
     ears(0, h);
   } else if (d.kind === "firewall") {
-    // A small desktop unit with three antennas, feet and a row of status lights
-    for (const [x, tilt] of [[w - 150, -7], [w - 100, 0], [w - 50, 7]]) { P(`M${x - 4},0L${x - 3 + tilt},-38h6L${x + 4},0Z`, "d-hw"); R(x - 7, -7, 14, 7); }
+    // A small desktop unit with two antennas, feet and a row of status lights
+    for (const [x, tilt] of [[w - 130, -7], [w - 50, 7]]) { P(`M${x - 4},0L${x - 3 + tilt},-38h6L${x + 4},0Z`, "d-hw"); R(x - 7, -7, 14, 7); }
     R(w - 60, h, 26, 5); R(150, h, 26, 5);
     for (let i = 0; i < 5; i++) R(w - 92 + i * 14, 18, 8, 4, "d-hw hole");
   } else if (d.kind === "isp") {
@@ -684,12 +688,13 @@ function hardware(g, d, w, h) {
     for (let row = 0; row < 3; row++) for (let x = 32 + (row % 2) * dx / 2; x < w - 10; x += dx) { const cy = y + 7.5 + row * r * 1.5; p += "M" + [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 6 + k * Math.PI / 3; return (x + (r - 0.8) * Math.cos(a)).toFixed(1) + "," + (cy + (r - 0.8) * Math.sin(a)).toFixed(1); }).join("L") + "Z"; }
     P(p);
   } else if (d.kind === "pi") {
-    // A bare board: corner holes, the pin header along one side, the chip, and the USB ports past the edge
-    [[12, 16], [w - 26, 16], [12, h - 12], [w - 26, h - 12]].forEach(([x, y]) => { O(x, y, 4.500); });
-    R(33, h - 21, 154, 16);
-    let p = ""; for (let i = 0; i < 20; i++) for (const y of [h - 17, h - 10]) p += `M${38 + i * 7.400},${y}h2.600v2.600h-2.600z`; P(p, "d-hw pins");
-    R(w - 12, 14, 22, Math.max(18, (h - 34) / 2 - 2)); R(w - 12, 18 + (h - 34) / 2, 22, Math.max(18, (h - 34) / 2 - 2));
-    P(`M${w - 6},19h10M${w - 6},${23 + (h - 34) / 2}h10`);
+    // The Pi in its case: the lid with its fan, seen from above, over the side with the power and display ports
+    const y = h - 30, cx = 38, cy = 46;
+    P(`M0,${y}H${w}M0,${y + 5}H${w}`, "d-hw line");
+    O(cx, cy, 25);
+    let p = ""; for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7, q = a + 0.35, z = a + 0.8, f = (rr, k) => `${(cx + rr * Math.cos(k)).toFixed(1)},${(cy + rr * Math.sin(k)).toFixed(1)}`; p += `M${f(8, a)}Q${f(16, q)} ${f(22, z)}`; }
+    P(p); O(cx, cy, 8);
+    for (const [x, ww] of [[30, 26], [84, 18], [122, 18]]) { P(`M${x - 5},${h}V${y + 11}H${x + ww + 5}V${h}`); R(x, y + 14, ww, 6, "d-hw hole"); }
   }
 }
 // Wi-Fi is drawn as a radio wave that travels from the device that starts the connection. The wave narrows at both ends to meet

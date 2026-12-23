@@ -305,6 +305,6 @@ Every stopping message in these tests must also pass the section 2 review.
 
 ## Hardware outlines (Dec 23, 2026)
 
-`hardware()` draws each device as a plain front view of the lab model: rack ears on the switch (CBS350-12XT), antennas on the
-firewall (FortiWiFi 60E), a honeycomb bezel on the hypervisor (R440), four drive bays on the NAS (RS816), the pin header and USB
-ports on the Pi 3B, a screen and base on laptops, and rack rails for the ISP. No brand marks. Outlines use `.d-hw`, so exports match.
+`hardware()` draws each device as a plain front view of the lab model: rack ears on the switch (CBS350-12XT), two antennas on the
+firewall (FortiWiFi 60E), a honeycomb bezel on the hypervisor (R440), four drive bays on the NAS (RS816), the case with its fan and
+side ports on the Pi, a screen and base on laptops, and rack rails for the ISP. No brand marks. Outlines use `.d-hw`, so exports match.
