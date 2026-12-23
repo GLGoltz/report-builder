@@ -66,6 +66,7 @@ const { chromium } = require('playwright');
   const want = { none: '><', wan: '><', lan: '<', dmz: '><', guest: '<', dmzBlocked: '', wanOut: '<', nas: '>', laptop: '<', hv: '><' };
   if (Object.keys(want).some((k) => flow[k] !== want[k])) errs.push('direction ' + JSON.stringify(flow)); else t('arrows follow the firewall policies and the device roles');
   if (!(await f.evaluate(() => document.querySelector('[data-link=l1]')))) errs.push('cable lost'); else t('its cable is still connected');
+  await p.waitForTimeout(600);   // the side panel finishes sliding, so the cable stays where it is measured
   const pt = await f.evaluate(() => { const h = document.querySelector('[data-link=l2] .hit'), q = h.getPointAtLength(h.getTotalLength() / 2), m = h.getScreenCTM(); return { x: q.x * m.a + m.e, y: q.y * m.d + m.f }; });
   const box = await p.locator('iframe').first().boundingBox();
   await p.mouse.click(box.x + pt.x, box.y + pt.y); await p.keyboard.press('Delete'); await p.waitForTimeout(150);
